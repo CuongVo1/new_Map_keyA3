@@ -2135,8 +2135,15 @@ namespace ScumMiniMap {
 
         IWin32Window UiDialogOwner { get { return SettingsVisible && IsHandleCreated ? (IWin32Window)this : null; } }
 
-        bool ToolWindowVisible { get { return false; } }
-        bool IntensiveWorkPaused { get { return musicalScumbagOpen; } }
+        readonly HashSet<Form> toolWindows=new HashSet<Form>();
+        bool ToolWindowVisible { get { return toolWindows.Any(tool=>!tool.IsDisposed&&tool.Visible); } }
+        bool IntensiveWorkPaused { get { return musicalScumbagOpen||ToolWindowVisible||adminPlayerToolOpening>0; } }
+        void ProtectToolWindow(Form tool) {
+            if(tool==null || tool.IsDisposed || !toolWindows.Add(tool))return;
+            tool.VisibleChanged+=(s,e)=>UpdateIntensiveWorkPause();
+            tool.FormClosed+=(s,e)=> { toolWindows.Remove(tool);UpdateIntensiveWorkPause(); };
+            UpdateIntensiveWorkPause();
+        }
 
         public void OpenStartupGuide(bool bindingsOnly=false) {
             if(IsHandleCreated && InvokeRequired) {

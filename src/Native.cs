@@ -224,21 +224,22 @@ namespace ScumMiniMap {
         internal static bool TryReadCoordinateClipboard(out string text) {
             text=null;
             if(!OpenClipboard(IntPtr.Zero)) return false;
+            try { return TryReadOpenClipboardText(out text); } finally { CloseClipboard(); }
+        }
+        static bool TryReadOpenClipboardText(out string text) {
+            text=null;
+            if(!IsClipboardFormatAvailable(13)) return true;
+            IntPtr data=GetClipboardData(13);
+            if(data==IntPtr.Zero) return false;
+            ulong bytes=GlobalSize(data).ToUInt64();
+            if(bytes<2 || bytes>2048) return true;
+            IntPtr value=GlobalLock(data);
+            if(value==IntPtr.Zero) return false;
             try {
-                if(!IsClipboardFormatAvailable(13)) return true;
-                IntPtr data=GetClipboardData(13);
-                if(data==IntPtr.Zero) return false;
-                ulong bytes=GlobalSize(data).ToUInt64();
-                if(bytes<2 || bytes>2048) return true;
-                IntPtr value=GlobalLock(data);
-                if(value==IntPtr.Zero) return false;
-                try {
-                    text=Marshal.PtrToStringUni(value,(int)(bytes/2));
-                    int end=text.IndexOf('\0'); if(end>=0) text=text.Substring(0,end);
-                    return true;
-                }
-                finally { GlobalUnlock(data); }
-            } finally { CloseClipboard(); }
+                text=Marshal.PtrToStringUni(value,(int)(bytes/2));
+                int end=text.IndexOf('\0'); if(end>=0) text=text.Substring(0,end);
+                return true;
+            } finally { GlobalUnlock(value); }
         }
         internal static bool TryClearClipboard() {
             if(!OpenClipboard(IntPtr.Zero)) return false;

@@ -93,10 +93,11 @@ namespace ScumMiniMap {
 
     internal sealed class SidebarButton:Button {
         readonly Font sidebarFont=new Font("Segoe UI",7.5f,FontStyle.Bold);
-        bool selected,sectionHeader,expanded;
+        bool selected,sectionHeader,expanded,pill;
         internal bool Selected { get { return selected; } set { if(selected!=value) { selected=value;Invalidate(); } } }
         internal bool SectionHeader { get { return sectionHeader; } set { if(sectionHeader!=value) { sectionHeader=value;Invalidate(); } } }
         internal bool Expanded { get { return expanded; } set { if(expanded!=value) { expanded=value;Invalidate(); } } }
+        internal bool Pill { get { return pill; } set { if(pill!=value) { pill=value;Invalidate(); } } }
         internal SidebarButton() {
             SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer|ControlStyles.ResizeRedraw,true);
             FlatStyle=FlatStyle.Flat;UseVisualStyleBackColor=false;BackColor=FullMapSidebarStyle.Background;
@@ -117,7 +118,7 @@ namespace ScumMiniMap {
                 using(var format=new StringFormat { LineAlignment=StringAlignment.Center,Trimming=StringTrimming.EllipsisCharacter,
                     FormatFlags=StringFormatFlags.NoWrap })
                     e.Graphics.DrawString(Text,Font,textBrush,new Rectangle(22,0,Math.Max(0,Width-26),Height),format);
-            } else if(Height<=22 || selected)FullMapSidebarStyle.DrawMiniButton(e.Graphics,rect,Text,selected,Font,Enabled);
+            } else if(Height<=22 || selected || pill)FullMapSidebarStyle.DrawMiniButton(e.Graphics,rect,Text,selected,Font,Enabled);
             else FullMapSidebarStyle.DrawActionButton(e.Graphics,rect,Text,OverlayTheme.Surface,Font,Enabled);
             if(Focused && ShowFocusCues)ControlPaint.DrawFocusRectangle(e.Graphics,Rectangle.Inflate(rect,-4,-4),FullMapSidebarStyle.Muted,BackColor);
         }
@@ -184,9 +185,11 @@ namespace ScumMiniMap {
         internal int MaximumScrollX { get { return maximumScrollX; } }
         internal int MaximumScrollY { get { return maximumScrollY; } }
         internal Point ScrollOffset { get { return scrollOffset; } set { SetScrollOffset(value); } }
+        internal Action<int> WheelNavigation;
         internal SidebarScrollPanel() {
             wheel=new BatchedWheel(steps=> {
                 if(IsDisposed || Disposing)return;
+                if(WheelNavigation!=null) { WheelNavigation(steps);return; }
                 else if(maximumScrollX>0 && (((ModifierKeys&Keys.Shift)!=0) || maximumScrollY==0))ScrollBy(-steps*48,0);
                 else ScrollBy(0,-steps*48);
             });
@@ -1170,6 +1173,10 @@ namespace ScumMiniMap {
             size=new Size(Math.Max(240,Math.Min(800,size.Width)),Math.Max(240,Math.Min(800,size.Height)));
             if(fullMapMode) savedSize=size; else Size=size;
         }
+        internal void CloseAdminContextMenu() {
+            if(menu.Visible)menu.Close(ToolStripDropDownCloseReason.AppClicked);
+            Native.ReleaseCapture();
+        }
         readonly ContextMenuStrip menu;
         readonly ToolStripMenuItem fullMapWaypointMenu;
         public Action<int, Point> OnFullMapWheel;
@@ -1195,6 +1202,17 @@ namespace ScumMiniMap {
             int x=area.Left+(area.Width-mapSide)/2;
             int sidebarWidth=Math.Min(260,Math.Max(0,area.Right-x-mapSide));
             return new Rectangle(x,area.Top,mapSide+sidebarWidth,mapSide);
+        }
+        internal static Rectangle AdminPanelBounds(Rectangle area,Rectangle overlay,int width,int height,out bool dockedLeft) {
+            dockedLeft=false;
+            if(area.Width<=0 || area.Height<=0 || width<=0 || height<=0)return Rectangle.Empty;
+            int panelHeight=Math.Min(height,area.Height);
+            int top=Math.Max(area.Top,Math.Min(overlay.Top,area.Bottom-panelHeight));
+            Rectangle left=new Rectangle(overlay.Left-width,top,width,panelHeight);
+            Rectangle right=new Rectangle(overlay.Right,top,width,panelHeight);
+            if(left.Left>=area.Left && left.Right<=area.Right && left.Bottom<=area.Bottom) { dockedLeft=true;return left; }
+            if(right.Left>=area.Left && right.Right<=area.Right && right.Bottom<=area.Bottom)return right;
+            return Rectangle.Empty;
         }
         public bool FullMapMode {
             get { return fullMapMode; }

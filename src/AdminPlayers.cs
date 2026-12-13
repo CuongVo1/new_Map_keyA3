@@ -207,6 +207,7 @@ namespace ScumMiniMap {
         IList<AdminPlayer> adminPlayers=new List<AdminPlayer>().AsReadOnly();
         bool showAdminPlayers;
         bool playerToolsAwaitingReopen;
+        int adminPlayerToolOpening;
         bool IsPlayerTool(Form tool) {
             return tool!=null && (Object.ReferenceEquals(tool,adminPlayersPanel) || adminProfileWindows.Contains(tool));
         }

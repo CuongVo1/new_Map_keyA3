@@ -1249,6 +1249,7 @@ namespace ScumMiniMap {
             Native.TryGameClientBounds(gameMapWindow,out gameBounds);
             return ResolveMapBounds(engine.WpfManualMap,engine.WpfMapBounds,gameBounds,monitor.Bounds,System.Windows.Forms.Screen.AllScreens.Select(s=>s.Bounds).ToArray());
         }
+        internal System.Drawing.Rectangle AdminMapBounds { get { return TacticalBounds(); } }
         internal static System.Drawing.Rectangle ResolveMapBounds(bool manual,System.Drawing.Rectangle saved,System.Drawing.Rectangle game,System.Drawing.Rectangle monitor,System.Drawing.Rectangle[] monitors) {
             if(manual&&saved.Width>=640&&saved.Height>=420)return RecoverMapBounds(saved,monitors);
             return game.Width>0&&game.Height>0?game:monitor;
@@ -2014,20 +2015,16 @@ namespace ScumMiniMap {
                 } else {
                     var recovery=new StackPanel();
                     foreach(var setting in settings)addNative(recovery,setting);
-                    var adminToolsProperty=engine.GetType().GetProperty("AdminToolsEnabled",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic);
-                    var setAdminToolsMethod=engine.GetType().GetMethod("SetAdminToolsEnabled",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic);
-                    var showAdminCommandsMethod=engine.GetType().GetMethod("ShowAdminCommandsFromSettings",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic);
-                    Func<bool> actualAdminTools=()=>adminToolsProperty!=null&&(adminToolsProperty.GetValue(engine,null) as bool?)==true;
-                    var adminTools=new CheckBox { Content=Localization.Get("AdminToolsEnabled"),IsChecked=actualAdminTools(),Tag="admin-tools-enabled",Margin=new Thickness(0,12,0,8) };
+                    var adminTools=new CheckBox { Content=Localization.Get("AdminToolsEnabled"),IsChecked=engine.AdminToolsEnabled,Tag="admin-tools-enabled",Margin=new Thickness(0,12,0,8) };
                     adminTools.Click+=(s,e)=> {
-                        setAdminToolsMethod.Invoke(engine,new object[]{adminTools.IsChecked==true});
-                        adminTools.IsChecked=actualAdminTools();
+                        engine.SetAdminToolsEnabled(adminTools.IsChecked==true);
+                        adminTools.IsChecked=engine.AdminToolsEnabled;
                     };
                     recovery.Children.Add(adminTools);
                     var openAdmin=WpfFieldTheme.Button(Localization.Get("ControlAdminCommands"),()=> {
                         window.Close();
-                        showAdminCommandsMethod.Invoke(engine,null);
-                        adminTools.IsChecked=actualAdminTools();
+                        engine.ShowAdminCommandsFromSettings();
+                        adminTools.IsChecked=engine.AdminToolsEnabled;
                     });
                     openAdmin.Tag="open-admin-commands";recovery.Children.Add(openAdmin);
                     var data=WpfFieldTheme.Button(Localization.Get("OpenDataFolder"),()=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe","\""+engine.WpfDataFolder+"\"") {UseShellExecute=true}));data.Tag="text:OpenDataFolder";recovery.Children.Add(data);

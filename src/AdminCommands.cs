@@ -147,6 +147,13 @@ namespace ScumMiniMap {
         internal string ClipboardResponse;
     }
 
+    internal sealed class AdminClipboardResult {
+        internal bool Ready;
+        internal uint Sequence;
+        internal int NativeError;
+        internal string StopReason;
+    }
+
     static partial class Native {
         internal static bool AdminInputInProgress;
         internal static bool AdminKeysHeld() {
@@ -279,6 +286,57 @@ namespace ScumMiniMap {
                 result.Sequence=0;
             }
             return stop("clipboard-finalization");
+        }
+        internal static bool AdminClipboardTextSupported(string text) {
+            return AdminCommand.Valid(text);
+        }
+        internal static bool AdminClipboardOwned(IntPtr owner,uint sequence) {
+            if(owner==IntPtr.Zero || sequence==0 || GetClipboardSequenceNumber()!=sequence)return false;
+            IntPtr current=GetClipboardOwner();
+            if(current==IntPtr.Zero)return false;
+            uint ownerPid,currentPid;
+            GetWindowThreadProcessId(owner,out ownerPid);GetWindowThreadProcessId(current,out currentPid);
+            return ownerPid!=0 && ownerPid==currentPid;
+        }
+        internal static AdminClipboardResult PublishAdminClipboard(IntPtr owner,string text,uint leaseSequence,bool replace) {
+            var result=new AdminClipboardResult();
+            if(!AdminClipboardTextSupported(text)) { result.StopReason="clipboard-publication";return result; }
+            if(GetClipboardSequenceNumber()!=leaseSequence) { result.StopReason="clipboard-changed";return result; }
+            if(!OpenClipboard(owner)) { result.NativeError=System.Runtime.InteropServices.Marshal.GetLastWin32Error();result.StopReason="clipboard-busy";return result; }
+            try {
+                if((replace || GetClipboardSequenceNumber()==leaseSequence) && !EmptyClipboard()) {
+                    result.NativeError=System.Runtime.InteropServices.Marshal.GetLastWin32Error();result.StopReason="clipboard-publication";return result;
+                }
+                int bytes=(text.Length+1)*2;
+                IntPtr memory=GlobalAlloc(0x0042,(UIntPtr)bytes);
+                if(memory==IntPtr.Zero) { result.NativeError=System.Runtime.InteropServices.Marshal.GetLastWin32Error();result.StopReason="clipboard-publication";return result; }
+                IntPtr locked=GlobalLock(memory);
+                if(locked==IntPtr.Zero) { result.NativeError=System.Runtime.InteropServices.Marshal.GetLastWin32Error();GlobalFree(memory);result.StopReason="clipboard-publication";return result; }
+                try {
+                    System.Runtime.InteropServices.Marshal.Copy(text.ToCharArray(),0,locked,text.Length);
+                    System.Runtime.InteropServices.Marshal.WriteInt16(locked,text.Length*2,0);
+                } finally { GlobalUnlock(memory); }
+                if(SetClipboardData(13,memory)==IntPtr.Zero) {
+                    result.NativeError=System.Runtime.InteropServices.Marshal.GetLastWin32Error();GlobalFree(memory);result.StopReason="clipboard-publication";return result;
+                }
+                uint sequence=GetClipboardSequenceNumber();
+                if(sequence==0 || !AdminClipboardOwned(owner,sequence)) { result.StopReason="clipboard-owner";return result; }
+                result.Sequence=sequence;result.Ready=true;
+            } finally {
+                if(!CloseClipboard()) {
+                    result.NativeError=System.Runtime.InteropServices.Marshal.GetLastWin32Error();
+                    result.Ready=false;result.StopReason="clipboard-publication";
+                }
+            }
+            return result;
+        }
+        internal static Task<AdminClipboardResult> FinalizeAdminClipboard(IntPtr owner,string text,AdminClipboardResult publication,
+            Func<string> blockingGate) {
+            return AdminClipboardFinalization(publication,
+                ()=>OpenClipboard(owner),()=>CloseClipboard(),()=>GetClipboardSequenceNumber(),
+                ()=>AdminClipboardOwned(owner,publication.Sequence),
+                ()=> { string current;return TryReadOpenClipboardText(out current)&&current==text; },
+                blockingGate,Task.Delay);
         }
         // All key-downs require the original SCUM window and no intervening physical input.
         // The lease releases only our injected keys, including on failure/focus loss.
@@ -424,12 +482,21 @@ namespace ScumMiniMap {
         double relativeTeleportDistanceMeters=20;
         Form adminCommandsPanel;
         bool adminControlsCommandReturn;
-        bool adminPanelDismissedForFullMap;
         bool adminToolsEnabled;
         internal bool AdminToolsEnabled { get { return adminToolsEnabled; } }
         bool wpfAdminControlsRequested;
         Point? wpfAdminControlsLocation;
         bool WpfAdminControls { get { return WpfFieldConsoleRuntime.Active!=null; } }
+        internal static bool CanRestoreAdminTool(IntPtr foreground,IntPtr game,bool ownForeground) {
+            return game!=IntPtr.Zero && Native.IsGameWindow(game) && (foreground==game || ownForeground);
+        }
+        void RestoreAdminTool(Form tool,IntPtr game) {
+            if(tool==null || tool.IsDisposed || closing || !adminToolsEnabled)return;
+            IntPtr foreground=Native.GetForegroundWindow();
+            if(!CanRestoreAdminTool(foreground,game,Native.IsOurWindow(foreground)))return;
+            tool.WindowState=FormWindowState.Normal;tool.TopMost=true;tool.Show();tool.BringToFront();
+            if(!diagnosticMode)tool.Activate();
+        }
         internal void SetAdminToolsEnabled(bool enabled) {
             if(adminCommandBusy || relativeTeleportBusy)return;
             adminToolsEnabled=enabled;
@@ -613,7 +680,6 @@ namespace ScumMiniMap {
             }
             // Closing the controls returns to the attached tab; the same form and
             // its command/teleport choices remain available for the next click.
-            adminPanelDismissedForFullMap=false;
             SetAdminControlsExpanded(false);
             AdminControlsMapModeChanged();
             if(returnFocus && !diagnosticMode) {
@@ -711,7 +777,6 @@ namespace ScumMiniMap {
         }
         internal void ShowAdminCommandsFromSettings() {
             if(closing || adminCommandBusy)return;
-            adminPanelDismissedForFullMap=false;
             SaveSettings();
             ShowAdminCommands();
         }
@@ -730,7 +795,6 @@ namespace ScumMiniMap {
                 wpfAdminControlsRequested=true;
             }
             attachToMap=!wpf;
-            adminPanelDismissedForFullMap=false;
             if(userRequested && !wpf && !overlay.Visible)overlay.Show();
             if(adminCommandsPanel!=null && !adminCommandsPanel.IsDisposed) {
                 if(refreshAdminCommands!=null)refreshAdminCommands();
