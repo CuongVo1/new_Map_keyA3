@@ -3,7 +3,8 @@
 namespace ScumMiniMap {
     public enum AppControlAction {
         Settings, AddWaypoint, Search, ToggleOverlay, ZoomIn, ZoomOut, DeathMarker,
-        ResetZoom, ClearWaypoint, ZoneEditor, StartupGuide, PingDanger, PingLoot, PingPickup
+        ResetZoom, ClearWaypoint, ZoneEditor, StartupGuide, PingDanger, PingLoot, PingPickup,
+        AdminCommands, AdminTeleport, AdminPlayers
     }
 
     // One binding catalogue is shared by settings, setup guides and input dispatch.
@@ -13,7 +14,8 @@ namespace ScumMiniMap {
             AppControlAction.ToggleOverlay, AppControlAction.ZoomIn, AppControlAction.ZoomOut,
             AppControlAction.DeathMarker, AppControlAction.ResetZoom, AppControlAction.ClearWaypoint,
             AppControlAction.ZoneEditor, AppControlAction.StartupGuide,
-            AppControlAction.PingDanger, AppControlAction.PingLoot, AppControlAction.PingPickup
+            AppControlAction.PingDanger, AppControlAction.PingLoot, AppControlAction.PingPickup,
+            AppControlAction.AdminCommands, AppControlAction.AdminTeleport, AppControlAction.AdminPlayers
         };
         readonly int[] keys = new int[AllActions.Length];
         readonly int[] scans = new int[AllActions.Length];
@@ -65,6 +67,9 @@ namespace ScumMiniMap {
                 case AppControlAction.ClearWaypoint: return "ClearWaypoint";
                 case AppControlAction.ZoneEditor: return "SidebarZoneEditor";
                 case AppControlAction.StartupGuide: return "OpenStartupGuide";
+                case AppControlAction.AdminCommands: return "ControlAdminCommands";
+                case AppControlAction.AdminTeleport: return "AdminTeleportMenu";
+                case AppControlAction.AdminPlayers: return "PlayersTitle";
                 default: throw new ArgumentOutOfRangeException("action");
             }
         }
