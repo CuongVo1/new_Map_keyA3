@@ -172,3 +172,4 @@ Settings, keys, saved places, presets and retained group memberships persist in 
 
 Native-language review, real-game acceptance, Narrator/high contrast, mixed-DPI hardware and current WPF OBS capture remain pending. Small-window fitting is covered locally and does not certify every display combination.
 "# scum_Map_keyA3" 
+"# scum_Map_keyA3" 
