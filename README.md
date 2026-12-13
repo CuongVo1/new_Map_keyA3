@@ -164,3 +164,4 @@ Tactical map, HUD, setup, Settings, Routes and groups WPF interface; sharing req
 Admin/player/profile/spawn tools Some native dialogs; relevant SCUM permission required. A submitted command is not proof of execution.
 Arbitrary terrain images, directional cone, detailed compass, history hover timestamps, admin-player overlays Original frontend remains required for complete presentation.
 Native-language review, real-game acceptance, Narrator/high contrast, mixed-DPI hardware and current WPF OBS capture remain pending. Small-window fitting is covered locally and does not certify every display combination.
+"# new_Map_keyA3" 
