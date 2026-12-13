@@ -492,9 +492,26 @@ namespace ScumMiniMap {
             if(NavigatePeer!=null&&State!=null)foreach(var peer in State.Peers.Where(p=>MarkerDistance(MapWindow.ToMap(p.Position),target)<=14/MapSide(State,ActualWidth,ActualHeight,Compact))) { string id=peer.Id;var follow=new MenuItem { Header=Localization.Get("SquadFollow")+": "+peer.Name };follow.Click+=(s,e)=>NavigatePeer(id);menu.Items.Add(follow); }
             if(PingAt!=null)for(int i=0;i<3;i++) { int kind=i;var ping=new MenuItem { Header=Localization.Get(new[]{"PingDanger","PingLoot","PingPickup"}[i]),IsEnabled=PingAvailable==null||PingAvailable(),ToolTip=Localization.Get("SquadPingHelp") };ping.Click+=(s,e)=>PingAt(kind,target);menu.Items.Add(ping); }
             menu.Items.Add(new Separator());var clear=new MenuItem { Header=Localization.Get("WpfClearRoute"),IsEnabled=State!=null&&(State.Target!=null||State.LocalRoute.Length>0) };clear.Click+=(s,e)=> { if(ClearRouteRequested!=null)ClearRouteRequested(); };menu.Items.Add(clear);
+            if(AdminActions!=null) {
+                var adminActions=AdminActions(target);
+                if(adminActions!=null&&adminActions.Length>0) {
+                    var admin=new MenuItem { Header=Localization.Get("ControlAdminCommands") };
+                    foreach(var action in adminActions) {
+                        if(action.Name==null)admin.Items.Add(new Separator());
+                        else admin.Items.Add(AdminMenuItem(action));
+                    }
+                    menu.Items.Add(admin);
+                }
+            }
             var saved=State==null||State.Saved==null?null:State.Saved.Where(z=>z.Points!=null&&z.Points.Length==1&&MarkerDistance(target,z.Centroid)<=14/MapSide(State,ActualWidth,ActualHeight,Compact)).OrderByDescending(z=>z.IsDeathMarker).ThenBy(z=>MarkerDistance(target,z.Centroid)).FirstOrDefault();
             if(saved!=null&&MarkerDistance(target,saved.Centroid)<=14/MapSide(State,ActualWidth,ActualHeight,Compact)) { var delete=new MenuItem { Header=Localization.T("DeleteWaypointNamed",saved.DisplayName) };delete.Click+=(s,e)=> { if(DeleteWaypointRequested!=null)DeleteWaypointRequested(saved); };menu.Items.Add(delete); }
             return menu;
+        }
+        static MenuItem AdminMenuItem(MapWindow.AdminMapAction action) {
+            var item=new MenuItem { Header=action.Name,Tag=action.Command,IsEnabled=action.Enabled,IsCheckable=action.Children==null&&action.Checked,IsChecked=action.Checked,ToolTip=action.Help };
+            if(action.Children!=null)foreach(var child in action.Children)item.Items.Add(AdminMenuItem(child));
+            if(action.Invoke!=null)item.Click+=(s,e)=>action.Invoke();
+            return item;
         }
         internal Action<int> ZoomRequested;
         internal Action<DrawingPoint> NavigateAt,WaypointAt,RouteStopAt;
@@ -505,6 +522,7 @@ namespace ScumMiniMap {
         internal Action RouteUndo,RouteClear,RoutesRequested;
         internal Func<bool> PingAvailable;
         internal Action<MapZone> NavigateShared,RouteDestination;
+        internal Func<DrawingPoint,MapWindow.AdminMapAction[]> AdminActions;
         internal Canvas ContextHost;
         Border openContext;
         Point contextAnchor;
@@ -1350,6 +1368,7 @@ namespace ScumMiniMap {
             tacticalMap.RouteNavigate=StartSquadRoute;tacticalMap.RouteRemove=RemoveOwnRouteStop;tacticalMap.RouteKind=ChangeOwnRouteKind;tacticalMap.RouteUndo=UndoOwnRouteStop;tacticalMap.RouteClear=ClearOwnRoute;tacticalMap.NavigatePeer=FollowSquadPeer;
             tacticalMap.ClearRouteRequested=ClearMapRoute;tacticalMap.StopNavigationRequested=()=> { StopSquadNavigation();Refresh(); };tacticalMap.DeleteWaypointRequested=marker=> { engine.WpfDeleteWaypoint(marker);Refresh(); };
             tacticalMap.NavigateAt=p=>NavigateDestination(engine.WpfClickedTarget(p,(float)(8/Math.Max(1,Math.Min(tacticalMap.ActualWidth,tacticalMap.ActualHeight)*(tacticalMap.State!=null?tacticalMap.State.Zoom:1f)))));tacticalMap.WaypointAt=p=>ShowAddWaypoint(p);tacticalMap.ZoomRequested=d=> { engine.WpfZoom(true,d);RefreshCamera(); };tacticalMap.PanChanged=p=> { engine.WpfPan(p);RefreshCamera(); };
+            tacticalMap.AdminActions=p=>engine.WpfMapAdminActions(p);
             tacticalMap.NavigateShared=NavigateDestination;
             // The sidebar overlays the full monitor viewport; toggling it must not move the camera.
             var scene=new Grid();Grid.SetColumnSpan(scene,2);scene.Children.Add(tacticalMap);

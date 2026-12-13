@@ -1421,6 +1421,7 @@ namespace ScumMiniMap {
             trayMenu.Items.Add(Localization.Get("FullMap"),null,(s,e)=>TriggerFullMap());
             trayMenu.Items.Add(Localization.Get("SearchPlaceOrGrid"),null,(s,e)=>ShowZoneSearch());
             trayMenu.Items.Add(Localization.Get("OpenStartupGuide"),null,(s,e)=> { if(WpfFieldConsoleRuntime.Active!=null)WpfFieldConsoleRuntime.Active.Handle(AppControlAction.StartupGuide);else OpenStartupGuide(); });
+            trayMenu.Items.Add(Localization.Get("ControlAdminCommands"),null,(s,e)=>ShowAdminCommands());
             trayMenu.Items.Add(Localization.Get("TrayCheckUpdates"),null,(s,e)=>CheckForUpdates(true)).Enabled=!Program.IsTestBuild;
             trayMenu.Items.Add(Localization.Get("JoinDiscord"),null,(s,e)=>{ try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName="https://discord.gg/MYzcGaFDMn", UseShellExecute=true }); } catch {} });
             trayMenu.Items.Add(Localization.Get("TrayShowHide"),null,(s,e)=>ToggleOverlay());

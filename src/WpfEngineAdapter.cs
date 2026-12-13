@@ -294,11 +294,19 @@ namespace ScumMiniMap {
             SettingsChanged();return true;
         }
         internal void WpfNativeTool(AppControlAction action) {
-            switch(action) { case AppControlAction.DeathMarker:TriggerDeathMarker();break;case AppControlAction.ZoneEditor:OpenZoneImport(null);break;case AppControlAction.ResetZoom:fullMapZoom=zoom=targetZoom=1;SettingsChanged();break; }
+            switch(action) {
+                case AppControlAction.DeathMarker:TriggerDeathMarker();break;
+                case AppControlAction.ZoneEditor:OpenZoneImport(null);break;
+                case AppControlAction.ResetZoom:fullMapZoom=zoom=targetZoom=1;SettingsChanged();break;
+                case AppControlAction.AdminCommands:ShowAdminCommands();break;
+                case AppControlAction.AdminTeleport:ShowAdminControlsSection(true);break;
+                case AppControlAction.AdminPlayers:ShowAdminPlayers();break;
+            }
         }
         internal void WpfExit() { ExitApp(); }
         internal void WpfPrepareExit() {
             WpfVerifyAccess();if(closing)return;
+            SetAdminToolsEnabled(false);
             closing=true;
             Native.CancelActiveCopy();timer.Stop();SaveSettings();
         }
