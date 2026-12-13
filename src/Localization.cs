@@ -1198,7 +1198,7 @@ public static readonly Dictionary<string, string> StringsEn = new Dictionary<str
             { "PrivatePositionJoin", "Join group" },
             { "PrivatePositionHost", "Host group" },
             { "RotateMinimap", "Turn the map as I turn" },
-            { "PrivatePositions", "Squad GPS" },
+            { "PrivatePositions", "Private positions" },
             { "PrivatePositionName", "Your name" },
             { "PrivatePositionFolder", "Choose private shared folder" },
             { "PrivatePositionKey", "Group key" },
