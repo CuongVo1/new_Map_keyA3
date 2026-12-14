@@ -19,10 +19,10 @@ class SquadUiTests {
         var engine=Get(runtime,"engine");var asm=runtime.GetType().Assembly;var assigned=new Dictionary<object,int>();
         var window=(Window)Call(runtime,"BuildSettings",0);window.ShowActivated=false;window.Show();Pump();
         try {
-            var nav=Children(window).OfType<ListBox>().Single(c=>c.Tag as string=="settings-categories");
-            Action<int> select=index=> {nav.SelectedItem=nav.Items.Cast<ListBoxItem>().Single(item=>item.Tag as string=="settings-category:"+index);Pump();window.UpdateLayout();};
-            Check(nav.Items.Count==6&&nav.Items.Cast<ListBoxItem>().All(item=>System.Windows.Automation.AutomationProperties.GetName(item).Length>0),"Settings has six named categories with a selected-item state");
-            var footer=Children(window).OfType<DockPanel>().Single(p=>p.Tag as string=="settings-footer");Check(Children(footer).OfType<Button>().Count()==1,"Settings footer contains only Done");
+            var nav=Children(window).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories");
+            Action<int> select=index=> {nav.Children.OfType<Button>().Single(item=>item.Tag as string=="settings-category:"+index).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();window.UpdateLayout();};
+            Check(nav.Children.OfType<Button>().Count()==6&&nav.Children.OfType<Button>().All(item=>System.Windows.Automation.AutomationProperties.GetName(item).Length>0),"Settings has six named categories");
+            var footer=Children(window).OfType<Border>().Single(b=>b.Height==74&&Children(b).OfType<Button>().Any(button=>button.Content as string=="Done"));Check(Children(footer).OfType<Button>().Count()==1,"Settings footer contains only Done");
             foreach(int index in new[]{0,2,3,1,4,5}) {
                 select(index);
                 foreach(var control in Children(window).OfType<FrameworkElement>().Where(c=>c.Resources.Contains("native-setting"))) {var setting=control.Resources["native-setting"];Check(!assigned.ContainsKey(setting),"Native setting appears in only one category: "+Get(setting,"GroupKey")+" / "+((System.Windows.Forms.Control)Get(setting,"Control")).Text);assigned.Add(setting,index);}
@@ -41,13 +41,13 @@ class SquadUiTests {
             }
             select(1);Check(Children(window).OfType<Button>().Count(b=>b.MinWidth==88)==20,"Shortcuts retains all seventeen MiniMap actions and three SCUM bindings");
             select(3);var input=Children(window).OfType<TextBox>().First(t=>t.Resources.Contains("commit-number"));string valid=input.Text;input.Text="invalid";select(0);
-            Check(((ListBoxItem)nav.SelectedItem).Tag as string=="settings-category:3"&&input.Text=="invalid"&&System.Windows.Automation.AutomationProperties.GetItemStatus(input).Length>0,"Category switching retains and explains invalid numeric edits");
+            Check(Children(window).OfType<Expander>().Any(e=>e.Tag as string=="settings-section:SecTrackingZoom")&&input.Text=="invalid"&&System.Windows.Automation.AutomationProperties.GetItemStatus(input).Length>0,"Category switching retains and explains invalid numeric edits");
             var tracking=Children(window).OfType<Expander>().Single(e=>e.Tag as string=="settings-section:SecTrackingZoom");tracking.IsExpanded=false;select(0);
-            Check(tracking.IsExpanded&&((ListBoxItem)nav.SelectedItem).Tag as string=="settings-category:3","Invalid input in a collapsed section is revealed before category navigation");
+            Check(tracking.IsExpanded&&Children(window).OfType<Expander>().Any(e=>e.Tag as string=="settings-section:SecTrackingZoom"),"Invalid input in a collapsed section is revealed before category navigation");
             var keyboard=InputManager.Current.PrimaryKeyboardDevice;var source=PresentationSource.FromVisual(window);
             window.RaiseEvent(new KeyEventArgs(keyboard,source,Environment.TickCount,Key.Tab) {RoutedEvent=Keyboard.PreviewKeyDownEvent});
-            Check(((ListBoxItem)nav.SelectedItem).Tag as string=="settings-category:3","Ordinary Tab does not change the selected Settings category");
-            input.Text=valid;select(0);Check(((ListBoxItem)nav.SelectedItem).Tag as string=="settings-category:0","Correcting the value permits category navigation");
+            Check(Children(window).OfType<Expander>().Any(e=>e.Tag as string=="settings-section:SecTrackingZoom"),"Ordinary Tab does not change the current Settings category");
+            input.Text=valid;select(0);Check(Children(window).OfType<Expander>().Any(e=>e.Tag as string=="settings-section:SecGeneral"),"Correcting the value permits category navigation");
             select(2);var markers=Children(window).OfType<Expander>().Single(e=>e.Tag as string=="settings-section:SettingsMarkers");markers.IsExpanded=true;select(0);select(2);
             Check(Children(window).OfType<Expander>().Single(e=>e.Tag as string=="settings-section:SettingsMarkers").IsExpanded,"Section expansion survives category changes in the same Settings window");
             var contentScroll=Children(window).OfType<ScrollViewer>().Single(v=>v.Content is StackPanel);contentScroll.ScrollToEnd();Pump();select(3);Pump();Check(contentScroll.VerticalOffset==0,"Changing category starts at the top of its content");
@@ -56,8 +56,8 @@ class SquadUiTests {
         try {
             foreach(int index in new[]{0,3,8,6,14,19}) {
                 language.SetValue(null,Enum.ToObject(language.PropertyType,index),null);Call(engine,"WpfRebuildSettings");
-                foreach(int page in new[]{0,2,4,5}) {var translated=(Window)Call(runtime,"BuildSettings",page);translated.ShowActivated=false;translated.Show();Pump();translated.UpdateLayout();var nav=Children(translated).OfType<ListBox>().Single(c=>c.Tag as string=="settings-categories");
-                    Check(nav.Items.Cast<ListBoxItem>().All(item=>((TextBlock)item.Content).TextWrapping==TextWrapping.Wrap&&System.Windows.Automation.AutomationProperties.GetName(item).Length>0),"Translated category names wrap and retain programmatic labels: "+index+" / "+page);
+                foreach(int page in new[]{0,2,4,5}) {var translated=(Window)Call(runtime,"BuildSettings",page);translated.ShowActivated=false;translated.Show();Pump();translated.UpdateLayout();var nav=Children(translated).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories");
+                    Check(nav.Children.OfType<Button>().Count()==6&&nav.Children.OfType<Button>().All(item=>System.Windows.Automation.AutomationProperties.GetName(item).Length>0)&&Children(nav).OfType<TextBlock>().All(text=>text.TextWrapping==TextWrapping.Wrap),"Translated category names wrap and retain programmatic labels: "+index+" / "+page);
                     Capture(translated,Path.Combine(folder,"settings-after-"+index+"-"+page+".png"));translated.Close();}
             }
         }finally {language.SetValue(null,original,null);Call(engine,"WpfRebuildSettings");}

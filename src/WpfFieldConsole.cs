@@ -2077,7 +2077,7 @@ namespace ScumMiniMap {
                 search.ToolTip=Localization.Get("ShortcutSearch");System.Windows.Automation.AutomationProperties.SetName(search,Localization.Get("ShortcutSearch"));closeTop.ToolTip=Localization.Get("Settings");drawerClose.ToolTip=Localization.Get("Settings");
                 for(int i=0;i<4;i++)summaryLabels[i].Text=Localization.Get(summaryKeys[i]);
                 for(int i=0;i<order.Length;i++) {
-                    int index=order[i];string title=Localization.Get(keys[index]).ToUpperInvariant();string description=Localization.Get(moduleDescriptionKeys[index]);tileTitles[index].Text=title;tileDescriptions[index].Text=description;tileSearchText[index]=(title+" "+description).ToLowerInvariant();items[index].ToolTip=title;
+                    int index=order[i];string title=Localization.Get(keys[index]).ToUpperInvariant();string description=Localization.Get(moduleDescriptionKeys[index]);tileTitles[index].Text=title;tileDescriptions[index].Text=description;tileSearchText[index]=(title+" "+description).ToLowerInvariant();items[index].ToolTip=title;System.Windows.Automation.AutomationProperties.SetName(items[index],title);
                 }
                 if(currentPage>=0) { drawerTitle.Text=Localization.Get(keys[currentPage]);drawerDescription.Text=Localization.Get(moduleDescriptionKeys[currentPage]); }
                 refreshSummary();
