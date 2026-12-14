@@ -50,7 +50,7 @@ GuideTrackingTest|Potem nacisnę Copy Location, sprawdzę kopiowanie współrzę
 GuideDontShow|Nie pokazuj tej instrukcji automatycznie, także po aktualizacjach. Mogę otworzyć ją w Ustawieniach.
 GuideUseNumpad|Użyj Num / w MiniMap
 FirstTimeGuideTitle|Instrukcja pierwszego uruchomienia
-FirstTimeGuideBody|1. Pobierz pełny ZIP z kanału pobierania. Wybierz Wyodrębnij wszystkie i uruchom SkynettMiniMap.exe z rozpakowanego folderu. Pozostaw assets obok EXE. Nie uruchamiaj wewnątrz ZIP. Wymagane są Windows 64-bit i .NET Framework 4.8.\n\n2. Ustaw SCUM w oknie lub oknie bez ramek i wczytaj postać.\n\n3. SCUM: OPTIONS → MOUSE & KEYBOARD → CONTROLS → UI → COPY LOCATION → Num / → APPLY. Num / to DZIELENIE na klawiaturze numerycznej, a nie / na głównej.\n\n4. MiniMap: NumPad / jako pojedynczy klawisz bez Ctrl, Shift ani Alt. Klawisze mapy i czatu też muszą odpowiadać SCUM. Brak klawiatury numerycznej? Wybierz wolny klawisz, zastosuj go w SCUM i ustaw TEN SAM KLAWISZ W SCUM I MINIMAP. Zmiana tylko jednej aplikacji nie wystarczy.\n\n5. Na każdej stronie przytrzymaj Dalej przez sekundę i puść. Ustaw rozmiar, położenie i wygląd oraz ukończ ostatnią stronę. Grupy są opcjonalne.\n\n6. Zamknij ustawienia, czat i ekwipunek. W SCUM naciśnij Copy Location: współrzędne muszą się skopiować. Rusz się i sprawdź ruch znacznika. Domyślnie Home otwiera ustawienia, a ? kreator. Jeśli nadal nie działa, otwórz zgłoszenie z wersją i zdjęciami obu przypisań.
+FirstTimeGuideBody|1. Pobierz pełny ZIP z kanału pobierania. Wybierz Wyodrębnij wszystkie i uruchom A3 Tactical Navigator.exe z rozpakowanego folderu. Pozostaw assets obok EXE. Nie uruchamiaj wewnątrz ZIP. Wymagane są Windows 64-bit i .NET Framework 4.8.\n\n2. Ustaw SCUM w oknie lub oknie bez ramek i wczytaj postać.\n\n3. SCUM: OPTIONS → MOUSE & KEYBOARD → CONTROLS → UI → COPY LOCATION → Num / → APPLY. Num / to DZIELENIE na klawiaturze numerycznej, a nie / na głównej.\n\n4. MiniMap: NumPad / jako pojedynczy klawisz bez Ctrl, Shift ani Alt. Klawisze mapy i czatu też muszą odpowiadać SCUM. Brak klawiatury numerycznej? Wybierz wolny klawisz, zastosuj go w SCUM i ustaw TEN SAM KLAWISZ W SCUM I MINIMAP. Zmiana tylko jednej aplikacji nie wystarczy.\n\n5. Na każdej stronie przytrzymaj Dalej przez sekundę i puść. Ustaw rozmiar, położenie i wygląd oraz ukończ ostatnią stronę. Grupy są opcjonalne.\n\n6. Zamknij ustawienia, czat i ekwipunek. W SCUM naciśnij Copy Location: współrzędne muszą się skopiować. Rusz się i sprawdź ruch znacznika. Domyślnie Home otwiera ustawienia, a ? kreator. Jeśli nadal nie działa, otwórz zgłoszenie z wersją i zdjęciami obu przypisań.
 SoloRoute|Trasa solo
 OwnRoute|Twoja trasa
 RouteList|Trasy
@@ -131,7 +131,7 @@ PrivatePositionKey|Klucz grupy
 PrivatePositionNewKey|Utwórz i skopiuj klucz
 PrivatePositionInvalid|Połączenie nieudane. Sprawdź adres, port, nazwę, klucz i zezwolenie TCP w zaporze.
 PrivatePositionHelp|Host przekazuje znajomym IP, port i klucz. Dołączający wpisują te dane. Wymaga LAN, VPN lub przekierowania portu TCP. Tylko ta sesja; pozycje wygasają po 30 sekundach.
-ZoneAssociationInfo|MiniMap jest dostępny w menu Otwórz za pomocą dla plików TSV. Kliknij plik stref TSV prawym przyciskiem, wybierz Otwórz za pomocą → SCUM MiniMap i Zawsze, aby otwierać dwuklikiem. Inne pliki TSV mogą używać innej aplikacji.
+ZoneAssociationInfo|MiniMap jest dostępny w menu Otwórz za pomocą dla plików TSV. Kliknij plik stref TSV prawym przyciskiem, wybierz Otwórz za pomocą → A3 Tactical Navigator i Zawsze, aby otwierać dwuklikiem. Inne pliki TSV mogą używać innej aplikacji.
 EnableZoneTsv|Włącz otwieranie stref TSV
 ZoneOpenError|Nie można otworzyć pliku stref: {0}
 NameThisMap|Nazwij tę mapę
@@ -189,7 +189,7 @@ ZeDrawingHelp|Rysuj i edytuj na mapie docelowej. Kółko: przybliżenie. Środko
 ZeEditOutline|Edytuj obrys
 ZeDrawRectangle|Rysuj prostokąt
 ZeDrawPolygon|Rysuj wielokąt
-TutorialWelcome|Witaj w SCUM MiniMap
+TutorialWelcome|Witaj w A3 Tactical Navigator
 TutorialFilters|Wszystkie warstwy mapy są domyślnie włączone poza polowaniem i wędkarstwem. Wybierz widoczne elementy na pasku bocznym.
 TutorialSettings|Naciśnij {0}, aby otworzyć ustawienia. Zmienisz tam język, rozmiar mapy, przezroczystość i przypisania klawiszy.
 TutorialMap|Naciśnij {0}, aby otworzyć pełną mapę. Kliknij miejsce lewym przyciskiem, aby ustawić punkt trasy. Użyj kółka myszy do przybliżania i przeciągnij mapę, aby ją przesunąć.
@@ -384,9 +384,9 @@ SpawnCartSelect|Wybierz co najmniej jeden przedmiot. Kliknij dwukrotnie, aby go 
 SpawnCartUnconfirmed|Wysłanie polecenia nie potwierdza utworzenia przedmiotów przez serwer.
 SpawnCartKitFilter|Zestawy przedmiotów SCUM (*.tsv)|*.tsv
 AdminPanelSettings|Panel poleceń administratora
-UpdateInstallTitle|Zainstaluj aktualizację SCUM MiniMap
-UpdateInstallPrompt|Znaleziono uruchomiony SCUM MiniMap v{0}:\n{1}\n\nZainstalować tam v{2}? MiniMap zamknie się, zaktualizuje i uruchomi ponownie. SCUM pozostanie uruchomiony.
-UpdateInstallChoose|Wybierz zainstalowany plik wykonywalny SCUM MiniMap
+UpdateInstallTitle|Zainstaluj aktualizację A3 Tactical Navigator
+UpdateInstallPrompt|Znaleziono uruchomiony A3 Tactical Navigator v{0}:\n{1}\n\nZainstalować tam v{2}? MiniMap zamknie się, zaktualizuje i uruchomi ponownie. SCUM pozostanie uruchomiony.
+UpdateInstallChoose|Wybierz zainstalowany plik wykonywalny A3 Tactical Navigator
 UpdateInstallAmbiguous|Uruchomiono więcej niż jedną instalację MiniMap. Wybierz plik wykonywalny do aktualizacji.
 AdminRailTeleport|Teleportacja
 ClearDeathMarkers|Usuń znaczniki śmierci
@@ -427,8 +427,8 @@ WizardBtnResetDefaults|PRZYWRÓĆ DOMYŚLNE
 WizardBtnCapture|PRZECHWYĆ
 WizardBtnSkip|POMIŃ KROK >>
 WizardTabKeybinds|03. KLAWISZE
-WizardTitle|Skynett MiniMap — przewodnik terenowy
-WizardBranding|SKYNETT — ROZPOZNANIE TAKTYCZNE // ASYSTENT HUD
+WizardTitle|A3 Tactical Navigator — przewodnik terenowy
+WizardBranding|A3 TACTICAL NAVIGATOR — ROZPOZNANIE TAKTYCZNE // ASYSTENT HUD
 WizardTagline|Telemetria wyspy SCUM, nawigacja i radar taktyczny
 WizardTabOverview|01. PRZEGLĄD
 WizardTabControls|02. STEROWANIE
@@ -440,7 +440,7 @@ WizardBtnNext|NASTĘPNY >
 WizardBtnFinish|URUCHOM HUD
 OpenStartupGuide|Pierwsze kroki…
 WzOvTitle1|Bez wstrzykiwania DLL
-WzOvDesc1|Skynett MiniMap działa całkowicie poza procesem SCUM, bez modyfikacji plików gry, przechwytywania pamięci ani wstrzykiwania kodu.
+WzOvDesc1|A3 Tactical Navigator działa całkowicie poza procesem SCUM, bez modyfikacji plików gry, przechwytywania pamięci ani wstrzykiwania kodu.
 WzOvTitle2|Zalecany tryb wyświetlania
 WzOvDesc2|Ustaw SCUM w trybie okna bez ramek lub pełnego ekranu bez ramek, aby poprawnie wyświetlać nakładkę i swobodnie używać myszy.
 WzOvTitle4|Nawigacja drogowa
@@ -483,7 +483,6 @@ BiomeMediterranean|Biom śródziemnomorski
 BiomeMountain|Góry
 Boar|Dzik
 Cancel|Anuluj
-CheckUpdatesGitHub|Sprawdź aktualizacje (GitHub)…
 Chicken|Kura
 ClearAllCustomZones|Usuń wszystkie własne strefy i punkty trasy…
 ClearAllZonesConfirm|Trwale usunąć wszystkie własne strefy i punkty trasy ({0})?
@@ -510,12 +509,11 @@ GridLabels|Numery siatki / etykiety sektorów (D4, C3 itd.)
 GridOpacity|Przezroczystość siatki: {0}%
 HabitatGuide|Przewodnik po siedliskach
 HabitatHelp|Wybierz gatunki w Łowieniu lub Polowaniu, aby pokazać granice. Kontury ryb odpowiadają opublikowanym obszarom pojawiania się, a nie liniom brzegowym. Obszary łowieckie opierają się na przewodniku biomów ScumMap; przypisania gatunków różnią się między źródłami i nie gwarantują pojawiania się. Aktywność, głębokość, pora, przynęta i populacja serwera wpływają na dostępność. Dotychczasowe POI łowienia i polowania pozostają oddzielne.
-HeaderMapZones|SKYNETT / STREFY MAPY
-HeaderSettings|SKYNETT / USTAWIENIA v{0}
-HeaderWaypoint|SKYNETT / PUNKT TRASY
+HeaderMapZones|A3 TACTICAL NAVIGATOR / STREFY MAPY
+HeaderSettings|A3 TACTICAL NAVIGATOR / USTAWIENIA
+HeaderWaypoint|A3 TACTICAL NAVIGATOR / PUNKT TRASY
 Horse|Koń
 HuntingLegendNote|* Zmutowane bestie rzadko pojawiają się w tych biomach
-JoinDiscord|Dołącz do społeczności Discord…
 KeyRebindingWizard|Kreator klawiszy SCUM i MiniMap…
 KeyWizardCancel|Anuluj
 KeyWizardCaptureCancelled|Anulowano przechwytywanie klawisza.
@@ -631,8 +629,8 @@ StatusSummary|Automatyczne żądania: {0} | Odpowiedzi: {1}
 TrayCheckUpdates|Sprawdź aktualizacje…
 TrayExit|Zakończ
 TrayShowHide|Pokaż / ukryj mapę
-UpdateAvailableDialogMsg|Dostępna jest nowsza wersja SCUM MiniMap.\n\nBieżąca wersja: v{0}\nNajnowsza na GitHub: v{1}\nPobieranie: {2}\n\nPobrać aktualizację teraz?
-UpdateAvailableDialogTitle|Dostępna aktualizacja — SkynettMiniMap
+UpdateAvailableDialogMsg|Dostępna jest nowsza wersja A3 Tactical Navigator.\n\nBieżąca wersja: v{0}\nNajnowsza na GitHub: v{1}\nPobieranie: {2}\n\nPobrać aktualizację teraz?
+UpdateAvailableDialogTitle|Dostępna aktualizacja — A3 Tactical Navigator
 UpdateAvailableNote|Dostępna aktualizacja: v{0}! Naciśnij {1}, aby poznać szczegóły.
 UpdateCheckTitle|Sprawdzanie aktualizacji
 UpdateConnectError|Nie udało się pobrać informacji o wydaniu GitHub. Sprawdź połączenie lub spróbuj później.
@@ -803,7 +801,7 @@ SidebarScrollHint|Panel boczny: kółko lub pasek przewijania
 SidebarExitHint|{0} / Esc: zamknij pełną mapę
 HistoryEnabled|Historia pozycji
 HistoryHover|Czas historii po wskazaniu
-AlreadyRunningMsg|SCUM MiniMap już działa. Znajdź ikonę w zasobniku systemowym Windows (obok zegara), aby otworzyć Ustawienia lub mapę.
+AlreadyRunningMsg|A3 Tactical Navigator już działa. Znajdź ikonę w zasobniku systemowym Windows (obok zegara), aby otworzyć Ustawienia lub mapę.
 ConfirmRemoveAdminCommand|Usunąć polecenie administratora „{0}”?
 ConfirmTeleportHere|Sprowadzić {0} do swojej lokalizacji?
 PresetOtherMap|Ten zestaw ustawień należy do innej mapy.

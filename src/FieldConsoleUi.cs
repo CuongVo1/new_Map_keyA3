@@ -73,11 +73,10 @@ namespace ScumMiniMap {
         internal static void Compose(Form form,Action dismiss) {
             form.FormBorderStyle=FormBorderStyle.None;form.Padding=new Padding(1);form.BackColor=OverlayTheme.Background;form.Font=OverlayTheme.UiFont(11);form.KeyPreview=true;
             var header=new Panel { Dock=DockStyle.Top,Height=64,Padding=new Padding(20,10,20,8),BackColor=OverlayTheme.Background };
-            var title=new Label { Text=Localization.Get("Settings"),Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleLeft,Font=OverlayTheme.UiFont(22,FontStyle.Bold),ForeColor=OverlayTheme.Ink };
-            var version=new Label { Text="v"+MapWindow.VersionString+(Program.IsTestBuild?" TEST":""),Dock=DockStyle.Right,Width=100,TextAlign=ContentAlignment.MiddleRight,Font=OverlayTheme.UiFont(10),ForeColor=OverlayTheme.InkMuted };
+            var title=new Label { Text="A3 Tactical Navigator — "+Localization.Get("Settings"),Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleLeft,Font=OverlayTheme.UiFont(22,FontStyle.Bold),ForeColor=OverlayTheme.Ink };
             title.MouseDown+=(sender,args)=> { if(args.Button==MouseButtons.Left) { ReleaseCapture();SendMessage(form.Handle,0xA1,new IntPtr(2),IntPtr.Zero); } };
-            header.Controls.Add(title);header.Controls.Add(version);form.Controls.Add(header);
-            form.TextChanged+=(sender,args)=>title.Text=Localization.Get("Settings");
+            header.Controls.Add(title);form.Controls.Add(header);
+            form.TextChanged+=(sender,args)=>title.Text="A3 Tactical Navigator — "+Localization.Get("Settings");
             form.Paint+=(sender,args)=> { using(var edge=new Pen(OverlayTheme.Border))args.Graphics.DrawRectangle(edge,0,0,form.ClientSize.Width-1,form.ClientSize.Height-1); };
             form.KeyDown+=(sender,args)=> { if(args.KeyCode==Keys.Escape) { dismiss();args.Handled=true;args.SuppressKeyPress=true; } };
         }

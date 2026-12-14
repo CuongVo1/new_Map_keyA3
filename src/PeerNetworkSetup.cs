@@ -96,7 +96,7 @@ namespace ScumMiniMap {
         internal static PeerFirewallRule Expected(string application,int port) {
             if(string.IsNullOrWhiteSpace(application)||!Path.IsPathRooted(application)||port<1024||port>65535)throw new ArgumentException();application=Path.GetFullPath(application);
             string hash;using(var sha=System.Security.Cryptography.SHA256.Create())hash=BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(application.ToUpperInvariant()+"|"+port))).Replace("-","").Substring(0,16);
-            return new PeerFirewallRule { Name="SCUM MiniMap private TCP "+port+" ["+hash+"]",Description="SCUM MiniMap managed host rule v1",Application=application,Ports=port.ToString(System.Globalization.CultureInfo.InvariantCulture),Protocol=6,Direction=1,Action=1,Profiles=7,Enabled=true,EdgeTraversal=false,Interfaces="All" };
+            return new PeerFirewallRule { Name="A3 Tactical Navigator private TCP "+port+" ["+hash+"]",Description="A3 Tactical Navigator managed host rule v1",Application=application,Ports=port.ToString(System.Globalization.CultureInfo.InvariantCulture),Protocol=6,Direction=1,Action=1,Profiles=7,Enabled=true,EdgeTraversal=false,Interfaces="All" };
         }
         static bool Owned(PeerFirewallRule rule,PeerFirewallRule expected) { return rule!=null&&rule.Name==expected.Name&&rule.Description==expected.Description&&string.Equals(rule.Application,expected.Application,StringComparison.OrdinalIgnoreCase)&&rule.Ports==expected.Ports; }
         static bool Matches(PeerFirewallRule rule,PeerFirewallRule expected) { return Owned(rule,expected)&&rule.Protocol==6&&rule.Direction==1&&rule.Action==1&&rule.Profiles==7&&rule.Enabled&&!rule.EdgeTraversal&&rule.Interfaces=="All"; }

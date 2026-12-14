@@ -1,6 +1,6 @@
 ﻿# Attributions, Third-Party Data & Licenses
 
-This document acknowledges and attributes all third-party repositories, interactive map providers, open-source projects, and game intellectual property utilized by **SCUM MiniMap**.
+This document acknowledges and attributes all third-party repositories, interactive map providers, open-source projects, and game intellectual property utilized by **A3 Tactical Navigator**.
 
 ---
 
@@ -10,7 +10,7 @@ This document acknowledges and attributes all third-party repositories, interact
 * **Developer:** [Gamepires](https://gamepires.com/)
 * **Publisher:** [Jagex](https://www.jagex.com/)
 * **Trademarks & Copyright:** All in-game content, textures, terrain artwork, item names, sector designations, character models, and audio are the exclusive copyright and trademarks of Gamepires d.o.o. and Jagex Limited.
-* **Disclaimer:** SCUM MiniMap is a non-commercial, third-party community overlay utility developed for the Skynett Gaming community. It is not an official Gamepires or Jagex product, and is neither affiliated with, maintained by, nor endorsed by Gamepires or Jagex.
+* **Disclaimer:** A3 Tactical Navigator is a non-commercial, third-party community overlay utility developed by Team Anh 3 (A3 Team). It is not an official Gamepires or Jagex product, and is neither affiliated with, maintained by, nor endorsed by Gamepires or Jagex.
 
 ---
 
@@ -78,14 +78,14 @@ We gratefully acknowledge the creators and community contributors whose publicly
 ## 4. Project Repository & Community
 
 ### Navigation voice recordings
-* **Lyan (Female US)**, **Mira (Russian)**, **Mila (German)** and **Isabel (Spanish Argentine)**: ElevenLabs recordings supplied by the project owner for inclusion in SCUM MiniMap.
+* **Lyan (Female US)**, **Mira (Russian)**, **Mila (German)** and **Isabel (Spanish Argentine)**: ElevenLabs recordings supplied by the project owner for inclusion in A3 Tactical Navigator.
 * For those four voices, individual navigation prompts were extracted from the supplied recordings.
 * **Noora (Suomi)**, **Ona (Lietuvių)** and **Zuri (Kiswahili)** use synthesized Microsoft neural speech prepared with the offline authoring tools. The application bundles the MP3 clips and plays them locally. These packs do not clone a person's voice. Lithuanian and Swahili transcripts and pronunciation still require native-speaker review.
 
 ### Steam profile icon
 * Steam logo PNG supplied by the project owner, displayed at 22 × 22 pixels for Steam Community profile links. Steam and the Steam logo are trademarks of Valve Corporation.
 
-* **Skynett Gaming Community:** [Discord: discord.gg/MYzcGaFDMn](https://discord.gg/MYzcGaFDMn) | Dedicated server hosting, bot development, and player community.
+* **Team Anh 3 (A3 Team):** Application development, branding, and project support.
 
 ## Field console typography
 

@@ -27,7 +27,7 @@ namespace ScumMiniMap {
         public string PackageSha256 { get; private set; }
         public bool IsPackage { get { return PackageSha256!=null; } }
         public string VersionText { get { return Version.ToString(3); } }
-        public string Filename { get { return "v" + VersionText + " - SkynettMiniMap.exe"; } }
+        public string Filename { get { return "v" + VersionText + " - A3TacticalNavigator.exe"; } }
 
         public static UpdateRelease Parse(string manifest) {
             if(string.IsNullOrWhiteSpace(manifest) || manifest.Length > 4096) throw new FormatException("Invalid update manifest.");
@@ -73,7 +73,7 @@ namespace ScumMiniMap {
         }
         public Uri ManifestUri { get { return new Uri("https://github.com/"+repository+"/releases/latest/download/update.txt"); } }
         public Uri DownloadUri(UpdateRelease release) {
-            return new Uri("https://github.com/"+repository+"/releases/download/v"+release.VersionText+"/"+(release.IsPackage?"SkynettMiniMap.zip":"SkynettMiniMap.exe"));
+            return new Uri("https://github.com/"+repository+"/releases/download/v"+release.VersionText+"/"+(release.IsPackage?"A3TacticalNavigator.zip":"A3TacticalNavigator.exe"));
         }
         public UpdateRelease Check(bool manual) {
             // Cache is scoped to this repository; never use another repository's manifest.

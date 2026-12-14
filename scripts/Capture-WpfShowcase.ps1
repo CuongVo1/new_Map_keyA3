@@ -3,8 +3,8 @@ $ErrorActionPreference='Stop'
 $package=[IO.Path]::GetFullPath($PackageDirectory)
 $output=[IO.Path]::GetFullPath($OutputDirectory)
 if(Test-Path -LiteralPath $output) { throw 'Choose a fresh showcase directory.' }
-$exe=Join-Path $package 'SkynettMiniMap.exe'
-if(-not(Test-Path -LiteralPath $exe)) { $exe=Join-Path $package 'SkynettMiniMap-Test.exe' }
+$exe=Join-Path $package 'A3TacticalNavigator.exe'
+if(-not(Test-Path -LiteralPath $exe)) { $exe=Join-Path $package 'A3TacticalNavigator-Test.exe' }
 if(-not(Test-Path -LiteralPath $exe)) { throw 'Packaged executable is missing.' }
 New-Item -ItemType Directory -Path $output | Out-Null
 $framework=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319'
@@ -23,11 +23,11 @@ foreach($language in $Languages) {
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../packaging/SHOWCASE.md') -Destination (Join-Path $output 'discord-en.md')
 @'
-# SCUM MiniMap showcase
+# A3 Tactical Navigator showcase
 
 Ten real captures per language from the packaged WPF executable. Player names, coordinates, waypoints and deaths are synthetic demonstration data, using loopback TCP peers. These are app captures, not live SCUM gameplay or proof of Internet reachability. No router or firewall changes are requested.
 
-Upload the ten PNGs in filename order as a Discord gallery. Each gallery.json supplies matching native-language image descriptions. Keep the app named SCUM MiniMap, made for the Skynett community. The English post copy is in discord-en.md. These files are prepared assets; generating them does not post to Discord.
+Upload the ten PNGs in filename order as a Discord gallery. Each gallery.json supplies matching native-language image descriptions. Keep the app named A3 Tactical Navigator, made by Team Anh 3 (A3 Team). The English post copy is in discord-en.md. These files are prepared assets; generating them does not post to Discord.
 
 Only PNGs and gallery.json are included in each gallery ZIP. Do not upload the harness or isolated-profile directories. Sharing keys are session-only; captured password fields are masked.
 '@ | Set-Content -LiteralPath (Join-Path $output 'README.md') -Encoding UTF8

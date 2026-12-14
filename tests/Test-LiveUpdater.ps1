@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Expected X.Y.Z.' }
 $miniRoot = Split-Path $PSScriptRoot -Parent
-$exe = Join-Path $miniRoot "release\github\v$Version\SkynettMiniMap.exe"
+$exe = Join-Path $miniRoot "release\github\v$Version\A3TacticalNavigator.exe"
 [void][Reflection.Assembly]::LoadFrom($exe)
 $testDirectory = Join-Path ([IO.Path]::GetTempPath()) ('MiniMap-LiveUpdate-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $testDirectory | Out-Null
@@ -11,7 +11,7 @@ $release = $service.Check($true)
 if ($release.VersionText -ne $Version) { throw "Latest release is $($release.VersionText), expected $Version." }
 if ($release.Version -ne [ScumMiniMap.MapWindow]::CurrentVersion) { throw 'Installed-version comparison failed.' }
 if ($release.Version -le [version]'1.2.3.0') { throw 'Upgrade from 1.2.3 was not detected.' }
-$download = Join-Path $testDirectory 'SkynettMiniMap.exe'
+$download = Join-Path $testDirectory 'A3TacticalNavigator.exe'
 $service.Download($release,$download)
 if ($RequireLocalBinaryMatch -and (Get-FileHash -LiteralPath $download).Hash -ne (Get-FileHash -LiteralPath $exe).Hash) { throw 'Published executable differs from tested build.' }
 if ((Get-Item -LiteralPath $download).VersionInfo.ProductVersion -ne $Version) { throw 'Downloaded product version is wrong.' }

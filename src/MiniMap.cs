@@ -54,7 +54,7 @@ using System.Drawing.Drawing2D;
 
 
 
-[assembly: AssemblyTitle("SkynettMiniMap")]
+[assembly: AssemblyTitle("A3 Tactical Navigator")]
 
 
 
@@ -62,15 +62,15 @@ using System.Drawing.Drawing2D;
 
 
 
-[assembly: AssemblyCompany("Skynett Community")]
+[assembly: AssemblyCompany("Team Anh 3 (A3 Team)")]
 
 
 
-[assembly: AssemblyProduct("SkynettMiniMap")]
+[assembly: AssemblyProduct("A3 Tactical Navigator")]
 
 
 
-[assembly: AssemblyCopyright("Copyright © 2026 Skynett Community")]
+[assembly: AssemblyCopyright("Copyright © 2026 Team Anh 3 (A3 Team)")]
 
 
 
@@ -878,7 +878,7 @@ namespace ScumMiniMap {
 
 
 
-            Text=Localization.T("HeaderSettings",VersionString+(Program.IsTestBuild?" TEST":"")); TopMost=true; ClientSize=new Size(450,640); MinimumSize=new Size(450,480);
+            Text="A3 Tactical Navigator — "+Localization.Get("Settings"); TopMost=true; ClientSize=new Size(450,640); MinimumSize=new Size(450,480);
 
 
 
@@ -1145,7 +1145,7 @@ namespace ScumMiniMap {
             try { Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { Icon=(Icon)SystemIcons.Application.Clone(); }
             ShowInTaskbar=true;
             Resize+=HandleTaskbarRestore;
-            tray=new NotifyIcon { Icon=Icon,Text="SCUM MiniMap v"+VersionString+(Program.IsTestBuild?" TEST":""),Visible=true };
+            tray=new NotifyIcon { Icon=Icon,Text="A3 Tactical Navigator",Visible=true };
             tray.BalloonTipClicked+=(s,e)=>CheckForUpdates(true);
 
 
@@ -1423,7 +1423,6 @@ namespace ScumMiniMap {
             trayMenu.Items.Add(Localization.Get("OpenStartupGuide"),null,(s,e)=> { if(WpfFieldConsoleRuntime.Active!=null)WpfFieldConsoleRuntime.Active.Handle(AppControlAction.StartupGuide);else OpenStartupGuide(); });
             trayMenu.Items.Add(Localization.Get("ControlAdminCommands"),null,(s,e)=>ShowAdminCommands());
             trayMenu.Items.Add(Localization.Get("TrayCheckUpdates"),null,(s,e)=>CheckForUpdates(true)).Enabled=!Program.IsTestBuild;
-            trayMenu.Items.Add(Localization.Get("JoinDiscord"),null,(s,e)=>{ try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName="https://discord.gg/MYzcGaFDMn", UseShellExecute=true }); } catch {} });
             trayMenu.Items.Add(Localization.Get("TrayShowHide"),null,(s,e)=>ToggleOverlay());
             trayMenu.Items.Add(Localization.Get("TrayExit"),null,(s,e)=>ExitApp());
 
@@ -1461,7 +1460,7 @@ namespace ScumMiniMap {
                     BeginInvoke((MethodInvoker)delegate {
                         if (IsDisposed || Disposing || langCombo.IsDisposed) return;
                         Localization.Current = newLang;
-                        Text = Localization.T("HeaderSettings", VersionString+(Program.IsTestBuild?" TEST":""));
+                        Text = "A3 Tactical Navigator — "+Localization.Get("Settings");
                         BuildTrayMenu();
                         BuildSettingsPanel();
                         terrainKey = null;
@@ -1668,18 +1667,6 @@ namespace ScumMiniMap {
             };
             bar.Controls.Add(resetMapBtn);
 
-            Button updateBtn = new Button { Text = Localization.Get("CheckUpdatesGitHub"), Width = 280, Enabled = !Program.IsTestBuild };
-            updateBtn.Click += (s, e) => CheckForUpdates(true);
-            bar.Controls.Add(updateBtn);
-
-            Button discordBtn = new Button { Text = Localization.Get("JoinDiscord"), Width = 280 };
-            discordBtn.Click += (s, e) => {
-                try {
-                    Process.Start(new ProcessStartInfo("https://discord.gg/MYzcGaFDMn") { UseShellExecute = true });
-                } catch {}
-            };
-            bar.Controls.Add(discordBtn);
-
             BuildFieldConsoleSettingsTabs();
             OverlayTheme.Style(bar);
             if(settingsFooter != null) {
@@ -1791,7 +1778,7 @@ namespace ScumMiniMap {
 
 
 
-                string candidate=Path.Combine(folder,"SkynettMiniMap.exe");
+                string candidate=Path.Combine(folder,"A3TacticalNavigator.exe");
 
 
 
@@ -1799,7 +1786,7 @@ namespace ScumMiniMap {
 
 
 
-                    throw new FileNotFoundException("Local update test requires update.txt and SkynettMiniMap.exe in the selected folder.");
+                    throw new FileNotFoundException("Local update test requires update.txt and A3TacticalNavigator.exe in the selected folder.");
 
 
 

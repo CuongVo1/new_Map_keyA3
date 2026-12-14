@@ -52,7 +52,7 @@ GuideTrackingTest|Painan sitten Copy Location -näppäintä ja tarkistan, että 
 GuideDontShow|Älä näytä tätä opasta uudelleen tässä versiossa. Opas avautuu seuraavan päivityksen jälkeen. Voin avata sen myös asetuksista.
 GuideUseNumpad|Käytä MiniMapissa näppäintä Num /
 FirstTimeGuideTitle|Käyttöönotto
-FirstTimeGuideBody|Noudata näitä ohjeita järjestyksessä. Copy Location -näppäimen on oltava sama SCUMissa ja MiniMapissa.\n\n1. Lataa ja pura\nLataa sovelluksen koko ZIP-paketti Discordin Downloads-kanavalta. Napsauta pakettia hiiren kakkospainikkeella ja valitse Pura kaikki. Avaa purettu kansio ja käynnistä SkynettMiniMap.exe. Säilytä assets-kansio sen vieressä. Älä käynnistä sovellusta ZIP-paketin sisältä. Tarvitset 64-bittisen Windowsin ja .NET Framework 4.8:n.\n\n2. Valitse SCUMin näyttötila\nKäytä reunatonta ikkunatilaa (Borderless Window) tai ikkunatilaa (Windowed). Liity peliin ja lataa hahmosi.\n\n3. Määritä SCUMin COPY LOCATION\nOPTIONS → MOUSE & KEYBOARD → CONTROLS → SUBCATEGORY: UI → COPY LOCATION\nValitse Num / ja paina APPLY.\nTämä on NUMERONÄPPÄIMISTÖN JAKONÄPPÄIN, ei kirjainten vieressä oleva /.\nKuvalliset ohjeet: Discord → FAQ → Copy Location.\n\n4. Määritä sama näppäin MiniMapiin\nValitse käyttöönoton pelinäppäinasetuksissa Copy Location -näppäimeksi NumPad / ja yksi näppäin ilman muunnosnäppäintä. Älä käytä Ctrl-, Shift- tai Alt-näppäintä. Tarkista myös, että kartan ja keskustelun näppäimet vastaavat SCUMin asetuksia.\n\n❗ EI NUMERONÄPPÄIMISTÖÄ? VAIHDA NÄPPÄIN SEKÄ SCUMISSA ETTÄ MINIMAPISSA.\nValitse SCUMissa vapaa yksittäinen näppäin ja paina Apply. Määritä sitten MiniMapiin sama fyysinen näppäin. Vain toisen sovelluksen asetuksen muuttaminen ei riitä.\n\n5. Viimeistele käyttöönotto\nNapsauta kunkin sivun Seuraava-painiketta. Määritä kartan koko, sijainti ja ulkoasu sekä viimeistele viimeinen sivu. Ryhmiä ei tarvita yksinpeliin.\n\n6. Tarkista seuranta\nSulje MiniMapin asetukset. Palaa hahmoosi ja sulje keskustelu sekä tavaraluettelo. Paina Copy Location -näppäintä: SCUMin on kopioitava koordinaatit. Liikuta hahmoasi ja varmista, että karttamerkkisi liikkuu.\n\nTarvitsetko apua? Tarkista ensin MOLEMPIEN sovellusten näppäinasetukset. Home avaa oletusarvoisesti asetukset, ja suuren kartan ? avaa käyttöönoton uudelleen. Jos seuranta ei vieläkään toimi, avaa tukipyyntö Discordin Make a ticket -kohdasta. Liitä mukaan sovelluksen versio ja kuvakaappaukset molempien sovellusten näppäinasetuksista.
+FirstTimeGuideBody|Noudata näitä ohjeita järjestyksessä. Copy Location -näppäimen on oltava sama SCUMissa ja MiniMapissa.\n\n1. Lataa ja pura\nLataa sovelluksen koko ZIP-paketti Discordin Downloads-kanavalta. Napsauta pakettia hiiren kakkospainikkeella ja valitse Pura kaikki. Avaa purettu kansio ja käynnistä A3 Tactical Navigator.exe. Säilytä assets-kansio sen vieressä. Älä käynnistä sovellusta ZIP-paketin sisältä. Tarvitset 64-bittisen Windowsin ja .NET Framework 4.8:n.\n\n2. Valitse SCUMin näyttötila\nKäytä reunatonta ikkunatilaa (Borderless Window) tai ikkunatilaa (Windowed). Liity peliin ja lataa hahmosi.\n\n3. Määritä SCUMin COPY LOCATION\nOPTIONS → MOUSE & KEYBOARD → CONTROLS → SUBCATEGORY: UI → COPY LOCATION\nValitse Num / ja paina APPLY.\nTämä on NUMERONÄPPÄIMISTÖN JAKONÄPPÄIN, ei kirjainten vieressä oleva /.\nKuvalliset ohjeet: Discord → FAQ → Copy Location.\n\n4. Määritä sama näppäin MiniMapiin\nValitse käyttöönoton pelinäppäinasetuksissa Copy Location -näppäimeksi NumPad / ja yksi näppäin ilman muunnosnäppäintä. Älä käytä Ctrl-, Shift- tai Alt-näppäintä. Tarkista myös, että kartan ja keskustelun näppäimet vastaavat SCUMin asetuksia.\n\n❗ EI NUMERONÄPPÄIMISTÖÄ? VAIHDA NÄPPÄIN SEKÄ SCUMISSA ETTÄ MINIMAPISSA.\nValitse SCUMissa vapaa yksittäinen näppäin ja paina Apply. Määritä sitten MiniMapiin sama fyysinen näppäin. Vain toisen sovelluksen asetuksen muuttaminen ei riitä.\n\n5. Viimeistele käyttöönotto\nNapsauta kunkin sivun Seuraava-painiketta. Määritä kartan koko, sijainti ja ulkoasu sekä viimeistele viimeinen sivu. Ryhmiä ei tarvita yksinpeliin.\n\n6. Tarkista seuranta\nSulje MiniMapin asetukset. Palaa hahmoosi ja sulje keskustelu sekä tavaraluettelo. Paina Copy Location -näppäintä: SCUMin on kopioitava koordinaatit. Liikuta hahmoasi ja varmista, että karttamerkkisi liikkuu.\n\nTarvitsetko apua? Tarkista ensin MOLEMPIEN sovellusten näppäinasetukset. Home avaa oletusarvoisesti asetukset, ja suuren kartan ? avaa käyttöönoton uudelleen. Jos seuranta ei vieläkään toimi, avaa tukipyyntö Discordin Make a ticket -kohdasta. Liitä mukaan sovelluksen versio ja kuvakaappaukset molempien sovellusten näppäinasetuksista.
 NavigationNext|Seuraava pysähdys
 NavigationRemaining|Reittiä jäljellä
 NavigationEta|Arvioitu saapumisaika
@@ -136,7 +136,7 @@ PrivatePositionKey|Ryhmäavain
 PrivatePositionNewKey|Luo ja kopioi avain
 PrivatePositionInvalid|Yhteys epäonnistui. Tarkista osoite, portti, nimi ja ryhmäavain sekä salli TCP-yhteys palomuurissa.
 PrivatePositionHelp|Isäntä: anna kavereillesi IP-osoitteesi, portti ja ryhmäavain. Liittyjä: syötä nämä tiedot. Yhteys vaatii lähiverkon, VPN:n tai TCP-porttiohjauksen. Jakaminen on voimassa tämän käyttökerran ajan, ja sijainnit vanhenevat 30 sekunnissa.
-ZoneAssociationInfo|MiniMap on käytettävissä TSV-tiedostojen Avaa sovelluksessa -valikossa. Napsauta alueiden TSV-tiedostoa hiiren kakkospainikkeella, valitse Avaa sovelluksessa → SCUM MiniMap ja valitse Aina, jos haluat avata tiedostot kaksoisnapsauttamalla. Muut TSV-tiedostot voivat käyttää muuta sovellusta.
+ZoneAssociationInfo|MiniMap on käytettävissä TSV-tiedostojen Avaa sovelluksessa -valikossa. Napsauta alueiden TSV-tiedostoa hiiren kakkospainikkeella, valitse Avaa sovelluksessa → A3 Tactical Navigator ja valitse Aina, jos haluat avata tiedostot kaksoisnapsauttamalla. Muut TSV-tiedostot voivat käyttää muuta sovellusta.
 EnableZoneTsv|Ota alueiden TSV-tiedostojen avaaminen käyttöön
 ZoneOpenError|Aluetiedostoa ei voitu avata: {0}
 NameThisMap|Nimeä tämä kartta
@@ -194,7 +194,7 @@ ZeDrawPolygon|Piirrä monikulmio
 ZeDrawRectangle|Piirrä suorakulmio
 ZeEditOutline|Muokkaa ääriviivaa
 ZeDrawingHelp|Piirrä ja muokkaa kohdekartalla. Rulla: lähennä tai loitonna. Keskipainikkeella vetäminen: siirrä näkymää. Monikulmio: napsauta kulmia ja viimeistele kaksoisnapsauttamalla tai valitsemalla Lisää alue. Muokkaus: vedä kärkipisteitä, lisää piste reunalle Shift-napsautuksella ja poista piste hiiren kakkospainikkeella. Suorakulmio: vedä.
-TutorialWelcome|Tervetuloa SCUM MiniMapiin
+TutorialWelcome|Tervetuloa A3 Tactical Navigatoriin
 TutorialFilters|Kaikki karttatasot ovat aluksi käytössä paitsi metsästys ja kalastus. Valitse näytettävät tasot sivupalkista.
 TutorialSettings|Avaa asetukset painamalla {0}. Voit vaihtaa kielen, kartan koon, peittävyyden ja näppäimet.
 TutorialMap|Avaa koko kartta painamalla {0}. Aseta kohde hiiren vasemmalla painikkeella. Lähennä tai loitonna rullalla ja siirrä karttaa vetämällä.
@@ -389,9 +389,9 @@ SpawnCartSelect|Valitse yksi tai useampi esine. Lisää esine kaksoisnapsauttama
 SpawnCartUnconfirmed|Komennon lähettäminen ei varmista, että palvelin loi esineet.
 SpawnCartKitFilter|SCUM-varustepaketit (*.tsv)|*.tsv
 AdminPanelSettings|Ylläpitokomentopaneeli
-UpdateInstallTitle|Asenna SCUM MiniMapin päivitys
-UpdateInstallPrompt|Käynnissä oleva SCUM MiniMap v{0} löytyi sijainnista:\n{1}\n\nAsennetaanko v{2} tähän? MiniMap sulkeutuu, päivittyy ja käynnistyy uudelleen. SCUM pysyy käynnissä.
-UpdateInstallChoose|Valitse asennetun SCUM MiniMapin suoritettava tiedosto
+UpdateInstallTitle|Asenna A3 Tactical Navigatorin päivitys
+UpdateInstallPrompt|Käynnissä oleva A3 Tactical Navigator v{0} löytyi sijainnista:\n{1}\n\nAsennetaanko v{2} tähän? MiniMap sulkeutuu, päivittyy ja käynnistyy uudelleen. SCUM pysyy käynnissä.
+UpdateInstallChoose|Valitse asennetun A3 Tactical Navigatorin suoritettava tiedosto
 UpdateInstallAmbiguous|Käynnissä on useampi MiniMap-asennus. Valitse päivitettävä suoritettava tiedosto.
 AdminRailTeleport|Teleporttaa
 ClearDeathMarkers|Poista kuolinmerkit
@@ -432,8 +432,8 @@ WizardBtnResetDefaults|PALAUTA OLETUKSET
 WizardBtnCapture|MÄÄRITÄ NÄPPÄIN
 WizardBtnSkip|OHITA VAIHE >>
 WizardTabKeybinds|03. NÄPPÄIMET
-WizardTitle|Skynett MiniMap – käyttöopas
-WizardBranding|SKYNETT TAKTINEN TIEDUSTELU // NÄYTTÖAVUSTAJA
+WizardTitle|A3 Tactical Navigator – käyttöopas
+WizardBranding|A3 TACTICAL NAVIGATOR TAKTINEN TIEDUSTELU // NÄYTTÖAVUSTAJA
 WizardTagline|SCUM-saaren sijaintitiedot, navigointi ja taktinen tutka
 WizardTabOverview|01. YLEISKUVA
 WizardTabControls|02. OHJAUS
@@ -445,7 +445,7 @@ WizardBtnNext|SEURAAVA >
 WizardBtnFinish|KÄYNNISTÄ NÄYTTÖ
 OpenStartupGuide|Käyttöönotto-opas…
 WzOvTitle1|Ei DLL-injektiota
-WzOvDesc1|Skynett MiniMap toimii kokonaan SCUM-prosessin ulkopuolella. Se ei muuta pelitiedostoja, kytkeydy pelin muistiin eikä lisää peliin koodia.
+WzOvDesc1|A3 Tactical Navigator toimii kokonaan SCUM-prosessin ulkopuolella. Se ei muuta pelitiedostoja, kytkeydy pelin muistiin eikä lisää peliin koodia.
 WzOvTitle2|Suositeltu näyttötila
 WzOvDesc2|Valitse SCUMin näyttötilaksi reunaton ikkuna tai reunaton koko näyttö, jotta karttanäyttö ja hiiriohjaus toimivat sujuvasti.
 WzOvTitle4|Reaaliaikainen tienavigointi
@@ -488,7 +488,6 @@ BiomeMediterranean|Välimeren alue
 BiomeMountain|Vuoristo
 Boar|Villisika
 Cancel|Peruuta
-CheckUpdatesGitHub|Tarkista päivitykset (GitHub)…
 Chicken|Kana
 ClearAllCustomZones|Poista kaikki omat alueet ja sijaintimerkit…
 ClearAllZonesConfirm|Poistetaanko kaikki {0} omaa aluetta ja sijaintimerkkiä pysyvästi?
@@ -515,12 +514,11 @@ GridLabels|Ruudukon numerot / sektoritunnukset (D4, C3 jne.)
 GridOpacity|Ruudukon peittävyys: {0} %
 HabitatGuide|Elinalueopas
 HabitatHelp|Näytä elinalueiden rajat valitsemalla lajeja Kalastus- tai Metsästys-kohdasta. Kalojen rajat perustuvat julkaistuihin esiintymisalueiden rajoihin, eivät rantaviivoihin. Metsästysrajat seuraavat ScumMapin biomiopasta. Lajikohtaiset tiedot vaihtelevat lähteittäin eivätkä takaa eläimen esiintymistä. Havaintopaikat, syvyys, kellonaika, syötit ja palvelimen eläinkannat vaikuttavat saatavuuteen. Kalastus- ja metsästyskohteet säilyvät erillisinä.
-HeaderMapZones|SKYNETT / KARTTA-ALUEET
-HeaderSettings|SKYNETT / ASETUKSET v{0}
-HeaderWaypoint|SKYNETT / SIJAINTIMERKKI
+HeaderMapZones|A3 TACTICAL NAVIGATOR / KARTTA-ALUEET
+HeaderSettings|A3 TACTICAL NAVIGATOR / ASETUKSET
+HeaderWaypoint|A3 TACTICAL NAVIGATOR / SIJAINTIMERKKI
 Horse|Hevonen
 HuntingLegendNote|* Muuntuneet pedot liikkuvat näillä biomeilla harvinaisina esiintyminä
-JoinDiscord|Liity Discord-yhteisöön…
 KeyRebindingWizard|SCUMin ja MiniMapin näppäinasetusten opas…
 KeyWizardCancel|Peruuta
 KeyWizardCaptureCancelled|Näppäimen määritys peruutettiin.
@@ -633,8 +631,8 @@ StatusSummary|Automaattiset pyynnöt: {0} | Vastaukset: {1}
 TrayCheckUpdates|Tarkista päivitykset…
 TrayExit|Lopeta
 TrayShowHide|Näytä / piilota kartta
-UpdateAvailableDialogMsg|SCUM MiniMapista on saatavilla uudempi versio.\n\nNykyinen versio: v{0}\nUusin GitHubissa: v{1}\nLataus: {2}\n\nLadataanko päivitys nyt?
-UpdateAvailableDialogTitle|Päivitys saatavilla – SkynettMiniMap
+UpdateAvailableDialogMsg|A3 Tactical Navigatorista on saatavilla uudempi versio.\n\nNykyinen versio: v{0}\nUusin GitHubissa: v{1}\nLataus: {2}\n\nLadataanko päivitys nyt?
+UpdateAvailableDialogTitle|Päivitys saatavilla – A3 Tactical Navigator
 UpdateAvailableNote|Päivitys v{0} on saatavilla! Näytä tiedot painamalla {1}.
 UpdateCheckTitle|Päivitysten tarkistus
 UpdateConnectError|GitHub-julkaisua ei voitu hakea. Tarkista yhteys tai yritä myöhemmin uudelleen.
@@ -805,7 +803,7 @@ SidebarScrollHint|Sivupalkki: rulla tai vierityspalkki
 SidebarExitHint|{0} / Esc: sulje koko kartta
 HistoryEnabled|Sijaintihistoria
 HistoryHover|Näytä historian aika osoitettaessa
-AlreadyRunningMsg|SCUM MiniMap on jo käynnissä. Etsi sen kuvake Windowsin ilmaisinalueelta (kellon vierestä) avataksesi asetukset tai kartan.
+AlreadyRunningMsg|A3 Tactical Navigator on jo käynnissä. Etsi sen kuvake Windowsin ilmaisinalueelta (kellon vierestä) avataksesi asetukset tai kartan.
 ConfirmRemoveAdminCommand|Poistetaanko ylläpitokomento ""{0}""?
 ConfirmTeleportHere|Tuodaanko {0} sijaintiisi?
 PresetOtherMap|Tämä esiasetus kuuluu toiselle kartalle.

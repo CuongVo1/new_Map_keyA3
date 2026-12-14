@@ -70,7 +70,7 @@ namespace ScumMiniMap {
                 if(requested && args.Length>2)throw new FormatException("Use -InstallUpdate with an optional installed executable path.");
                 if(string.IsNullOrWhiteSpace(explicitPath) && running.Count!=1) {
                     if(running.Count>1)MessageBox.Show(Localization.Get("UpdateInstallAmbiguous"),Localization.Get("UpdateInstallTitle"),MessageBoxButtons.OK,MessageBoxIcon.Information);
-                    using(var picker=new OpenFileDialog { Title=Localization.Get("UpdateInstallChoose"),Filter="SCUM MiniMap (*.exe)|*.exe",CheckFileExists=true,FileName="SkynettMiniMap.exe" }) {
+                    using(var picker=new OpenFileDialog { Title=Localization.Get("UpdateInstallChoose"),Filter="A3 Tactical Navigator (*.exe)|*.exe",CheckFileExists=true,FileName="A3TacticalNavigator.exe" }) {
                         if(picker.ShowDialog()!=DialogResult.OK)return true;
                         explicitPath=picker.FileName;
                     }
@@ -88,7 +88,7 @@ namespace ScumMiniMap {
                         fields.Add(pair[0],pair[1]);
                     }
                     string packagedVersion,packagedHash;
-                    if(fields.Count!=4 || !fields.TryGetValue("version",out packagedVersion) || !fields.TryGetValue("SkynettMiniMap.exe",out packagedHash))throw new FormatException("Incomplete package manifest.");
+                    if(fields.Count!=4 || !fields.TryGetValue("version",out packagedVersion) || !fields.TryGetValue("A3TacticalNavigator.exe",out packagedHash))throw new FormatException("Incomplete package manifest.");
                     InstallationAssets.Validate();
                     manifest="schema=1\nversion="+packagedVersion+"\nsha256="+packagedHash+"\n";
                 } else if(requested && File.Exists(bundled)) {
@@ -427,19 +427,19 @@ namespace ScumMiniMap {
             // single-instance mutex rejects them. Self-checks/previews and test profiles bypass this.
             string zoneFile=null;
             try {
-                if(args!=null&&args.Length==1&&args[0]=="--register-zone-files") { ZoneFileOpen.Register(Application.ExecutablePath);Localization.DetectSystemLanguage();MessageBox.Show(Localization.Get("ZoneAssociationInfo"),"SCUM MiniMap");return; }
+                if(args!=null&&args.Length==1&&args[0]=="--register-zone-files") { ZoneFileOpen.Register(Application.ExecutablePath);Localization.DetectSystemLanguage();MessageBox.Show(Localization.Get("ZoneAssociationInfo"),"A3 Tactical Navigator");return; }
                 zoneFile=ZoneFileOpen.ParseArguments(args);
-            }catch(Exception error) { LogException("ZoneFileOpen",error);Localization.DetectSystemLanguage();MessageBox.Show(Localization.T("ZoneOpenError",error.Message),"SCUM MiniMap");return; }
+            }catch(Exception error) { LogException("ZoneFileOpen",error);Localization.DetectSystemLanguage();MessageBox.Show(Localization.T("ZoneOpenError",error.Message),"A3 Tactical Navigator");return; }
             if(zoneFile==null&&Array.IndexOf(args,"--auto-scum")<0&&TryInstallDownloadedUpdate(args))return;
             try { InstallationAssets.Validate(); }
             catch(Exception error) {
                 LogException("InstallationAssets",error);
                 Localization.DetectSystemLanguage();
                 MessageBox.Show(Localization.Get("InstallationAssetsMissing")+"\n\n"+error.Message,
-                    "SCUM MiniMap",MessageBoxButtons.OK,MessageBoxIcon.Error);return;
+                    "A3 Tactical Navigator",MessageBoxButtons.OK,MessageBoxIcon.Error);return;
             }
 
-            if(zoneFile!=null)try { ZoneFileOpen.Enqueue(appData,zoneFile); }catch(Exception error) { LogException("ZoneFileOpen",error);Localization.DetectSystemLanguage();MessageBox.Show(Localization.T("ZoneOpenError",error.Message),"SCUM MiniMap");return; }
+            if(zoneFile!=null)try { ZoneFileOpen.Enqueue(appData,zoneFile); }catch(Exception error) { LogException("ZoneFileOpen",error);Localization.DetectSystemLanguage();MessageBox.Show(Localization.T("ZoneOpenError",error.Message),"A3 Tactical Navigator");return; }
             bool createdNew;
 
 
@@ -451,8 +451,8 @@ namespace ScumMiniMap {
                 if(!createdNew) {
                     if(zoneFile!=null)return;
                     Localization.DetectSystemLanguage();
-                    if(IsTestBuild) MessageBox.Show("Exit the running SCUM MiniMap from its tray menu before starting this test package.","SCUM MiniMap responsiveness test");
-                    else if(Array.IndexOf(args,"--auto-scum")<0) MessageBox.Show(Localization.Get("AlreadyRunningMsg"),"SCUM MiniMap",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                    if(IsTestBuild) MessageBox.Show("Exit the running A3 Tactical Navigator from its tray menu before starting this test package.","A3 Tactical Navigator responsiveness test");
+                    else if(Array.IndexOf(args,"--auto-scum")<0) MessageBox.Show(Localization.Get("AlreadyRunningMsg"),"A3 Tactical Navigator",MessageBoxButtons.OK,MessageBoxIcon.Information);
                     return;
                 }
 

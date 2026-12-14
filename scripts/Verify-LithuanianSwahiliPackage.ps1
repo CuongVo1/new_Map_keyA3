@@ -3,8 +3,8 @@ $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $package=[IO.Path]::GetFullPath($PackageDirectory)
 $evidence=Join-Path $root 'release/checks/baltic-swahili'
-$exe=Join-Path $package 'SkynettMiniMap-Test.exe'
-if(-not (Test-Path -LiteralPath $exe)){$exe=Join-Path $package 'SkynettMiniMap.exe'}
+$exe=Join-Path $package 'A3TacticalNavigator-Test.exe'
+if(-not (Test-Path -LiteralPath $exe)){$exe=Join-Path $package 'A3TacticalNavigator.exe'}
 $assembly=[Reflection.Assembly]::LoadFrom($exe)
 [ScumMiniMap.Localization]::SelfTest()
 $reference=Get-Content (Join-Path $evidence 'reference.json') -Raw | ConvertFrom-Json

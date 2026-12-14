@@ -23,7 +23,7 @@ $version = $matches[1]
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $sources = @(& (Join-Path $PSScriptRoot 'Get-MiniMapSources.ps1'))
 $localizedResources = @(& (Join-Path $PSScriptRoot 'Get-LocalizationResources.ps1'))
-$required = @($compiler,$tilePack,$executionManifest,$packagedCheck) + $sources + @('map.png','zones.tsv','roads.bin','water-mask.bin','scummap.bin','spawn-items.tsv','spawn-compatibility.tsv','spawn-item-names-pl.tsv','App-Icon.ico','App-Icon.png','App-Icon-256.png' | ForEach-Object { Join-Path $res $_ })
+$required = @($compiler,$tilePack,$executionManifest,$packagedCheck) + $sources + @('map.png','zones.tsv','roads.bin','water-mask.bin','scummap.bin','spawn-items.tsv','spawn-compatibility.tsv','spawn-item-names-pl.tsv','App-Icon.ico','App-Icon.png','App-Icon-256.png','a3-tactical-background.jpg' | ForEach-Object { Join-Path $res $_ })
 foreach ($file in $required) { if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing build input: $file" } }
 $changelog = [IO.File]::ReadAllText((Join-Path $buildRoot 'CHANGELOG.md'))
 $section = [regex]::Match($changelog, '(?ms)^## \[' + [regex]::Escape($version) + '\][^\r\n]*\r?\n(.*?)(?=^## \[|\z)')
@@ -32,7 +32,7 @@ if (-not $OutputDirectory) {
     $OutputDirectory = if ($Configuration -eq 'Release') { "release\github\v$version" } else { "release\tests\v$version-" + (Get-Date -Format 'yyyyMMdd-HHmmss') }
 }
 $output = if ([IO.Path]::IsPathRooted($OutputDirectory)) { [IO.Path]::GetFullPath($OutputDirectory) } else { [IO.Path]::GetFullPath((Join-Path $buildRoot $OutputDirectory)) }
-$exeName = if ($Configuration -eq 'Release') { 'SkynettMiniMap.exe' } else { 'SkynettMiniMap-Test.exe' }
+$exeName = if ($Configuration -eq 'Release') { 'A3TacticalNavigator.exe' } else { 'A3TacticalNavigator-Test.exe' }
 if (Test-Path -LiteralPath $output) { throw "Output already exists: $output. Published releases are immutable; use a new version or a fresh -OutputDirectory." }
 $stagingRoot = if ([IO.Path]::GetPathRoot($output) -ne [IO.Path]::GetPathRoot($buildRoot)) {
     [IO.Path]::GetFullPath((Join-Path (Split-Path $output -Parent) '.staging'))
@@ -70,7 +70,7 @@ try {
         $_+'='+(Get-FileHash -LiteralPath (Join-Path $assetDirectory $_) -Algorithm SHA256).Hash.ToLowerInvariant()
     })
     [IO.File]::WriteAllText($assetManifest,($assetLines -join "`n")+"`n",[Text.UTF8Encoding]::new($false))
-    $embedded = @('zones.tsv','water-mask.bin','scummap.bin','spawn-items.tsv','spawn-compatibility.tsv','spawn-item-names-pl.tsv','keyboard-setup.png','steam-logo.png','settings-tactical-banner.png','App-Icon.png','App-Icon-256.png' | ForEach-Object { '/resource:' + (Join-Path $res $_) + ',' + $_ })
+    $embedded = @('zones.tsv','water-mask.bin','scummap.bin','spawn-items.tsv','spawn-compatibility.tsv','spawn-item-names-pl.tsv','keyboard-setup.png','steam-logo.png','a3-tactical-background.jpg','App-Icon.png','App-Icon-256.png' | ForEach-Object { '/resource:' + (Join-Path $res $_) + ',' + $_ })
     $embedded += @('BarlowSemiCondensed-Regular.ttf','BarlowSemiCondensed-SemiBold.ttf' | ForEach-Object { '/resource:' + (Join-Path $res ('fonts/' + $_)) + ',' + $_ })
     $embedded += '/resource:' + $assetManifest + ',installation-assets.txt'
     $embedded += $localizedResources
@@ -91,20 +91,20 @@ try {
     if ((Get-Item -LiteralPath $exe).VersionInfo.ProductVersion -ne $productVersion) { throw 'Packaged version mismatch.' }
     Copy-Item -LiteralPath (Join-Path $buildRoot 'ATTRIBUTION.md') -Destination $stage
     if ($Configuration -eq 'Release') {
-        $packageManifest="version=$version`nSkynettMiniMap.exe="+(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()+"`n"+($assetLines | ForEach-Object {'assets/'+$_} | Out-String).Trim()+"`n"
+        $packageManifest="version=$version`nA3TacticalNavigator.exe="+(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()+"`n"+($assetLines | ForEach-Object {'assets/'+$_} | Out-String).Trim()+"`n"
         [IO.File]::WriteAllText((Join-Path $stage 'package.txt'),$packageManifest,[Text.UTF8Encoding]::new($false))
         foreach ($doc in @('README.md','CHANGELOG.md')) { Copy-Item -LiteralPath (Join-Path $buildRoot $doc) -Destination $stage }
         Copy-Item -LiteralPath (Join-Path $res 'keyboard-setup.png') -Destination $stage
         foreach ($asset in @('detect_zones.py','requirements.txt','Start-MiniMap.cmd','Update-MiniMap.cmd')) { Copy-Item -LiteralPath (Join-Path $pack $asset) -Destination $stage }
         $packageNames = @($exeName,'README.md','CHANGELOG.md','ATTRIBUTION.md','detect_zones.py','requirements.txt','Start-MiniMap.cmd','Update-MiniMap.cmd','package.txt','keyboard-setup.png','assets')
-        $zipName = 'SkynettMiniMap.zip'
-        $notes = "SCUM MiniMap, made for the Skynett community.`n`n" + $section.Groups[1].Value.Trim() + "`n`nDownload and extract the complete SkynettMiniMap.zip. Keep assets beside SkynettMiniMap.exe. For the first upgrade from an EXE-only release, run Update-MiniMap.cmd from the extracted folder. Later updates verify and install the complete package. Saved settings, zones and kits are retained. The EXE alone is not a complete installation.`n"
+        $zipName = 'A3TacticalNavigator.zip'
+        $notes = "A3 Tactical Navigator, by Team Anh 3 (A3 Team).`n`n" + $section.Groups[1].Value.Trim() + "`n`nDownload and extract A3TacticalNavigator.zip into the A3-Tactical-Navigator folder. Keep assets beside A3TacticalNavigator.exe. For the first upgrade from an EXE-only release, run Update-MiniMap.cmd from the extracted folder. Later updates verify and install the complete package. Saved settings, zones and kits are retained. The EXE alone is not a complete installation.`n"
         [IO.File]::WriteAllText((Join-Path $stage 'release-notes.md'), $notes, [Text.UTF8Encoding]::new($false))
     } else {
         Copy-Item -LiteralPath (Join-Path $buildRoot 'TESTING-RESPONSIVENESS.md') -Destination (Join-Path $stage 'TESTING.md')
         foreach($launcher in @('Start-Fast-Tac-Test.cmd','Start-Transparent-Tac-Test.cmd')) { Copy-Item -LiteralPath (Join-Path $pack $launcher) -Destination $stage }
         $packageNames = @($exeName,'TESTING.md','ATTRIBUTION.md','Start-Fast-Tac-Test.cmd','Start-Transparent-Tac-Test.cmd','assets')
-        $zipName = 'SCUM-MiniMap-Test.zip'
+        $zipName = 'A3TacticalNavigator-Test.zip'
     }
     $packageFiles = @($packageNames | ForEach-Object { Join-Path $stage $_ })
     # Use canonical forward-slash ZIP paths on every PowerShell version.
@@ -114,7 +114,7 @@ try {
         foreach($packagePath in $packageFiles) {
             $entryFiles=if(Test-Path -LiteralPath $packagePath -PathType Leaf){@(Get-Item -LiteralPath $packagePath)}else{@(Get-ChildItem -LiteralPath $packagePath -File)}
             foreach($entryFile in $entryFiles) {
-                $entryName=$entryFile.FullName.Substring($stage.Length+1).Replace('\','/')
+                $entryName='A3-Tactical-Navigator/'+$entryFile.FullName.Substring($stage.Length+1).Replace('\','/')
                 [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($packageArchive,$entryFile.FullName,$entryName,[IO.Compression.CompressionLevel]::Optimal)
             }
         }

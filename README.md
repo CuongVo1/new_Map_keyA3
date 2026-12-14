@@ -1,6 +1,6 @@
-## SCUM MiniMap
+## A3 Tactical Navigator
 
-SCUM MiniMap is an external map overlay and road-navigation utility for SCUM, made for the Skynett community. Version 2 uses WPF for the tactical map, compact minimap, Settings, setup guide and Zone Creator. The existing tracking and routing engine remains behind the new interface.
+A3 Tactical Navigator is an external map overlay and road-navigation utility for SCUM, made by Team Anh 3 (A3 Team). Version 2 uses WPF for the tactical map, compact minimap, Settings, setup guide and Zone Creator. The existing tracking and routing engine remains behind the new interface.
 
 Admin player cards are created in batches of two between UI timer turns to keep page changes and resizing responsive. Closing the tool cancels unfinished work. Setup asks you to confirm the tracking key after each application version update.
 
@@ -18,7 +18,7 @@ Open Settings > Appearance > Positioning > Main map position and size, or the sa
 
 ## Finding settings
 
-Settings now uses six categories. General contains language, startup and the setup guide. Appearance contains main-map/minimap placement and display controls, with collapsible map-layer, marker/history and zone-tool sections. Tracking and voice contains automatic zoom, capture timing and audio. Shortcuts contains the three SCUM bindings and all MiniMap actions. Groups and routes opens private groups/member colours and route editing. Tools and data contains admin controls, updates, support links, Data Folder and collapsed recovery actions.
+Settings now uses six categories. General contains language, startup and the setup guide. Appearance contains main-map/minimap placement and display controls, with collapsible map-layer, marker/history and zone-tool sections. Tracking and voice contains automatic zoom, capture timing and audio. Shortcuts contains the three SCUM bindings and all MiniMap actions. Groups and routes opens private groups/member colours and route editing. Tools and data contains admin controls, Data Folder and collapsed recovery actions.
 
 The footer contains Done. Use the category list with the mouse or keyboard; Ctrl+Tab and Ctrl+Shift+Tab cycle categories. Invalid numeric edits must be corrected before leaving their category. Collapsed sections retain their expansion state while the Settings window stays open. Changes use the existing settings/profile format; the tracking key is the only required setup step.
 
@@ -26,8 +26,8 @@ Transparent-map dragging now coalesces input until the next Windows composition 
 
 ## Install or update
 
-1. Extract the complete release ZIP. Keep assets beside SkynettMiniMap.exe; the executable alone is not a complete installation.
-2. Run SkynettMiniMap.exe and approve the administrator prompt. Both Test and Release executables request administrator rights so their input can reach an elevated SCUM process.
+1. Extract `A3TacticalNavigator.zip` into the `A3-Tactical-Navigator` folder. Keep assets beside `A3TacticalNavigator.exe`; the executable alone is not a complete installation.
+2. Run `A3TacticalNavigator.exe` and approve the administrator prompt. Both Test and Release executables request administrator rights so their input can reach an elevated SCUM process.
 3. Run SCUM in Windowed or Borderless Window mode. Exclusive fullscreen suppresses external desktop overlays.
 4. In SCUM Controls, set Copy Location to NumPad / without Ctrl, Shift or Alt, or configure the same alternative binding in both SCUM and MiniMap. Existing saved bindings are retained.
 5. Complete the getting-started checklist and match Copy Location in both apps. Number-pad users keep MiniMap's default Num /; other users change the same single key in SCUM and MiniMap. Continue through Appearance, Map options, Tracking/zoom and optional Sharing, then select Done.
@@ -93,7 +93,7 @@ Set outline colour independently from fill colour and opacity. Older zone files 
 
 In Zone Creator, use Ctrl-click for individual selections or Shift-click for a range. Filter by zone type (such as Bunker or Town), layer and name, then choose Select All to edit that visible group. Select same colour selects matching visible zones. Outline colour, fill colour and opacity apply to every selected zone; changing opacity preserves each zone's fill colour. Duplicate, Apply name and Delete selected also operate on the selection. Single-zone geometry tools stay separate. Save zones commits your changes; Cancel leaves saved data unchanged.
 
-To open downloaded zone TSVs from Explorer, use Enable opening zone TSV files in Settings. Right-click a zone .tsv, choose Open with → SCUM MiniMap, and choose Always if you want double-click opening. Windows keeps control of the default application for this shared file extension. A TSV can also be dropped onto the MiniMap executable or opened with --import-zones "path/to/zones.tsv". MiniMap shows Name this map, then opens Zone Creator with the file's zones selected in that named layer. Save to add them to the map; Cancel preserves existing zones. If MiniMap is already running, the request goes to that instance and waits until any current dialog has closed. Zone files are validated before the naming/import flow.
+To open downloaded zone TSVs from Explorer, use Enable opening zone TSV files in Settings. Right-click a zone .tsv, choose Open with → A3 Tactical Navigator, and choose Always if you want double-click opening. Windows keeps control of the default application for this shared file extension. A TSV can also be dropped onto the A3 Tactical Navigator executable or opened with --import-zones "path/to/zones.tsv". A3 Tactical Navigator shows Name this map, then opens Zone Creator with the file's zones selected in that named layer. Save to add them to the map; Cancel preserves existing zones. If A3 Tactical Navigator is already running, the request goes to that instance and waits until any current dialog has closed. Zone files are validated before the naming/import flow.
 
 ## Squad tools
 
@@ -127,7 +127,7 @@ Recovery cleanup first observes departure of at least 50 m, then a return within
 
 Existing admin, player-directory, profile and spawn tools remain available through Settings, tray controls and configured shortcuts. Some use native dialogs. They require the relevant SCUM permissions; submitted command values are not proof of the game's current state.
 
-Launch SkynettMiniMap.exe --legacy-ui to use the original frontend. This remains useful for features whose WPF presentation is incomplete: arbitrary imported terrain images, full directional vision cone, detailed compass, history timestamps on hover and admin-player map overlays.
+Launch A3TacticalNavigator.exe --legacy-ui to use the original frontend. This remains useful for features whose WPF presentation is incomplete: arbitrary imported terrain images, full directional vision cone, detailed compass, history timestamps on hover and admin-player map overlays.
 
 ## Performance and current limits
 
@@ -135,13 +135,13 @@ Version 2 caches zone identities, visibility lists, trail snapshots and world ge
 
 Automated checks cover input ownership, rendering, routing, persistence, package integrity, all 22 language catalogues and a detailed-zone idle stress case. They do not certify every GPU, monitor, DPI, OBS setup or long-duration workload. Very large expanded custom-zone lists are not virtualized. Toolbar layout and death-recovery progress are session-local.
 
-SCUM MiniMap does not read game memory or inject DLLs. This statement is not an official anticheat certification. SCUM MiniMap is an independent community tool, not an official SCUM product.
+A3 Tactical Navigator does not read game memory or inject DLLs. This statement is not an official anticheat certification. A3 Tactical Navigator is an independent community tool, not an official SCUM product.
 
 ## Development and copyright
 
-# SCUM MiniMap
+# A3 Tactical Navigator
 
-Developed and maintained by Cuong Vo.
+Developed by Team Anh 3 (A3 Team).
 
 Copyright © 2026 Cuong Vo. All rights reserved.
 

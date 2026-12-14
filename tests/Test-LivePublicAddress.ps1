@@ -1,7 +1,7 @@
 param([Parameter(Mandatory=$true)][string]$PackageDirectory)
 $ErrorActionPreference='Stop'
 # Explicit, optional network check. The ordinary regression suite stays offline.
-$assembly=[Reflection.Assembly]::LoadFrom((Join-Path (Resolve-Path -LiteralPath $PackageDirectory).Path 'SkynettMiniMap-Test.exe'))
+$assembly=[Reflection.Assembly]::LoadFrom((Join-Path (Resolve-Path -LiteralPath $PackageDirectory).Path 'A3TacticalNavigator-Test.exe'))
 $type=$assembly.GetType('ScumMiniMap.PublicPositionAddress',$true)
 $flags=[Reflection.BindingFlags]'Static,NonPublic'
 $address=$type.GetMethod('Lookup',$flags).Invoke($null,@())

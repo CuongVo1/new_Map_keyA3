@@ -6,8 +6,8 @@ $ErrorActionPreference='Stop'
 $candidate=[IO.Path]::GetFullPath($Executable)
 if(-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { throw 'Explicit candidate executable is missing' }
 $name=Split-Path $candidate -Leaf
-if($name -notin @('SkynettMiniMap.exe','SkynettMiniMap-Test.exe')) { throw 'Use the canonical executable name in its package directory' }
-$alternate=if($name -eq 'SkynettMiniMap.exe') {'SkynettMiniMap-Test.exe'} else {'SkynettMiniMap.exe'}
+if($name -notin @('A3TacticalNavigator.exe','A3TacticalNavigator-Test.exe')) { throw 'Use the canonical executable name in its package directory' }
+$alternate=if($name -eq 'A3TacticalNavigator.exe') {'A3TacticalNavigator-Test.exe'} else {'A3TacticalNavigator.exe'}
 if(Test-Path -LiteralPath (Join-Path (Split-Path $candidate -Parent) $alternate)) { throw 'Package contains both executable variants; choose an isolated canonical package' }
 $evidence=[IO.Path]::GetFullPath($EvidenceDirectory)
 if(Test-Path -LiteralPath $evidence) { throw 'Choose a fresh evidence directory' }

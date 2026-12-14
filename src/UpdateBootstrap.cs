@@ -17,13 +17,17 @@ namespace ScumMiniMap {
     internal static class UpdateBootstrap {
         internal static Version ReadStableVersion(string path) {
             var metadata=FileVersionInfo.GetVersionInfo(path);Version version;
-            if(metadata.ProductName!="SkynettMiniMap" || metadata.CompanyName!="Skynett Community" ||
+            bool a3Identity=metadata.ProductName=="A3 Tactical Navigator" && metadata.CompanyName=="Team Anh 3 (A3 Team)";
+            bool legacyIdentity=metadata.ProductName=="SkynettMiniMap" && metadata.CompanyName=="Skynett Community";
+            if(!a3Identity&&!legacyIdentity ||
                 !System.Text.RegularExpressions.Regex.IsMatch(metadata.ProductVersion??"",@"\A(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\z") ||
                 !System.Version.TryParse(metadata.ProductVersion+".0",out version))
-                throw new InvalidDataException("Select a stable SCUM MiniMap executable.");
+                throw new InvalidDataException("Select a stable A3 Tactical Navigator executable.");
             // Read managed identity without loading or executing the old application.
-            if(AssemblyName.GetAssemblyName(path).Name.IndexOf("MiniMap",StringComparison.OrdinalIgnoreCase)<0)
-                throw new InvalidDataException("The selected file is not a SCUM MiniMap application.");
+            string assemblyName=AssemblyName.GetAssemblyName(path).Name;
+            if(assemblyName.IndexOf("A3TacticalNavigator",StringComparison.OrdinalIgnoreCase)<0 &&
+                assemblyName.IndexOf("MiniMap",StringComparison.OrdinalIgnoreCase)<0)
+                throw new InvalidDataException("The selected file is not an A3 Tactical Navigator application.");
             return version;
         }
         internal static UpdateRelease VerifyBundle(string source,string manifest,Func<string,Version> readVersion) {
@@ -39,9 +43,10 @@ namespace ScumMiniMap {
             foreach(var process in Process.GetProcesses())using(process) {
                 try {
                     if(process.Id==current || process.HasExited)continue;
-                    // Distribution names retain MiniMap; all destructive actions still require
+                    // Distribution names retain the application identity; all destructive actions still require
                     // product identity, exact executable path, PID and start-time verification.
-                    if(process.ProcessName.IndexOf("MiniMap",StringComparison.OrdinalIgnoreCase)<0)continue;
+                    if(process.ProcessName.IndexOf("A3TacticalNavigator",StringComparison.OrdinalIgnoreCase)<0 &&
+                        process.ProcessName.IndexOf("MiniMap",StringComparison.OrdinalIgnoreCase)<0)continue;
                     string path=Path.GetFullPath(process.MainModule.FileName);
                     if(string.Equals(path,fullSource,StringComparison.OrdinalIgnoreCase) || string.Equals(Path.GetFileName(path),"Updater.exe",StringComparison.OrdinalIgnoreCase))continue;
                     var version=ReadStableVersion(path);if(version>=candidateVersion)continue;

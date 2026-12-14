@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **SkynettMiniMap** are documented in this file.
+All notable changes to **A3TacticalNavigator** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -358,7 +358,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [2.0.0] - 2026-10-14
 
-SCUM MiniMap now uses WPF for its main map interface, settings, setup guide and Zone Creator. This release brings the recent interface work together with fixes for custom-zone visibility and idle performance. The existing tracking, routing, saved data and game-input protections remain behind the new interface.
+A3 Tactical Navigator now uses WPF for its main map interface, settings, setup guide and Zone Creator. This release brings the recent interface work together with fixes for custom-zone visibility and idle performance. The existing tracking, routing, saved data and game-input protections remain behind the new interface.
 
 ## Map and controls
 
@@ -406,7 +406,7 @@ SCUM MiniMap now uses WPF for its main map interface, settings, setup guide and 
 
 ## Installation and compatibility
 
-Extract the complete release ZIP, keep its `assets` directory beside `SkynettMiniMap.exe`, and approve the administrator prompt. Use SCUM in Windowed or Borderless Window mode. Match SCUM's Copy Location binding with MiniMap; NumPad / without a modifier remains the default for new profiles. Existing bindings and saved data are retained.
+Extract the complete release ZIP, keep its `assets` directory beside `A3TacticalNavigator.exe`, and approve the administrator prompt. Use SCUM in Windowed or Borderless Window mode. Match SCUM's Copy Location binding with MiniMap; NumPad / without a modifier remains the default for new profiles. Existing bindings and saved data are retained.
 
 The Release build uses `%LOCALAPPDATA%\ScumMiniMap`; the Test build uses a separate profile. Complete-package updates retain checksum validation and atomic installation. `--legacy-ui` remains available for the original frontend.
 
@@ -475,7 +475,7 @@ WPF still uses the bundled terrain rather than arbitrary imported map textures. 
 
 ## [1.7.15] - 2026-10-11
 
-- Move the large map tile and road network binaries out of the executable into the packaged assets folder. Validate asset SHA-256 checksums before use; keep the application launched through SkynettMiniMap.exe without separate startup asset downloads.
+- Move the large map tile and road network binaries out of the executable into the packaged assets folder. Validate asset SHA-256 checksums before use; keep the application launched through A3TacticalNavigator.exe without separate startup asset downloads.
 - Download and verify complete ZIP packages for automatic updates, with bounded extraction, an explicit file allowlist and rollback of both executable and assets on installation/restart failure.
 - Require a complete ZIP installation for the first upgrade from EXE-only releases. Older updaters reject the new package manifest safely; use Update-MiniMap.cmd from the extracted ZIP to upgrade while retaining AppData settings, zones and kits.
 - These packaging changes address the large embedded resources identified by the antivirus review. They do not establish that antivirus vendors have cleared their detections.
@@ -798,7 +798,7 @@ WPF still uses the bundled terrain rather than arbitrary imported map textures. 
 
 ### Upgrading to this release
 
-Windows now requests administrator access when MiniMap starts so its input can reach an elevated SCUM process. For the first upgrade from an older unelevated version, download and run the new `SkynettMiniMap.exe` while the old MiniMap is running. Approve Windows' administrator prompt, then accept the offer to update the existing installation. The app verifies the release, closes the old MiniMap, replaces it and restarts it automatically. ZIP users can extract the package and run `Update-MiniMap.cmd`. Future accepted updates use the app's updater. SCUM stays running. Keep the existing AppData folder; settings, zones and waypoints are retained, and legacy spawn carts migrate to the kit database.
+Windows now requests administrator access when MiniMap starts so its input can reach an elevated SCUM process. For the first upgrade from an older unelevated version, download and run the new `A3TacticalNavigator.exe` while the old MiniMap is running. Approve Windows' administrator prompt, then accept the offer to update the existing installation. The app verifies the release, closes the old MiniMap, replaces it and restarts it automatically. ZIP users can extract the package and run `Update-MiniMap.cmd`. Future accepted updates use the app's updater. SCUM stays running. Keep the existing AppData folder; settings, zones and waypoints are retained, and legacy spawn carts migrate to the kit database.
 
 ## [1.6.4] - 2026-10-05
 
@@ -1235,7 +1235,7 @@ This release consolidates the complete 1.4.x development line, from 1.4.0 throug
 ### Changed
 - **Reliable In-Game Hotkeys**: Routed global hotkey callbacks safely through the application UI thread and added one-shot fallback detection for settings, overlay visibility, search, waypoint, and zoom controls when Windows misses a hook event.
 - **Safer Full-Map Input**: The `M` map toggle remains exclusively chat-aware, so typing `m` in SCUM chat cannot open or close the full map.
-- **Automatic Update Installation**: Launch checks now prompt immediately when a newer verified release is available. After approval, SCUM MiniMap downloads the update to a staging file, verifies its SHA-256 checksum, closes, replaces the prior executable, and restarts itself.
+- **Automatic Update Installation**: Launch checks now prompt immediately when a newer verified release is available. After approval, A3 Tactical Navigator downloads the update to a staging file, verifies its SHA-256 checksum, closes, replaces the prior executable, and restarts itself.
 
 ### Fixed
 - **Aim Down Sights Input**: Right mouse button input now always passes through the overlay to SCUM, including while the full map is visible, so the overlay cannot swallow an ADS press.
@@ -1404,11 +1404,11 @@ This release consolidates the complete 1.4.x development line, from 1.4.0 throug
 ## [1.2.3] - 2026-09-13
 
 ### Added
-- **Itch.io Live Executable Name Matching**: Update checker now queries and parses uploaded binary filenames directly from the itch.io store page (`v<version> - SkynettMiniMap.exe`), displaying the exact live itch.io release file and validating up-to-date status.
-- **Version-Named Release Binaries**: Automated builder now generates version-stamped standalone executables in `release/` (e.g. `v1.2.3 - SkynettMiniMap.exe`) formatted for direct drag-and-drop upload to itch.io.
+- **Itch.io Live Executable Name Matching**: Update checker now queries and parses uploaded binary filenames directly from the itch.io store page (`v<version> - A3TacticalNavigator.exe`), displaying the exact live itch.io release file and validating up-to-date status.
+- **Version-Named Release Binaries**: Automated builder now generates version-stamped standalone executables in `release/` (e.g. `v1.2.3 - A3TacticalNavigator.exe`) formatted for direct drag-and-drop upload to itch.io.
 
 ### Changed
-- **Single Root Binary Packaging**: Cleaned up all legacy and intermediate executables. Root directory now hosts a single dedicated standalone binary (`SkynettMiniMap.exe`).
+- **Single Root Binary Packaging**: Cleaned up all legacy and intermediate executables. Root directory now hosts a single dedicated standalone binary (`A3TacticalNavigator.exe`).
 - **Streamlined Builder Pipeline**: `Build.ps1 -Install` refreshes the single root executable without generating duplicate alias binaries (`ScumMiniMap.exe`, `*.previous.exe`).
 
 ## [1.2.2] - 2026-09-13
@@ -1481,7 +1481,7 @@ This release consolidates the complete 1.4.x development line, from 1.4.0 throug
 ## [1.1.3] - 2026-09-12
 
 ### Added
-- **Discord Community Integration**: Added direct "Join Discord community..." actions to both the system tray context menu and the in-game Settings panel (`Home`) linking directly to the official community server (`https://discord.gg/MYzcGaFDMn`).
+- **Discord Community Integration**: Former community links were removed from the A3 Tactical Navigator interface.
 
 ### Changed
 - Performance refinements and maintenance release.

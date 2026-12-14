@@ -1,7 +1,7 @@
 param([Parameter(Mandatory=$true)][string]$PackageDirectory)
 $ErrorActionPreference='Stop'
 # Explicit optional Windows COM smoke check; creates or changes no firewall rules.
-$assembly=[Reflection.Assembly]::LoadFrom((Join-Path (Resolve-Path -LiteralPath $PackageDirectory).Path 'SkynettMiniMap-Test.exe'))
+$assembly=[Reflection.Assembly]::LoadFrom((Join-Path (Resolve-Path -LiteralPath $PackageDirectory).Path 'A3TacticalNavigator-Test.exe'))
 $type=$assembly.GetType('ScumMiniMap.PeerFirewall',$true).GetNestedType('WindowsPolicy',[Reflection.BindingFlags]::NonPublic)
 $flags=[Reflection.BindingFlags]'Instance,Public,NonPublic'
 $policy=[Activator]::CreateInstance($type,$flags,$null,@(),$null)

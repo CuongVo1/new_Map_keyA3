@@ -1353,7 +1353,7 @@ namespace ScumMiniMap {
             if(position) { window.Left=Math.Max(origin.X,Math.Min(window.Left,origin.X+width-window.Width));window.Top=Math.Max(origin.Y,Math.Min(window.Top,origin.Y+height-window.Height)); }
         }
         Window BuildTactical() {
-            var window=Window("SCUM MiniMap — Field console",1280,850);window.MinWidth=900;window.MinHeight=620;window.Topmost=true;window.ShowActivated=false;
+            var window=Window("A3 Tactical Navigator — Field console",1280,850);window.MinWidth=900;window.MinHeight=620;window.Topmost=true;window.ShowActivated=false;
             bool solidTest=Program.IsTestBuild&&(Environment.GetCommandLineArgs().Any(arg=>string.Equals(arg,"--fast-tac-test",StringComparison.OrdinalIgnoreCase))||Environment.GetEnvironmentVariable("SCUM_MINIMAP_TAC_OPAQUE")=="1");
             window.AllowsTransparency=!solidTest;window.Background=solidTest?WpfFieldTheme.Ground:Brushes.Transparent;
             window.SourceInitialized+=(s,e)=> {
@@ -1431,7 +1431,7 @@ namespace ScumMiniMap {
             return window;
         }
         Window BuildHud() {
-            var window=new Window { Title="SCUM MiniMap HUD",Width=240,Height=300,WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,AllowsTransparency=true,Background=Brushes.Transparent,Topmost=true,ShowInTaskbar=false,ShowActivated=false,Left=48,Top=48 };
+            var window=new Window { Title="A3 Tactical Navigator HUD",Width=240,Height=300,WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,AllowsTransparency=true,Background=Brushes.Transparent,Topmost=true,ShowInTaskbar=false,ShowActivated=false,Left=48,Top=48 };
             var layout=new Grid();layout.RowDefinitions.Add(new RowDefinition { Height=new GridLength(240) });layout.RowDefinitions.Add(new RowDefinition { Height=new GridLength(60) });
             hudMap=new WpfMapSurface { Compact=true,BaseMap=geography,Terrain=terrain };layout.Children.Add(hudMap);var text=new StackPanel();var locationRow=new DockPanel { Margin=new Thickness(0,0,0,3) };hudSector=WpfFieldTheme.Text("",13,WpfFieldTheme.Amber,true);hudSector.Margin=new Thickness(0,0,8,0);DockPanel.SetDock(hudSector,Dock.Left);locationRow.Children.Add(hudSector);hudLocation=WpfFieldTheme.Text("",14,null,true);locationRow.Children.Add(hudLocation);hudRoute=new WpfSatnavTicker();text.Children.Add(locationRow);text.Children.Add(hudRoute);
             var status=WpfFieldTheme.Card(text,new Thickness(12,5,12,5));status.Margin=new Thickness(0,6,0,0);Grid.SetRow(status,1);layout.Children.Add(status);hudLayout=layout;hudStatus=status;window.Content=layout;
@@ -1940,23 +1940,30 @@ namespace ScumMiniMap {
             return 0;
         }
         Window BuildSettings(int initial) {
-            var window=Window(Localization.Get("Settings"),980,820);window.WindowStyle=WindowStyle.SingleBorderWindow;
+            var window=Window("A3 Tactical Navigator — "+Localization.Get("Settings"),980,820);window.WindowStyle=WindowStyle.SingleBorderWindow;
             window.Resources.MergedDictionaries.Add(WpfFieldTheme.SettingsResources());
-            var root=new DockPanel { Margin=new Thickness(18),Background=WpfFieldTheme.Ground };
-            var banner=new Border { Height=112,Margin=new Thickness(0,0,0,14),CornerRadius=new CornerRadius(10),ClipToBounds=true,BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1) };
+            var root=new Grid { Margin=new Thickness(18),Background=WpfFieldTheme.Ground };
             try {
-                banner.Background=new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/settings-tactical-banner.png",UriKind.Absolute))) { Stretch=Stretch.UniformToFill,Opacity=.92 };
-            } catch { banner.Background=new LinearGradientBrush(Color.FromRgb(8,9,10),Color.FromRgb(42,12,14),45); }
-            var bannerTitle=new StackPanel { Margin=new Thickness(24,20,24,16),VerticalAlignment=VerticalAlignment.Bottom };
-            bannerTitle.Children.Add(WpfFieldTheme.Text("SKYNETT  //  SCUM MINIMAP",14,WpfFieldTheme.Amber,true));
-            bannerTitle.Children.Add(WpfFieldTheme.Text(Localization.Get("Settings"),30,WpfFieldTheme.Ink,true));
-            banner.Child=bannerTitle;DockPanel.SetDock(banner,Dock.Top);root.Children.Add(banner);
-            var heading=new DockPanel { Margin=new Thickness(4,0,4,12) };
-            var version=WpfFieldTheme.Text("",13,WpfFieldTheme.Muted);DockPanel.SetDock(version,Dock.Right);heading.Children.Add(version);heading.Children.Add(WpfFieldTheme.Text(Localization.Get("Settings"),28,null,true));DockPanel.SetDock(heading,Dock.Top);root.Children.Add(heading);
-            var footer=new DockPanel { Margin=new Thickness(0,16,0,0),Tag="settings-footer" };var done=WpfFieldTheme.Button(Localization.Get("Done"),()=> { if(!ValidateNumericFields(window))return;if(engine.WpfSave())window.Close();else MessageBox.Show(window,Localization.Get("LocalSaveFailed"),Localization.Get("Settings"),MessageBoxButton.OK,MessageBoxImage.Warning); },true);done.Tag="text:Done";done.MinWidth=120;done.HorizontalAlignment=HorizontalAlignment.Right;footer.Children.Add(done);DockPanel.SetDock(footer,Dock.Bottom);root.Children.Add(footer);
-            var workspace=new Grid();workspace.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(190) });workspace.ColumnDefinitions.Add(new ColumnDefinition());root.Children.Add(workspace);
-            var nav=new ListBox { Background=WpfFieldTheme.Panel,BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1),HorizontalContentAlignment=HorizontalAlignment.Stretch,Tag="settings-categories",Padding=new Thickness(6),Margin=new Thickness(0,0,10,0) };System.Windows.Automation.AutomationProperties.SetName(nav,Localization.Get("Settings"));workspace.Children.Add(nav);
-            var body=new StackPanel { Margin=new Thickness(20,0,4,0) };var scroll=new ScrollViewer {Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};Grid.SetColumn(scroll,1);workspace.Children.Add(scroll);
+                root.Background=new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/a3-tactical-background.jpg",UriKind.Absolute))) { Stretch=Stretch.UniformToFill,AlignmentX=AlignmentX.Center,AlignmentY=AlignmentY.Center };
+            } catch { root.Background=new LinearGradientBrush(Color.FromRgb(8,9,10),Color.FromRgb(42,12,14),45); }
+            root.Children.Add(new Border { Background=new SolidColorBrush(Color.FromArgb(210,8,9,10)) });
+            var content=new DockPanel { Margin=new Thickness(16) };
+            var header=new Border { Height=88,Margin=new Thickness(0,0,0,14),CornerRadius=new CornerRadius(12),ClipToBounds=true,Background=new SolidColorBrush(Color.FromArgb(238,8,9,10)),BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1) };
+            var headerLayout=new DockPanel { Margin=new Thickness(18,12,18,12) };
+            var mark=new Border { Width=56,Height=56,CornerRadius=new CornerRadius(9),Margin=new Thickness(0,0,14,0),BorderBrush=WpfFieldTheme.Amber,BorderThickness=new Thickness(1),ClipToBounds=true };
+            try { mark.Background=new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/App-Icon-256.png",UriKind.Absolute))) { Stretch=Stretch.Uniform }; } catch { mark.Background=WpfFieldTheme.Panel; }
+            DockPanel.SetDock(mark,Dock.Left);headerLayout.Children.Add(mark);
+            var brand=new StackPanel { VerticalAlignment=VerticalAlignment.Center };
+            brand.Children.Add(WpfFieldTheme.Text("A3  //  TACTICAL NAVIGATOR",13,WpfFieldTheme.Amber,true));
+            var brandSubtitle=WpfFieldTheme.Text(Localization.Get("Settings"),28,WpfFieldTheme.Ink,true);
+            brand.Children.Add(brandSubtitle);headerLayout.Children.Add(brand);header.Child=headerLayout;
+            DockPanel.SetDock(header,Dock.Top);content.Children.Add(header);
+            var footer=new DockPanel { Margin=new Thickness(0,14,0,0),Tag="settings-footer" };var done=WpfFieldTheme.Button(Localization.Get("Done"),()=> { if(!ValidateNumericFields(window))return;if(engine.WpfSave())window.Close();else MessageBox.Show(window,Localization.Get("LocalSaveFailed"),Localization.Get("Settings"),MessageBoxButton.OK,MessageBoxImage.Warning); },true);done.Tag="text:Done";done.MinWidth=120;done.HorizontalAlignment=HorizontalAlignment.Right;footer.Children.Add(done);DockPanel.SetDock(footer,Dock.Bottom);content.Children.Add(footer);
+            var workspace=new Grid();workspace.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(190) });workspace.ColumnDefinitions.Add(new ColumnDefinition());
+            var nav=new ListBox { Background=new SolidColorBrush(Color.FromArgb(232,17,19,21)),BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1),HorizontalContentAlignment=HorizontalAlignment.Stretch,Tag="settings-categories",Padding=new Thickness(8),Margin=new Thickness(0,0,12,0) };System.Windows.Automation.AutomationProperties.SetName(nav,Localization.Get("Settings"));workspace.Children.Add(nav);
+            var body=new StackPanel { Margin=new Thickness(22,0,4,0) };var scroll=new ScrollViewer {Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Background=Brushes.Transparent};Grid.SetColumn(scroll,1);workspace.Children.Add(scroll);
+            content.Children.Add(workspace);
+            root.Children.Add(content);
             int[] order={0,2,3,1,4,5};string[] keys={"FieldGeneral","FieldShortcuts","FieldAppearance","SettingsTracking","SettingsGroups","SettingsRecovery"};var items=new Dictionary<int,ListBoxItem>();
             foreach(int index in order) { var text=WpfFieldTheme.Text("",15,null,true);text.TextWrapping=TextWrapping.Wrap;text.TextTrimming=TextTrimming.None;var item=new ListBoxItem {Content=text,Padding=new Thickness(8,10,8,10),Margin=new Thickness(0,3,0,3),Tag="settings-category:"+index};items.Add(index,item);nav.Items.Add(item); }
             int currentPage=-1,settingsRevision=-1;bool selecting=false;var expanded=new Dictionary<string,bool>();Action<int> page=null;
@@ -1972,8 +1979,8 @@ namespace ScumMiniMap {
                 if(!items.ContainsKey(index))index=0;
                 if(currentPage>=0&&index!=currentPage&&!ValidateNumericFields(window)) {selecting=true;nav.SelectedItem=items[currentPage];selecting=false;return;}
                 currentPage=index;settingsRevision=engine.WpfSettingsRevision;settingsPreview=null;
-                window.Title=Localization.Get("Settings");((TextBlock)heading.Children[1]).Text=window.Title;version.Text="v"+MapWindow.VersionString+(Program.IsTestBuild?" "+Localization.Get("WpfTestBuild"):"");
-                if(bannerTitle.Children.Count>1)((TextBlock)bannerTitle.Children[1]).Text=Localization.Get(keys[index]);
+                window.Title="A3 Tactical Navigator — "+Localization.Get("Settings");
+                brandSubtitle.Text=Localization.Get(keys[index]);
                 string[] icons={"⚙","⌨","◈","◉","◎","↻"};
                 foreach(var pair in items) {int iconIndex=Array.IndexOf(order,pair.Key);((TextBlock)pair.Value.Content).Text=(pair.Key==index?"● ":"  ")+(iconIndex>=0&&iconIndex<icons.Length?icons[iconIndex]+" ":"")+Localization.Get(keys[pair.Key]);((TextBlock)pair.Value.Content).Foreground=pair.Key==index?WpfFieldTheme.Amber:WpfFieldTheme.Ink;System.Windows.Automation.AutomationProperties.SetName(pair.Value,Localization.Get(keys[pair.Key]));}
                 selecting=true;nav.SelectedItem=items[index];selecting=false;done.Content=Localization.Get("Done");
@@ -2008,7 +2015,7 @@ namespace ScumMiniMap {
                             if(diagnostic)return;
                             bool enable=auto.IsChecked==true;auto.IsEnabled=false;
                             try { await System.Threading.Tasks.Task.Run(()=>ScumAutoLaunch.SetEnabled(enable)); }
-                            catch(Exception error) { Program.LogException("ScumAutoLaunchSettings",error);MessageBox.Show(window,error.Message,"SCUM MiniMap",MessageBoxButton.OK,MessageBoxImage.Error); }
+                            catch(Exception error) { Program.LogException("ScumAutoLaunchSettings",error);MessageBox.Show(window,error.Message,"A3 Tactical Navigator",MessageBoxButton.OK,MessageBoxImage.Error); }
                             auto.IsChecked=ScumAutoLaunch.Enabled;auto.IsEnabled=true;
                         };
                         startup.Children.Add(auto);
@@ -2282,7 +2289,7 @@ namespace ScumMiniMap {
         Window BuildOnboarding(int initial) {
             engine.WpfRebuildSettings();
             var window=Window(Localization.Get("WizardTitle"),1100,720);window.MinWidth=600;window.MinHeight=420;var layout=new Grid();layout.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(240) });layout.ColumnDefinitions.Add(new ColumnDefinition());
-            var rail=new DockPanel { Background=WpfFieldTheme.Panel,LastChildFill=true };var brand=new StackPanel { Margin=new Thickness(28,30,20,30) };brand.Children.Add(WpfFieldTheme.Text("SKYNETT",26,null,true));brand.Children.Add(WpfFieldTheme.Text(Localization.Get("WpfGettingStarted"),11,WpfFieldTheme.Muted));DockPanel.SetDock(brand,Dock.Top);rail.Children.Add(brand);
+            var rail=new DockPanel { Background=WpfFieldTheme.Panel,LastChildFill=true };var brand=new StackPanel { Margin=new Thickness(28,30,20,30) };brand.Children.Add(WpfFieldTheme.Text("A3 TACTICAL NAVIGATOR",26,null,true));brand.Children.Add(WpfFieldTheme.Text(Localization.Get("WpfGettingStarted"),11,WpfFieldTheme.Muted));DockPanel.SetDock(brand,Dock.Top);rail.Children.Add(brand);﻿
             Action draw=null;bool changingLanguage=false;var language=new ComboBox { ItemsSource=Localization.LanguageDisplayNames,SelectedIndex=(int)Localization.Current,Margin=new Thickness(24,20,24,24),Tag="setup-language" };language.SelectionChanged+=(s,e)=> { if(changingLanguage)return;if(draw!=null&&!ValidateNumericFields(window)){changingLanguage=true;language.SelectedIndex=(int)Localization.Current;changingLanguage=false;return;}Localization.Current=Localization.LanguageAt(language.SelectedIndex);engine.WpfRebuildSettings();filterIdentity=null;Refresh();if(draw!=null)draw(); };DockPanel.SetDock(language,Dock.Bottom);rail.Children.Add(language);var steps=new StackPanel { Margin=new Thickness(18,10,18,0) };rail.Children.Add(new ScrollViewer { Content=steps,VerticalScrollBarVisibility=ScrollBarVisibility.Auto });layout.Children.Add(rail);
             var right=new DockPanel { Margin=new Thickness(36,28,36,28) };Grid.SetColumn(right,1);layout.Children.Add(right);var footer=new DockPanel { Margin=new Thickness(0,20,0,0) };DockPanel.SetDock(footer,Dock.Bottom);right.Children.Add(footer);var content=new StackPanel();var pageScroll=new ScrollViewer { Content=new System.Windows.Documents.AdornerDecorator {Child=content},VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Tag="setup-page-scroll" };right.Children.Add(pageScroll);window.SizeChanged+=(s,e)=> { bool narrow=window.ActualWidth<900;layout.ColumnDefinitions[0].Width=new GridLength(narrow?170:240);right.Margin=new Thickness(narrow?16:36,20,narrow?16:36,20); };content.Tag="setup-content";window.Tag="setup-wizard";int step=Math.Max(0,Math.Min(4,initial)),visited=step;bool guideReady=initial>0;Button wizardNext=null,wizardDone=null;int pageGeneration=0;
             draw=()=> {

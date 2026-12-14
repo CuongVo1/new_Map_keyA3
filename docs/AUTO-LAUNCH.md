@@ -1,6 +1,6 @@
 # Automatic launch
 
-Enable **Settings > General > Start MiniMap with SCUM and close it when SCUM exits**. The default is off. Extract the full application ZIP into a folder you intend to retain and launch `SkynettMiniMap.exe`.
+Enable **Settings > General > Start MiniMap with SCUM and close it when SCUM exits**. The default is off. Extract the full application ZIP into the `A3-Tactical-Navigator` folder you intend to retain and launch `A3TacticalNavigator.exe`.
 
 Enabling registers a per-user Windows logon task, running a hidden PowerShell watcher with the highest rights available to the current account. It starts immediately, checks the same Windows session every two seconds, and uses the existing MiniMap single-instance mutex. The watcher holds no MiniMap executable open, so app updates can replace it normally. It does not read game memory or send input.
 

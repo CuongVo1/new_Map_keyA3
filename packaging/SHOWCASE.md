@@ -1,4 +1,4 @@
-## 🧭 SCUM MiniMap v2.1.0 — a closer look
+## 🧭 A3 Tactical Navigator — a closer look
 
 Set up the minimap before you start playing: size, shape, opacity, rotation, map layers, player/route/history colours, tracking, zoom and voice. The setup wizard now includes working settings and a live preview, with the option to restore the default colours.
 
@@ -12,4 +12,4 @@ Set up the minimap before you start playing: size, shape, opacity, rotation, map
 
 Screenshots show the real app with demonstration players and coordinates. Text UI supports 19 languages. Visibility and sharing sessions are temporary; appearance settings are saved.
 
-Made for the Skynett community. [Join the MiniMap community](https://discord.gg/MYzcGaFDMn)
+Made by Team Anh 3 (A3 Team).

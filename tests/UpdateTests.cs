@@ -31,8 +31,8 @@ static class UpdateTests {
         using(var memory=new MemoryStream()) {
             using(var zip=new ZipArchive(memory,ZipArchiveMode.Create,true)) {
                 var entries=new Dictionary<string,byte[]> {
-                    {"SkynettMiniMap.exe",exe},{"assets/map-tiles.bin",tiles},{"assets/roads.bin",roads},
-                    {"package.txt",Encoding.UTF8.GetBytes("version=1.2.10\nSkynettMiniMap.exe="+hex(exe)+"\nassets/map-tiles.bin="+(corruptManifest?new string('0',64):hex(tiles))+"\nassets/roads.bin="+hex(roads)+"\n")}
+                    {"A3-Tactical-Navigator/A3TacticalNavigator.exe",exe},{"A3-Tactical-Navigator/assets/map-tiles.bin",tiles},{"A3-Tactical-Navigator/assets/roads.bin",roads},
+                    {"A3-Tactical-Navigator/package.txt",Encoding.UTF8.GetBytes("version=1.2.10\nA3TacticalNavigator.exe="+hex(exe)+"\nassets/map-tiles.bin="+(corruptManifest?new string('0',64):hex(tiles))+"\nassets/roads.bin="+hex(roads)+"\n")}
                 };
                 if(extra!=null)entries.Add(extra,new byte[]{1});
                 foreach(var entry in entries)using(var stream=zip.CreateEntry(entry.Key).Open())stream.Write(entry.Value,0,entry.Value.Length);
@@ -48,7 +48,7 @@ static class UpdateTests {
         var release=UpdateRelease.Parse("schema=2\nversion=1.2.10\nsha256="+exeHash+"\npackage-sha256="+packageHash+"\n");
         string releaseManifest="schema=2\nversion=1.2.10\nsha256="+exeHash+"\npackage-sha256="+packageHash+"\n";
         var service=new UpdateService("owner/releases",root,(uri,limit)=>uri.AbsolutePath.EndsWith("update.txt")?Encoding.UTF8.GetBytes(releaseManifest):package);
-        Check(release.IsPackage && service.DownloadUri(release).AbsolutePath.EndsWith("/SkynettMiniMap.zip"),"Package updates use ZIP endpoint");
+        Check(release.IsPackage && service.DownloadUri(release).AbsolutePath.EndsWith("/A3TacticalNavigator.zip"),"Package updates use ZIP endpoint");
         string staged=Path.Combine(root,"package.update.exe");service.Download(release,staged);
         CheckBytes(staged,exe,"Package executable verified");
         CheckBytes(Path.Combine(UpdatePackage.AssetDirectory(staged),"map-tiles.bin"),tiles,"Package map asset verified");
@@ -67,15 +67,15 @@ static class UpdateTests {
         byte[] oversized;
         using(var memory=new MemoryStream()) {
             using(var zip=new ZipArchive(memory,ZipArchiveMode.Create,true)) {
-                foreach(string name in new[]{"SkynettMiniMap.exe","assets/map-tiles.bin","assets/roads.bin","package.txt"})
+                foreach(string name in new[]{"A3-Tactical-Navigator/A3TacticalNavigator.exe","A3-Tactical-Navigator/assets/map-tiles.bin","A3-Tactical-Navigator/assets/roads.bin","A3-Tactical-Navigator/package.txt"})
                     using(var output=zip.CreateEntry(name).Open()) {
-                        byte[] content=name=="package.txt"?new byte[100000]:exe;output.Write(content,0,content.Length);
+                        byte[] content=name.EndsWith("/package.txt",StringComparison.Ordinal)?new byte[100000]:exe;output.Write(content,0,content.Length);
                     }
             }
             oversized=memory.ToArray();
         }
         for(int i=0;i<oversized.Length-46;i++)if(oversized[i]==0x50 && oversized[i+1]==0x4b && oversized[i+2]==1 && oversized[i+3]==2 &&
-            Encoding.UTF8.GetString(oversized,i+46,BitConverter.ToUInt16(oversized,i+28))=="package.txt") {
+            Encoding.UTF8.GetString(oversized,i+46,BitConverter.ToUInt16(oversized,i+28))=="A3-Tactical-Navigator/package.txt") {
             Array.Copy(BitConverter.GetBytes(1),0,oversized,i+24,4);break;
         }
         Reject(()=>UpdatePackage.Extract(oversized,corrupt,release),"Manifest decompression bounded despite forged central-directory length");
@@ -391,7 +391,7 @@ static class UpdateTests {
             Func<Uri,int,byte[]> transport=(url,limit)=>{ requests++; return url.AbsolutePath.EndsWith("update.txt")?Encoding.UTF8.GetBytes(manifest):binary; };
             var service=new UpdateService("owner/releases",root,transport);
             Check(service.ManifestUri.AbsoluteUri=="https://github.com/owner/releases/releases/latest/download/update.txt","Manifest endpoint");
-            Check(service.DownloadUri(release).AbsoluteUri=="https://github.com/owner/releases/releases/download/v1.2.10/SkynettMiniMap.exe","Pinned download endpoint");
+            Check(service.DownloadUri(release).AbsoluteUri=="https://github.com/owner/releases/releases/download/v1.2.10/A3TacticalNavigator.exe","Pinned download endpoint");
             service.Check(false); service.Check(false); service.Check(true);
             Check(requests==1,"Fresh cache avoids repeated requests");
             string cache=Path.Combine(root,"owner_releases-release.txt");

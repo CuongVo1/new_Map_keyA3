@@ -5,8 +5,8 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $artifactRoot = [IO.Path]::GetFullPath($PackageDirectory)
-$exeName = if ($Configuration -eq 'Release') { 'SkynettMiniMap.exe' } else { 'SkynettMiniMap-Test.exe' }
-$zipName = if ($Configuration -eq 'Release') { 'SkynettMiniMap.zip' } else { 'SCUM-MiniMap-Test.zip' }
+$exeName = if ($Configuration -eq 'Release') { 'A3TacticalNavigator.exe' } else { 'A3TacticalNavigator-Test.exe' }
+$zipName = if ($Configuration -eq 'Release') { 'A3TacticalNavigator.zip' } else { 'A3TacticalNavigator-Test.zip' }
 $exe = Join-Path $artifactRoot $exeName
 # Read the native RT_MANIFEST resource as data; this never starts the executable.
 Add-Type -TypeDefinition @'
@@ -76,6 +76,7 @@ if ($Configuration -eq 'Release') {
     $expected = @($exeName,'TESTING.md','ATTRIBUTION.md','Start-Fast-Tac-Test.cmd','Start-Transparent-Tac-Test.cmd','assets/map-tiles.bin','assets/roads.bin')
     if(-not [IO.File]::ReadAllText((Join-Path $artifactRoot 'Start-Fast-Tac-Test.cmd')).Contains('--fast-tac-test')) { throw 'Fast Tac must pass its mode as an argument that survives elevation.' }
 }
+$expected = @($expected | ForEach-Object { 'A3-Tactical-Navigator/'+$_ })
 $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($Configuration -eq 'Release') {
     $manifest = [IO.File]::ReadAllText((Join-Path $artifactRoot 'update.txt')).Trim()
@@ -86,24 +87,24 @@ $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $artifactRoot $zipName))
 try {
     $entryDifferences=@(Compare-Object ($expected | Sort-Object) ($zip.Entries.FullName | Where-Object {$_ -ne 'assets/'} | Sort-Object))
     if ($entryDifferences.Count) { throw ('Unexpected ZIP contents: '+(($entryDifferences | ForEach-Object {$_.InputObject+' '+$_.SideIndicator}) -join ', ')) }
-    $stream = $zip.GetEntry($exeName).Open()
+    $stream = $zip.GetEntry('A3-Tactical-Navigator/'+$exeName).Open()
     $sha = [Security.Cryptography.SHA256]::Create()
     try { $zipHash = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose(); $stream.Dispose() }
     if ($hash -ne $zipHash) { throw 'ZIP executable differs from standalone executable.' }
     if ($Configuration -eq 'Test') {
         foreach($launcher in @('Start-Fast-Tac-Test.cmd','Start-Transparent-Tac-Test.cmd')) {
-            $reader=[IO.StreamReader]::new($zip.GetEntry($launcher).Open())
+            $reader=[IO.StreamReader]::new($zip.GetEntry('A3-Tactical-Navigator/'+$launcher).Open())
             try {$text=$reader.ReadToEnd()}finally{$reader.Dispose()}
             if($text -cne [IO.File]::ReadAllText((Join-Path $artifactRoot $launcher))) { throw 'ZIP launcher differs from its standalone file.' }
         }
     }
     if ($Configuration -eq 'Release') {
-        $zipManifestReader = [IO.StreamReader]::new($zip.GetEntry('package.txt').Open())
+        $zipManifestReader = [IO.StreamReader]::new($zip.GetEntry('A3-Tactical-Navigator/package.txt').Open())
         try { $zipManifest = $zipManifestReader.ReadToEnd().Trim() } finally { $zipManifestReader.Dispose() }
         if ($zipManifest -ne [IO.File]::ReadAllText((Join-Path $artifactRoot 'package.txt')).Trim()) { throw 'ZIP package manifest differs from local manifest.' }
     }
     foreach($assetName in @('map-tiles.bin','roads.bin')) {
-        $assetStream=$zip.GetEntry('assets/'+$assetName).Open();$assetSha=[Security.Cryptography.SHA256]::Create()
+        $assetStream=$zip.GetEntry('A3-Tactical-Navigator/assets/'+$assetName).Open();$assetSha=[Security.Cryptography.SHA256]::Create()
         try {$assetHash=[BitConverter]::ToString($assetSha.ComputeHash($assetStream)).Replace('-','').ToLowerInvariant()}finally{$assetSha.Dispose();$assetStream.Dispose()}
         if($assetHash -ne (Get-FileHash -LiteralPath (Join-Path $artifactRoot ('assets/'+$assetName)) -Algorithm SHA256).Hash.ToLowerInvariant()){throw 'ZIP asset mismatch.'}
     }
@@ -115,7 +116,7 @@ foreach ($argument in $localizationResources) {
     $name = $argument.Substring($argument.LastIndexOf(',') + 1)
     if ($resources -notcontains $name) { throw "Missing embedded localized catalogue: $name" }
 }
-foreach ($name in @('installation-assets.txt','zones.tsv','water-mask.bin','scummap.bin','spawn-items.tsv','spawn-compatibility.tsv','spawn-item-names-pl.tsv','detect_zones.py','keyboard-setup.png','steam-logo.png')) {
+foreach ($name in @('installation-assets.txt','zones.tsv','water-mask.bin','scummap.bin','spawn-items.tsv','spawn-compatibility.tsv','spawn-item-names-pl.tsv','detect_zones.py','keyboard-setup.png','steam-logo.png','a3-tactical-background.jpg')) {
     if ($resources -notcontains $name) { throw "Missing embedded resource: $name" }
 }
 foreach($name in @('map-tiles.bin','roads.bin')) {if($resources -contains $name){throw "Large asset must not be embedded: $name"}}

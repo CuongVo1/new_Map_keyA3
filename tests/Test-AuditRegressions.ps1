@@ -15,8 +15,8 @@ try {
         $fixture=Join-Path $testDir ('MiniMap-LaunchFixture-'+$fixtureSpec.Name+'.cs')
         $fixtureSource=@'
 using System.Reflection;
-[assembly:AssemblyCompany("Skynett Community")]
-[assembly:AssemblyProduct("SkynettMiniMap")]
+[assembly:AssemblyCompany("Team Anh 3 (A3 Team)")]
+[assembly:AssemblyProduct("A3 Tactical Navigator")]
 [assembly:AssemblyVersion("VERSION.0")]
 [assembly:AssemblyFileVersion("VERSION.0")]
 [assembly:AssemblyInformationalVersion("VERSION")]

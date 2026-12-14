@@ -11,6 +11,6 @@ if ($changelog -notmatch ('(?m)^## \[' + [regex]::Escape($Version) + '\]')) { th
 $source = $source -replace 'public const string VersionString\s*=\s*"[^"]+";', "public const string VersionString = `"$Version`";"
 [IO.File]::WriteAllText($sourcePath,$source,[Text.UTF8Encoding]::new($false))
 $readmePath = Join-Path $versionRoot 'README.md'
-$readme = [IO.File]::ReadAllText($readmePath) -replace '^# SCUM MiniMap v\d+\.\d+\.\d+', "# SCUM MiniMap v$Version"
+$readme = [IO.File]::ReadAllText($readmePath) -replace '^# A3 Tactical Navigator v\d+\.\d+\.\d+', "# A3 Tactical Navigator v$Version"
 [IO.File]::WriteAllText($readmePath,$readme,[Text.UTF8Encoding]::new($false))
 Write-Output "Prepared version $Version. Run Build.ps1 next."

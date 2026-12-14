@@ -159,7 +159,7 @@ Release output defaults to `release/github/vX.Y.Z`. An existing directory is rej
 .\Build.ps1 -Configuration Release -OutputDirectory release/checks/rebuild
 ```
 
-Test builds use `SkynettMiniMap-Test.exe`, a `X.Y.Z-test` product version, disabled updates and a separate `%LocalAppData%\ScumMiniMap-ResponsivenessTest` profile. Release and test builds share the same compiler/resource list, including voices and the water mask. Both embed `packaging/MiniMap.manifest` with `requireAdministrator` and `uiAccess=false`. Packaging verifies the native manifest and invokes the packaged `-Check` entry point inside an isolated STA reflection runner, avoiding UAC prompts or interactive app startup during builds.
+Test builds use `A3TacticalNavigator-Test.exe`, a `X.Y.Z-test` product version, disabled updates and a separate `%LocalAppData%\ScumMiniMap-ResponsivenessTest` profile. Release and test builds share the same compiler/resource list, including voices and the water mask. Both embed `packaging/MiniMap.manifest` with `requireAdministrator` and `uiAccess=false`. Packaging verifies the native manifest and invokes the packaged `-Check` entry point inside an isolated STA reflection runner, avoiding UAC prompts or interactive app startup during builds.
 
 v1.7.15 separates map tiles and roads into the assets folder with identities pinned by a small embedded manifest. Both configurations include these files in their ZIP. Package self-checks validate assets as well as the EXE. The first upgrade from an EXE-only release requires extracting the complete ZIP and running `Update-MiniMap.cmd`; older updaters reject schema 2 rather than install an incomplete executable. Later automatic updates verify and extract the complete ZIP and roll back managed assets and EXE on replacement/launch failure. `src/UpdatePackage.cs` defines package handling; `tests/UpdateTests.cs` and `tests/AuditRegressionTests.cs` cover verification and rollback. Updater helpers retain exact process/path/start-time validation. Regression tests use fake process operations and owned temporary files, never a user's running app.
 
@@ -199,7 +199,7 @@ Run cleanup after builds have finished. Only known generated test, check, stagin
 Build into a fresh output directory with `Build.ps1 -Configuration Test -OutputDirectory release/tests/<candidate>`. Published outputs remain immutable. After a successful canonical build:
 
 ```powershell
-./scripts/Test-WpfCandidate.ps1 -Executable E:/path/to/candidate/SkynettMiniMap-Test.exe -EvidenceDirectory E:/path/to/fresh-evidence
+./scripts/Test-WpfCandidate.ps1 -Executable E:/path/to/candidate/A3TacticalNavigator-Test.exe -EvidenceDirectory E:/path/to/fresh-evidence
 ```
 
 The explicit executable is required. Package, controller browser/persistence, audit-polish, member/pixel, Settings structure, full UI, WPF and opacity/setup checks run serially in fresh Windows PowerShell STA processes. Each exit code and full log is retained in the new evidence directory, with the executable SHA-256. A failure stops subsequent checks and retains its record. Do not run another desktop fixture concurrently. Shared build checks use synthetic/local fixtures; this command does not select public-relay integration. Real-controller/in-game, Narrator, high contrast, mixed-DPI/disconnected-monitor and OBS acceptance are separate manual checks, recorded as pending. The known-good public baseline is v2.3.23; see the worklog for candidate evidence. No GitHub push is authorized by building or validation.

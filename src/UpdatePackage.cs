@@ -6,6 +6,7 @@ using System.Linq;
 
 namespace ScumMiniMap {
     internal static class UpdatePackage {
+        internal const string PackageFolder="A3-Tactical-Navigator/";
         internal static string AssetDirectory(string staged) { return staged+".assets"; }
         internal static string AssetIdentity(string staged) {
             string directory=AssetDirectory(staged);
@@ -29,15 +30,18 @@ namespace ScumMiniMap {
             bool complete=false;
             try {
                 using(var memory=new MemoryStream(bytes,false))using(var zip=new ZipArchive(memory,ZipArchiveMode.Read)) {
-                    var allowed=new HashSet<string>(new[]{"SkynettMiniMap.exe","package.txt","README.md","CHANGELOG.md","ATTRIBUTION.md","detect_zones.py","requirements.txt","Start-MiniMap.cmd","Update-MiniMap.cmd","keyboard-setup.png","assets/","assets/map-tiles.bin","assets/roads.bin"},StringComparer.Ordinal);
+                    var allowed=new HashSet<string>(new[]{"A3TacticalNavigator.exe","package.txt","README.md","CHANGELOG.md","ATTRIBUTION.md","detect_zones.py","requirements.txt","Start-MiniMap.cmd","Update-MiniMap.cmd","keyboard-setup.png","assets/","assets/map-tiles.bin","assets/roads.bin"},StringComparer.Ordinal);
                     var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);long total=0;
                     foreach(var entry in zip.Entries) {
-                        if(!allowed.Contains(entry.FullName) || !seen.Add(entry.FullName) || entry.Length>128*1024*1024)throw new InvalidDataException("Unexpected update ZIP entry.");
+                        if(!entry.FullName.StartsWith(PackageFolder,StringComparison.Ordinal))throw new InvalidDataException("Unexpected update ZIP folder.");
+                        string name=entry.FullName.Substring(PackageFolder.Length);
+                        if(name.Length==0 && entry.Length==0)continue;
+                        if(!allowed.Contains(name) || !seen.Add(name) || entry.Length>128*1024*1024)throw new InvalidDataException("Unexpected update ZIP entry.");
                         total+=entry.Length;if(total>160*1024*1024)throw new InvalidDataException("Update ZIP exceeds the unpacked size limit.");
                     }
-                    foreach(string name in new[]{"SkynettMiniMap.exe","package.txt","assets/map-tiles.bin","assets/roads.bin"})if(!seen.Contains(name))throw new InvalidDataException("Incomplete update package.");
+                    foreach(string name in new[]{"A3TacticalNavigator.exe","package.txt","assets/map-tiles.bin","assets/roads.bin"})if(!seen.Contains(name))throw new InvalidDataException("Incomplete update package.");
                     string manifest;
-                    var manifestEntry=zip.GetEntry("package.txt");if(manifestEntry.Length>4096)throw new InvalidDataException("Oversized package manifest.");
+                    var manifestEntry=zip.GetEntry(PackageFolder+"package.txt");if(manifestEntry.Length>4096)throw new InvalidDataException("Oversized package manifest.");
                     using(var input=manifestEntry.Open())using(var memoryManifest=new MemoryStream()) {
                         byte[] buffer=new byte[1024];int count;
                         while((count=input.Read(buffer,0,buffer.Length))!=0) {
@@ -53,12 +57,12 @@ namespace ScumMiniMap {
                         if(fields.Length!=2 || expected.ContainsKey(fields[0]))throw new InvalidDataException("Invalid package manifest.");
                         expected.Add(fields[0],fields[1]);
                     }
-                    if(expected.Count!=4 || !expected.ContainsKey("version") || expected["version"]!=release.VersionText || !expected.ContainsKey("SkynettMiniMap.exe") || expected["SkynettMiniMap.exe"]!=release.Sha256)throw new InvalidDataException("Package release identity mismatch.");
+                    if(expected.Count!=4 || !expected.ContainsKey("version") || expected["version"]!=release.VersionText || !expected.ContainsKey("A3TacticalNavigator.exe") || expected["A3TacticalNavigator.exe"]!=release.Sha256)throw new InvalidDataException("Package release identity mismatch.");
                     Directory.CreateDirectory(AssetDirectory(staged));
-                    foreach(string name in new[]{"SkynettMiniMap.exe","assets/map-tiles.bin","assets/roads.bin"}) {
+                    foreach(string name in new[]{"A3TacticalNavigator.exe","assets/map-tiles.bin","assets/roads.bin"}) {
                         string hash;if(!expected.TryGetValue(name,out hash) || !System.Text.RegularExpressions.Regex.IsMatch(hash,@"\A[0-9a-f]{64}\z"))throw new InvalidDataException("Missing package checksum.");
-                        string target=name=="SkynettMiniMap.exe"?staged:Path.Combine(AssetDirectory(staged),Path.GetFileName(name));
-                        CopyEntry(zip.GetEntry(name),target);
+                        string target=name=="A3TacticalNavigator.exe"?staged:Path.Combine(AssetDirectory(staged),Path.GetFileName(name));
+                        CopyEntry(zip.GetEntry(PackageFolder+name),target);
                         if(InstallationAssets.Digest(target)!=hash)throw new InvalidDataException("Package file checksum mismatch.");
                     }
                     release.VerifyFile(staged);complete=true;

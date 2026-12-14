@@ -25,7 +25,7 @@ namespace ScumMiniMap {
         internal static string Help { get { return Localization.Get("ScumAutoLaunchHelp"); } }
         static string Folder { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Program.DataFolderName,"auto-launch"); } }
         static string EnabledFile { get { return Path.Combine(Folder,"enabled.txt"); } }
-        static string TaskName { get { return "SCUM MiniMap Auto Launch"+(Program.IsTestBuild?" Test":"")+" "+WindowsIdentity.GetCurrent().User.Value; } }
+        static string TaskName { get { return "A3 Tactical Navigator Auto Launch"+(Program.IsTestBuild?" Test":"")+" "+WindowsIdentity.GetCurrent().User.Value; } }
         internal static bool Enabled { get { return File.Exists(EnabledFile); } }
         readonly Timer timer;
         readonly ScumSessionLifetime lifetime=new ScumSessionLifetime(Array.IndexOf(Environment.GetCommandLineArgs(),"--auto-scum")>=0);

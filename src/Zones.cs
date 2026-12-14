@@ -511,13 +511,13 @@ namespace ScumMiniMap {
             // Advertise an Open With handler. Windows owns UserChoice/default selection.
             const string id="SCUMMiniMap.ZoneFile";
             using(var key=Microsoft.Win32.Registry.CurrentUser.CreateSubKey("Software\\Classes\\"+id)) {
-                key.SetValue("","SCUM MiniMap");
+                key.SetValue("","A3 Tactical Navigator");
                 using(var icon=key.CreateSubKey("DefaultIcon"))icon.SetValue("","\""+Path.GetFullPath(executable)+"\",0");
                 using(var open=key.CreateSubKey("shell\\open")) { open.SetValue("MultiSelectModel","Single");using(var command=open.CreateSubKey("command"))command.SetValue("",OpenCommand(executable)); }
             }
             using(var key=Microsoft.Win32.Registry.CurrentUser.CreateSubKey("Software\\Classes\\.tsv\\OpenWithProgids"))key.SetValue(id,new byte[0],Microsoft.Win32.RegistryValueKind.None);
             using(var app=Microsoft.Win32.Registry.CurrentUser.CreateSubKey("Software\\Classes\\Applications\\"+Path.GetFileName(executable))) {
-                app.SetValue("FriendlyAppName","SCUM MiniMap");
+                app.SetValue("FriendlyAppName","A3 Tactical Navigator");
                 using(var types=app.CreateSubKey("SupportedTypes"))types.SetValue(".tsv","");
                 using(var command=app.CreateSubKey("shell\\open\\command"))command.SetValue("",OpenCommand(executable));
             }
