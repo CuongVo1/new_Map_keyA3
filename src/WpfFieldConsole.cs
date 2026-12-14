@@ -1102,7 +1102,7 @@ namespace ScumMiniMap {
         bool? lastFollowState;
         void SyncCameraControls(WpfMapState state) {
             string opacityText=state.Opacity.ToString("0",CultureInfo.CurrentCulture)+"%";
-            if(lastOpacityLabel!=opacityText) {
+            if(lastOpacityLabel!=opacityText||tacticalOpacity.Value!=state.Opacity) {
                 lastOpacityLabel=opacityText;
                 syncingOpacity=true;try { tacticalOpacity.Value=state.Opacity;tacticalOpacity.IsEnabled=false;tacticalOpacityValue.Text=opacityText; }finally { syncingOpacity=false; }
             }
