@@ -2124,12 +2124,25 @@ namespace ScumMiniMap {
         IWin32Window UiDialogOwner { get { return SettingsVisible && IsHandleCreated ? (IWin32Window)this : null; } }
 
         readonly HashSet<Form> toolWindows=new HashSet<Form>();
+        bool overlayHiddenForTool;
+        bool overlayVisibleBeforeTool;
         bool ToolWindowVisible { get { return toolWindows.Any(tool=>!tool.IsDisposed&&tool.Visible); } }
         bool IntensiveWorkPaused { get { return musicalScumbagOpen||ToolWindowVisible||adminPlayerToolOpening>0; } }
+        void SyncProtectedToolOverlay() {
+            if(closing || IsDisposed || overlay==null || overlay.IsDisposed)return;
+            if(ToolWindowVisible) {
+                if(!overlayHiddenForTool) { overlayVisibleBeforeTool=overlay.Visible;overlayHiddenForTool=true; }
+                if(overlay.Visible)overlay.Hide();
+            } else if(overlayHiddenForTool) {
+                bool restore=overlayVisibleBeforeTool;
+                overlayHiddenForTool=false;overlayVisibleBeforeTool=false;
+                if(restore && !overlay.Visible)overlay.Show();
+            }
+        }
         void ProtectToolWindow(Form tool) {
             if(tool==null || tool.IsDisposed || !toolWindows.Add(tool))return;
-            tool.VisibleChanged+=(s,e)=>UpdateIntensiveWorkPause();
-            tool.FormClosed+=(s,e)=> { toolWindows.Remove(tool);UpdateIntensiveWorkPause(); };
+            tool.VisibleChanged+=(s,e)=> { SyncProtectedToolOverlay();UpdateIntensiveWorkPause(); };
+            tool.FormClosed+=(s,e)=> { toolWindows.Remove(tool);SyncProtectedToolOverlay();UpdateIntensiveWorkPause(); };
             UpdateIntensiveWorkPause();
         }
 
@@ -4141,7 +4154,9 @@ namespace ScumMiniMap {
 
 
 
-                if(!overlay.Visible) {
+                if(ToolWindowVisible) {
+                    if(overlay.Visible)overlay.Hide();
+                } else if(!overlay.Visible) {
 
 
 
@@ -6317,7 +6332,8 @@ namespace ScumMiniMap {
                 .Append((int)Math.Round(fullMapPan.X*1000)).Append('|')
                 .Append((int)Math.Round(fullMapPan.Y*1000)).Append('|')
                 .Append(EffectiveFullMapOpacity).Append('|')
-                .Append(InfobarScrollFrame());
+                .Append(InfobarScrollFrame()).Append('|')
+                .Append(AdminPlayerFrame());
             return frameKeyBuilder.ToString();
         }
 

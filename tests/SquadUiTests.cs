@@ -474,37 +474,42 @@ class SquadUiTests {
         var settings=(Window)Call(runtime,"BuildSettings",2);
         try {
             settings.Show();Pump();
+            Children(settings).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories").Children.OfType<Button>().Single(c=>c.Tag as string=="settings-category:2").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
             foreach(var section in Children(settings).OfType<Expander>())section.IsExpanded=true;settings.UpdateLayout();var combo=Children(settings).OfType<ComboBox>().First();combo.Focus();combo.IsDropDownOpen=true;Pump();
             PressKey(combo,Key.Escape);
             Check(settings.IsVisible&&!combo.IsDropDownOpen,"First Escape dismisses a settings dropdown and keeps Settings open");
             combo.ApplyTemplate();var outline=(Border)combo.Template.FindName("outline",combo);
-            Check(outline!=null&&outline.BorderThickness.Left==2,"Focused dropdown has a visible focus outline");
+            Check(outline!=null&&outline.BorderThickness.Left>=2,"Focused dropdown has a visible focus outline");
             var slider=Children(settings).OfType<Slider>().First();slider.Focus();Pump();slider.ApplyTemplate();
             var focus=(Border)slider.Template.FindName("focus",slider);
             Check(focus!=null&&((SolidColorBrush)focus.BorderBrush).Color.A!=0,"Focused slider has a visible focus outline");
             Capture(settings,Path.Combine(folder,"settings-keyboard-focus.png"));
-            PressKey(slider,Key.Escape);Check(!settings.IsVisible,"Escape closes Settings after its dropdown has been dismissed");
+            var drawerHost=((Grid)settings.Content).Children.OfType<Grid>().Single(grid=>Grid.GetRowSpan(grid)==3);
+            PressKey(slider,Key.Escape);Await(()=>drawerHost.Visibility==Visibility.Collapsed);
+            Check(settings.IsVisible,"Escape closes the Settings drawer before closing its window");
+            PressKey(settings,Key.Escape);Check(!settings.IsVisible,"Escape closes Settings after its drawer has been dismissed");
         }finally { settings.Close(); }
         settings=(Window)Call(runtime,"BuildSettings",0);
         try {
-            settings.Show();Pump();var numbers=Children(settings).OfType<TextBox>().Where(c=>c.Tag as string=="setting-number").ToArray();
+            settings.Show();Pump();var nav=Children(settings).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories");
+            Action<int> select=index=> {nav.Children.OfType<Button>().Single(c=>c.Tag as string=="settings-category:"+index).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();};
+            select(0);var numbers=Children(settings).OfType<TextBox>().Where(c=>c.Tag as string=="setting-number").ToArray();
             var auto=Children(settings).OfType<CheckBox>().Single(c=>c.Tag as string=="auto-launch-scum");
             Check(!auto.IsEnabled,"Diagnostic settings cannot register an automatic startup task");
             Check(!string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(auto)),"Automatic launch has an accessible text label");
             Check(auto.Content is TextBlock&&((TextBlock)auto.Content).TextWrapping==TextWrapping.Wrap,"Automatic launch label wraps in narrow settings windows");
             Capture(settings,Path.Combine(folder,"settings-auto-launch.png"));
             Check(numbers.Length==0,"General no longer mixes in tracking and zoom numbers");
-            var nav=Children(settings).OfType<ListBox>().Single(c=>c.Tag as string=="settings-categories");
-            nav.SelectedItem=nav.Items.Cast<ListBoxItem>().Single(c=>c.Tag as string=="settings-category:3");Pump();
+            select(3);
             numbers=Children(settings).OfType<TextBox>().Where(c=>c.Tag as string=="setting-number").ToArray();
             Check(numbers.Length>0&&numbers.All(c=>!string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(c))),"Tracking numbers expose labels to assistive tools in their own category");
             Check(numbers.All(c=>!string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetHelpText(c))),"Tracking numbers retain their valid-range descriptions");
-            nav.SelectedItem=nav.Items.Cast<ListBoxItem>().Single(c=>c.Tag as string=="settings-category:1");Pump();
+            select(1);
             Check(Children(settings).OfType<Button>().Any(c=>c.Tag as string=="game-binding-0"),"Shortcuts category directly exposes the binding editor without a duplicate wizard window");
         }finally { settings.Close(); }
         settings=(Window)Call(runtime,"BuildSettings",1);
         try {
-            settings.Show();Pump();var keys=Children(settings).OfType<Button>().Where(c=>c.MinWidth==88).ToArray();
+            settings.Show();Pump();Children(settings).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories").Children.OfType<Button>().Single(c=>c.Tag as string=="settings-category:1").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();var keys=Children(settings).OfType<Button>().Where(c=>c.MinWidth==88).ToArray();
             Check(keys.Length>0&&keys.All(c=>System.Windows.Automation.AutomationProperties.GetName(c).Contains(": ")),"Shortcut buttons identify both the action and its current binding");
             Check(new[]{"game-binding-0","game-binding-1","game-binding-2"}.All(tag=>Children(settings).OfType<Button>().Any(c=>c.Tag as string==tag)),"Shortcuts expose editable SCUM map, chat and copy bindings");
             Capture(settings,Path.Combine(folder,"settings-game-bindings.png"));
@@ -558,6 +563,10 @@ class SquadUiTests {
                 var autoSettings=(Window)Call(runtime,"BuildSettings",0);
                 try {
                     autoSettings.ShowActivated=false;autoSettings.Left=-32000;autoSettings.Top=-32000;autoSettings.Width=420;autoSettings.Show();Pump();autoSettings.UpdateLayout();
+                    var drawerHost=((Grid)autoSettings.Content).Children.OfType<Grid>().Single(grid=>Grid.GetRowSpan(grid)==3);
+                    var drawer=drawerHost.Children.OfType<Border>().Single(border=>border.RenderTransform is TranslateTransform);
+                    Children(autoSettings).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories").Children.OfType<Button>().Single(c=>c.Tag as string=="settings-category:0").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Await(()=>Math.Abs(((TranslateTransform)drawer.RenderTransform).X)<1);
                     var auto=Children(autoSettings).OfType<CheckBox>().Single(c=>c.Tag as string=="auto-launch-scum");
                     var label=(TextBlock)auto.Content;
                     var translated=(string)runtime.GetType().Assembly.GetType("ScumMiniMap.Localization").GetMethod("Get").Invoke(null,new object[]{"ScumAutoLaunchLabel"});
@@ -773,7 +782,7 @@ class SquadUiTests {
                 Check(!(bool)needsWizard.GetValue(engine,null),"Done on the key page completes setup without visiting optional pages");
             }finally { if(quick.IsVisible)quick.Close(); }
             Set(engine,"wpfOnboardingVersion","");Set(engine,"isFirstLaunch",true);
-            var guideSettings=(Window)Call(runtime,"BuildSettings",0);guideSettings.ContentRendered+=(s,e)=>Children(guideSettings).OfType<Button>().Single(b=>b.Tag as string=="first-time-guide").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var guideSettings=(Window)Call(runtime,"BuildSettings",0);guideSettings.ContentRendered+=(s,e)=> {Children(guideSettings).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories").Children.OfType<Button>().Single(c=>c.Tag as string=="settings-category:0").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Children(guideSettings).OfType<Button>().Single(b=>b.Tag as string=="first-time-guide").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));};
             Call(runtime,"Modal",guideSettings);Pump();var switchingGuide=(Window)Get(runtime,"setupWindow");
             Check(!guideSettings.IsVisible&&switchingGuide!=null&&switchingGuide.IsEnabled,"Actual Settings guide button closes its modal parent before showing interactive setup");
             Check(switchingGuide.IsVisible&&switchingGuide.Topmost&&switchingGuide.Owner==null&&switchingGuide.ShowInTaskbar&&switchingGuide.WindowStyle==WindowStyle.SingleBorderWindow,"Setup opens above the game while retaining modeless taskbar/minimize controls and no map owner");
@@ -802,6 +811,7 @@ class SquadUiTests {
             Call(engine,"DismissAdminControls");Call(engine,"SetAdminToolsEnabled",false);
             var adminSettings=(Window)Call(runtime,"BuildSettings",5);
             try {
+                Children(adminSettings).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories").Children.OfType<Button>().Single(c=>c.Tag as string=="settings-category:5").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Check(!Children(adminSettings).OfType<Button>().Any(b=>b.Tag as string=="first-time-guide"),"Tools keeps admin controls separate from the setup guide");
                 var adminCheck=Children(adminSettings).OfType<CheckBox>().Single(c=>c.Tag as string=="admin-tools-enabled");
                 Check(adminCheck.IsChecked==false,"WPF Settings shows the actual disabled admin-tools state");
@@ -815,7 +825,7 @@ class SquadUiTests {
             }finally { adminSettings.Close();Call(engine,"DismissAdminControls"); }
             trayAdmin.PerformClick();Pump();
             var modalAdminSettings=(Window)Call(runtime,"BuildSettings",5);
-            modalAdminSettings.ContentRendered+=(s,e)=>Children(modalAdminSettings).OfType<Button>().Single(b=>b.Tag as string=="open-admin-commands").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            modalAdminSettings.ContentRendered+=(s,e)=> {Children(modalAdminSettings).OfType<Grid>().Single(c=>c.Tag as string=="settings-categories").Children.OfType<Button>().Single(c=>c.Tag as string=="settings-category:5").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Children(modalAdminSettings).OfType<Button>().Single(b=>b.Tag as string=="open-admin-commands").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));};
             Call(runtime,"Modal",modalAdminSettings);Pump();
             Check(!modalAdminSettings.IsVisible&&((System.Windows.Forms.Form)Get(engine,"adminCommandsPanel")).Visible&&((System.Windows.Forms.Form)Get(engine,"adminCommandsPanel")).Enabled,"Real modal Settings closes before reopening an enabled interactive admin palette");
             Call(engine,"DismissAdminControls");

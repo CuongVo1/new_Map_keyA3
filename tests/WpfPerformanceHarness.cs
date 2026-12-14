@@ -25,6 +25,7 @@ class WpfPreviewHarness {
  static void Check(bool value,string message) { if(!value)throw new Exception(message);Console.WriteLine("PASS: "+message); }
  static void Until(Func<bool> condition) { var end=DateTime.UtcNow.AddSeconds(3);while(!condition()&&DateTime.UtcNow<end) { System.Windows.Forms.Application.DoEvents();System.Threading.Thread.Sleep(10); }if(!condition())throw new Exception("Timed out waiting for asynchronous UI state"); }
  static IEnumerable<DependencyObject> Children(DependencyObject root) { foreach(object child in LogicalTreeHelper.GetChildren(root)) { var item=child as DependencyObject;if(item==null)continue;yield return item;foreach(var nested in Children(item))yield return nested; } }
+ static void OpenSettingsCategory(Window window,int index) { Children(window).OfType<Grid>().Single(grid=>grid.Tag as string=="settings-categories").Children.OfType<Button>().Single(button=>button.Tag as string=="settings-category:"+index).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));window.UpdateLayout(); }
  static string DrawingText(Drawing drawing) { var glyph=drawing as GlyphRunDrawing;if(glyph!=null)return glyph.GlyphRun.Characters==null?"":new string(glyph.GlyphRun.Characters.ToArray());var group=drawing as DrawingGroup;return group==null?"":string.Concat(group.Children.Select(DrawingText)); }
  static string VisualText(Visual visual) {string text=DrawingText(VisualTreeHelper.GetDrawing(visual));for(int i=0;i<VisualTreeHelper.GetChildrenCount(visual);i++)text+=VisualText((Visual)VisualTreeHelper.GetChild(visual,i));return text;}
  static Action<T> CaptureShared<T>(Action<object> capture) { return target=>capture(target); }
@@ -160,7 +161,7 @@ class WpfPreviewHarness {
    var habitatDefaults=((System.Collections.IEnumerable)Field(poiStore,"Habitats")).Cast<object>().ToArray();Check(habitatDefaults.Length>0&&habitatDefaults.All(h=>(bool)Call(poiStore,"IsHabitatEnabled",h)),"All bundled habitat regions are enabled with the POI defaults");
    var poiWindow=(Window)Field(runtime,"tactical");Check(Children(poiWindow).OfType<CheckBox>().Count(c=>(c.Tag as string??"").StartsWith("poi-section:"))==((System.Collections.IEnumerable)Field(poiStore,"Sections")).Cast<object>().Count(),"Every POI group has its own toggle");
    Check(poiWindow.FontSize==16&&(int)Field(Call(engine,"WpfSnapshot",false),"LabelSize")==16,"New profiles use a readable 16-point window and map-label default");
-   var fadeSettings=(Window)Call(runtime,"BuildSettings",2);Check(!Children(fadeSettings).OfType<CheckBox>().Any(c=>(c.Content as string)=="Fade edges"),"Settings no longer offer edge fading");fadeSettings.Close();
+   var fadeSettings=(Window)Call(runtime,"BuildSettings",2);OpenSettingsCategory(fadeSettings,2);Check(!Children(fadeSettings).OfType<CheckBox>().Any(c=>(c.Content as string)=="Fade edges"),"Settings no longer offer edge fading");fadeSettings.Close();
    var stableFishing=Children(poiWindow).OfType<CheckBox>().Single(c=>(c.Tag as string)=="poi-section:Fishing");var filterClock=System.Diagnostics.Stopwatch.StartNew();stableFishing.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));filterClock.Stop();
    Check(object.ReferenceEquals(stableFishing,Children(poiWindow).OfType<CheckBox>().Single(c=>(c.Tag as string)=="poi-section:Fishing"))&&filterClock.ElapsedMilliseconds<150,"POI filter interactions preserve controls and return promptly: "+filterClock.ElapsedMilliseconds+" ms");stableFishing.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
    var fishingCategories=((System.Collections.IEnumerable)((System.Collections.IDictionary)Field(poiStore,"CategoriesBySection"))["Fishing"]).Cast<object>().ToArray();Children(poiWindow).OfType<CheckBox>().Single(c=>(c.Tag as string)=="poi-section:Fishing").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Check(fishingCategories.All(c=>!(bool)Call(poiStore,"IsCategoryEnabled",(int)Field(c,"Id"))),"Fishing group switch disables all of its types together");
@@ -354,7 +355,7 @@ class WpfPreviewHarness {
     Check(!Children(groupsWindow).OfType<ComboBox>().Any()&&Children(groupsWindow).OfType<TextBox>().Count()==2&&Children(groupsWindow).OfType<TextBox>().Single(box=>(box.Tag as string)=="group-name").Text.Length>0&&Children(groupsWindow).OfType<TextBox>().Single(box=>(box.Tag as string)=="new-group-label").Text.Length==0,"Joining needs no IP, port, mode selection or mandatory name entry; group naming is optional");
    }finally {groupsWindow.Close();}
    var poiSetup=(Window)Call(runtime,"BuildPoiFilters");try {var firstPoi=Children(poiSetup).OfType<CheckBox>().First();int setupCategoryId=int.Parse(((string)firstPoi.Tag).Substring("setup-poi:".Length));bool wasEnabled=(bool)Call(poiStore,"IsCategoryEnabled",setupCategoryId);firstPoi.IsChecked=!wasEnabled;firstPoi.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Check((bool)Call(poiStore,"IsCategoryEnabled",setupCategoryId)==!wasEnabled,"Setup POI selector changes the actual map category without leaving the modal flow");Call(poiStore,"SetCategoryEnabled",setupCategoryId,wasEnabled);}finally {poiSetup.Close();}
-   for(int i=0;i<3;i++) { var w=(Window)Call(runtime,"BuildSettings",i);Capture(type,w,Path.Combine(args[1],"settings-"+new[]{"general","shortcuts","appearance"}[i]+".png"));w.Close(); }
+   for(int i=0;i<3;i++) { var w=(Window)Call(runtime,"BuildSettings",i);OpenSettingsCategory(w,i);Capture(type,w,Path.Combine(args[1],"settings-"+new[]{"general","shortcuts","appearance"}[i]+".png"));w.Close(); }
    var searchPreview=(Window)Call(runtime,"BuildSearch");Capture(type,searchPreview,Path.Combine(args[1],"search.png"));searchPreview.Close();
    foreach(string shape in new[]{"Square","Circle"}) { Call(engine,"WpfAppearance",shape,100);Call(runtime,"Refresh");Capture(type,(Window)Field(runtime,"hud"),Path.Combine(args[1],"hud-"+shape.ToLowerInvariant()+".png")); }
    Call(engine,"WpfRotate",true);Call(runtime,"Refresh");Capture(type,(Window)Field(runtime,"hud"),Path.Combine(args[1],"hud-rotating-circle.png"));Call(engine,"WpfRotate",false);Call(runtime,"Refresh");
@@ -456,7 +457,7 @@ class WpfPreviewHarness {
    }),System.Windows.Threading.DispatcherPriority.ApplicationIdle);
    Call(runtime,"Handle",Enum.Parse(actionType,"Settings"));Check(settingsHotkeyOpened,"Settings hotkey action opens a visible topmost dialog with the tactical map closed, without activating diagnostic windows");
    Check(!((System.Collections.IEnumerable)Field(runtime,"dialogs")).Cast<Window>().Any()&&!(bool)Field(engine,"panelOpening")&&!(bool)Field(engine,"shortcutCaptureOpen"),"Closing hotkey settings releases modal input gates");
-   var settings=(Window)Call(runtime,"BuildSettings",1);Check(Children(settings).OfType<Button>().Count()>=13,"The WPF shortcuts view exposes the existing action catalogue");settings.Close();
+   var settings=(Window)Call(runtime,"BuildSettings",1);OpenSettingsCategory(settings,1);Check(Children(settings).OfType<Button>().Count()>=13,"The WPF shortcuts view exposes the existing action catalogue");settings.Close();
    var sharing=(Window)Call(runtime,"BuildPrivatePositions");
    try {
     Capture(type,sharing,Path.Combine(args[1],"private-positions.png"));
@@ -518,7 +519,7 @@ var movedGps=Call(activeGpsFixture,"Clone");movedGps.GetType().GetField("Name").
    Call(engine,"WpfRotate",true);Check((bool)Field(Call(engine,"WpfSnapshot",false),"RotateMap"),"Rotation setting reaches the compact map snapshot");Call(engine,"WpfRotate",false);
    var editingText=type.GetMethod("EditingText",BindingFlags.Static|BindingFlags.NonPublic);
    Check((bool)editingText.Invoke(null,new object[]{new PasswordBox()})&&(bool)editingText.Invoke(null,new object[]{new TextBox()})&&!(bool)editingText.Invoke(null,new object[]{new Button()}),"Group key and name entry suppress map shortcuts while normal buttons retain them");
-   var parentSettings=(Window)Call(runtime,"BuildSettings",4);
+   var parentSettings=(Window)Call(runtime,"BuildSettings",4);OpenSettingsCategory(parentSettings,4);
    System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(new Action(()=> {
     System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(new Action(()=> {
      var stack=((System.Collections.IEnumerable)Field(runtime,"dialogs")).Cast<Window>().ToArray();
@@ -535,14 +536,14 @@ var movedGps=Call(activeGpsFixture,"Clone");movedGps.GetType().GetField("Name").
     numericInput.Text="999";numericInput.RaiseEvent(new System.Windows.Input.KeyboardFocusChangedEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,0,numericInput,null) {RoutedEvent=UIElement.LostKeyboardFocusEvent});Check(number.Value==7&&numericInput.Text=="999"&&numericInput.BorderBrush==Brushes.OrangeRed,"Invalid settings values remain visible with a highlighted range and do not overwrite saved settings");
     numericInput.Text="8";numericInput.RaiseEvent(new System.Windows.Input.KeyboardFocusChangedEventArgs(System.Windows.Input.Keyboard.PrimaryDevice,0,numericInput,null) {RoutedEvent=UIElement.LostKeyboardFocusEvent});Check(number.Value==8,"Correcting an invalid number applies the new value");
    }
-   var appearanceUx=(Window)Call(runtime,"BuildSettings",2);Check(appearanceUx.WindowStyle==WindowStyle.SingleBorderWindow&&Children(appearanceUx).OfType<FrameworkElement>().Any(c=>(c.Tag as string)=="settings-preview"),"Settings has a native movable title bar and a live Appearance preview");appearanceUx.Close();
+   var appearanceUx=(Window)Call(runtime,"BuildSettings",2);OpenSettingsCategory(appearanceUx,2);Check(appearanceUx.WindowStyle==WindowStyle.SingleBorderWindow&&Children(appearanceUx).OfType<FrameworkElement>().Any(c=>(c.Tag as string)=="settings-preview"),"Settings has a native movable title bar and a live Appearance preview");appearanceUx.Close();
    int disabledActions=0;var disabledButton=(Button)type.Assembly.GetType("ScumMiniMap.WpfFieldTheme").GetMethod("Button",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{"disabled",new Action(()=>disabledActions++),false});disabledButton.IsEnabled=false;disabledButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Check(disabledActions==0,"Disabled shared menu buttons cannot execute their action");
    using(var nativeSwatch=new System.Windows.Forms.Button { Tag="swatch",BackColor=System.Drawing.Color.Turquoise }) {
     nativeSwatch.Click+=(s,e)=>nativeSwatch.BackColor=System.Drawing.Color.Crimson;
     var swatch=(Button)Call(runtime,"ConvertSetting",nativeSwatch,new Action(()=>{}));swatch.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
     Check(((SolidColorBrush)swatch.Background).Color==Color.FromRgb(220,20,60),"WPF colour swatch updates immediately after its native picker action changes colour");
    }
-   var historySettings=(Window)Call(runtime,"BuildSettings",2);Check(Children(historySettings).OfType<Button>().Any(b=>(b.Tag as string)=="RouteHistoryColor"),"Appearance settings exposes a separate route history colour swatch");
+   var historySettings=(Window)Call(runtime,"BuildSettings",2);OpenSettingsCategory(historySettings,2);Check(Children(historySettings).OfType<Button>().Any(b=>(b.Tag as string)=="RouteHistoryColor"),"Appearance settings exposes a separate route history colour swatch");
    var clusterToggle=Children(historySettings).OfType<CheckBox>().Single(box=>(box.Tag as string)=="poi-clustering");Check(clusterToggle.IsChecked==true,"Appearance offers an enabled-by-default POI clustering switch");clusterToggle.IsChecked=false;Check(!(bool)Field(Call(engine,"WpfSnapshot",false),"PoiClustering")&&!(bool)Field(Call(engine,"WpfSnapshot",true),"PoiClustering"),"The clustering switch updates both maps");
    engine.GetType().GetField("diagnosticMode",Hidden).SetValue(engine,false);try {Call(engine,"WpfSave");}finally {engine.GetType().GetField("diagnosticMode",Hidden).SetValue(engine,true);}Check(File.ReadAllText((string)Field(engine,"settingsPath")).Contains("PoiClustering=False"),"The disabled clustering preference persists in settings");clusterToggle.IsChecked=true;historySettings.Close();
    var colourState=Call(engine,"WpfSnapshot",false);int originalRoute=(int)Field(colourState,"RouteColor"),originalPlayer=(int)Field(colourState,"PlayerColor");
@@ -564,7 +565,7 @@ var movedGps=Call(activeGpsFixture,"Clone");movedGps.GetType().GetField("Name").
     Check((string)ticker.ToolTip==(string)tickerText.GetValue(ticker,null)&&System.Windows.Automation.AutomationProperties.GetName(ticker)==(string)tickerText.GetValue(ticker,null),"Full satnav detail remains available through tooltip and programmatic name");
     tickerText.SetValue(ticker,"→ D4 · 80 m",null);Check(!ticker.HasAnimatedProperties&&tickerScroll.X==0,"Short route text stays still and resets the previous scroll offset");
    }finally { tickerWindow.Close(); }
-   var generalSettings=(Window)Call(runtime,"BuildSettings",2);Check(Children(generalSettings).OfType<Button>().Any(b=>(b.Content as string)=="Move minimap"),"Settings exposes the minimap positioning action");generalSettings.Close();
+   var generalSettings=(Window)Call(runtime,"BuildSettings",2);OpenSettingsCategory(generalSettings,2);Check(Children(generalSettings).OfType<Button>().Any(b=>(b.Content as string)=="Move minimap"),"Settings exposes the minimap positioning action");generalSettings.Close();
    var moveEditor=(Window)Call(runtime,"BuildHudMoveEditor");moveEditor.Left=-31900;moveEditor.Top=-31800;
    var editorHandle=new System.Windows.Interop.WindowInteropHelper(moveEditor).EnsureHandle();var expectedHudLocation=System.Windows.Interop.HwndSource.FromHwnd(editorHandle).CompositionTarget.TransformToDevice.Transform(new Point(moveEditor.Left,moveEditor.Top+28));
    Children(moveEditor).OfType<Button>().Single(b=>(b.Content as string)=="Done").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
