@@ -211,7 +211,9 @@ class SquadUiTests {
         fileType.GetMethod("Recover",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{presetFile});
         Set(engine,"autoZoom",true);Call(engine,"WpfApplyPreset",Call(engine,"WpfCapturePreset","Polish"));Check((bool)Get(engine,"autoZoom"),"Applying a map preset preserves enabled automatic zoom");
         Set(engine,"autoZoom",false);Call(engine,"WpfApplyPreset",Call(engine,"WpfCapturePreset","Polish"));Check(!(bool)Get(engine,"autoZoom"),"Applying a map preset preserves disabled automatic zoom");
-        var settings=(Window)Call(runtime,"BuildSettings",2);settings.Show();Pump();var numeric=Children(settings).OfType<TextBox>().First(t=>t.Resources.Contains("commit-number"));
+        var settings=(Window)Call(runtime,"BuildSettings",2);settings.Show();Pump();
+        Children(settings).OfType<Button>().Single(b=>b.Tag as string=="settings-category:2").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Pump();
+        var numeric=Children(settings).OfType<TextBox>().First(t=>t.Resources.Contains("commit-number"));
         string validNumber=numeric.Text;numeric.Text="not-a-number";
         bool numericAccepted=(bool)Call(runtime,"ValidateNumericFields",settings);
         Check(!numericAccepted&&System.Windows.Automation.AutomationProperties.GetItemStatus(numeric).StartsWith("Invalid number"),"Malformed numeric input blocks completion with a text and programmatic error");
