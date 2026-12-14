@@ -25,11 +25,11 @@ jobs:
         env:
           TEMP: ${{ runner.temp }}
           TMP: ${{ runner.temp }}
-        run: .\tests\Test-SquadUi.ps1 -Executable release/ci-test/SkynettMiniMap-Test.exe -OutputDirectory release/ci-ui
+        run: .\tests\Test-SquadUi.ps1 -Executable release/ci-test/A3TacticalNavigator-Test.exe -OutputDirectory release/ci-ui
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: MiniMap-TEST-package
-          path: release/ci-test/SCUM-MiniMap-Test.zip
+          path: release/ci-test/A3TacticalNavigator-Test.zip
           if-no-files-found: error
           retention-days: 14
           compression-level: 0

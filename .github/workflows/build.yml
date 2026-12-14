@@ -24,17 +24,17 @@ jobs:
         run: .\Build.ps1 -Configuration Release -OutputDirectory release/ci
       - name: Verify viewport streaming against the packaged executable
         shell: powershell
-        run: .\tests\Test-MapStreaming.ps1 -Executable release/ci/SkynettMiniMap.exe -OutputDirectory release/streaming-checks
+        run: .\tests\Test-MapStreaming.ps1 -Executable release/ci/A3TacticalNavigator.exe -OutputDirectory release/streaming-checks
       - name: Verify exact-package UI, recovery, colours, settings and setup
         shell: powershell
-        run: .\scripts\Test-WpfCandidate.ps1 -Executable release/ci/SkynettMiniMap.exe -EvidenceDirectory release/candidate-checks
+        run: .\scripts\Test-WpfCandidate.ps1 -Executable release/ci/A3TacticalNavigator.exe -EvidenceDirectory release/candidate-checks
       - uses: actions/upload-artifact@v7.0.1
         if: always()
         with:
           name: MiniMap-validated-package
           path: |
-            release/ci/SkynettMiniMap.exe
-            release/ci/SkynettMiniMap.zip
+            release/ci/A3TacticalNavigator.exe
+            release/ci/A3TacticalNavigator.zip
             release/ci/update.txt
             release/ci/release-notes.md
             release/candidate-checks/*.log
