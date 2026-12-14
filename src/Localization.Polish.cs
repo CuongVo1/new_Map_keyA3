@@ -23,6 +23,8 @@ MapMoveResize|Przesuń podgląd i zmień rozmiar
 MapBoundsInvalid|Wpisz prawidłowe wartości w pikselach. Minimum: 640 × 420.
 MapPlacementDrag|Przeciągnij tutaj, aby przesunąć. Zmień rozmiar za prawy dolny róg.
 ScumAutoLaunchLabel|Uruchamiaj MiniMap wraz ze SCUM i zamykaj po zakończeniu gry
+SettingsBrandTitle|SCUM MINIMAP
+SettingsAutoSaved|All changes auto-saved
 ScumAutoLaunchHelp|Monitor w tle uruchamia się przy logowaniu do Windows. MiniMap zapisuje dane i zamyka się 10 sekund po SCUM. Po ręcznym zamknięciu czeka na następną sesję gry. Wyłącz przed przeniesieniem lub usunięciem folderu aplikacji.
 RouteModeQuickest|Najszybsza
 RouteModeShortest|Najkrótsza

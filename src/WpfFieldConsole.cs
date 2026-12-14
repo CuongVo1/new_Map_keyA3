@@ -20,9 +20,32 @@ namespace ScumMiniMap {
     // WPF owns layout, composition, text, input controls and both map views.
     // The existing native map window is a service behind this presentation engine.
     internal static class WpfFieldTheme {
-        internal static readonly Brush Ground=ColorBrush("#08090A"),Panel=ColorBrush("#111315"),Raised=ColorBrush("#1A1C1F"),Line=ColorBrush("#30343A"),Ink=ColorBrush("#F4F5F6"),Muted=ColorBrush("#A8ADB3"),Amber=ColorBrush("#D52B2B"),Cyan=ColorBrush("#35D6C8");
+        internal static readonly Brush Ground=ColorBrush("#08090A"),Panel=ColorBrush("#111315"),Raised=ColorBrush("#1A1C1F"),Line=ColorBrush("#30343A"),Ink=ColorBrush("#F4F5F6"),Muted=ColorBrush("#A8ADB3"),Amber=ColorBrush("#D52B2B"),SettingsAmber=ColorBrush("#F5A623"),Cyan=ColorBrush("#35D6C8");
+        internal static readonly Brush SettingsPaper=ColorBrush("#ECE7DA"),SettingsCard=ColorBrush("#F8F5EC"),SettingsInk=ColorBrush("#1B1D1A"),SettingsInk2=ColorBrush("#4B4F47"),SettingsMuted=ColorBrush("#7C7F73"),SettingsLine=ColorBrush("#D5CDB8"),SettingsLine2=ColorBrush("#BFB59B"),SettingsSignal=ColorBrush("#C2410C"),SettingsSignalSoft=ColorBrush("#F2DED3"),SettingsOk=ColorBrush("#3F7D3A"),SettingsOlive=ColorBrush("#4D5E2A");
         internal static Brush ColorBrush(string hex) { var b=new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));b.Freeze();return b; }
         internal static TextBlock Text(string text,double size=16,Brush ink=null,bool bold=false) { return new TextBlock { Text=text,FontSize=size,Foreground=ink??Ink,FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal,VerticalAlignment=VerticalAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis }; }
+        internal static System.Windows.Shapes.Path SettingsIcon(string kind) {
+            string data;
+            switch(kind) {
+                case "close":data="M6 6l12 12 M18 6 6 18";break;
+                case "appearance":data="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 0-3H12a2 2 0 0 1 0-4h3a6 6 0 0 0 0-12Z M7.5 10.5h.01 M9 6.5h.01 M14 6h.01";break;
+                case "tracking":data="M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z";break;
+                case "shortcuts":data="M3 6h18v12H3V6Z M7 10h2 M11 10h2 M15 10h2 M7 14h6 M15 14h2";break;
+                case "groups":data="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M17 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z M2.5 19c.5-3.5 2.3-5 5.5-5s5 1.5 5.5 5 M13.5 12c.8-1.2 2-1.8 3.5-1.8 2.5 0 4 1.2 4.5 3.8";break;
+                case "data":data="M4 6c0-2 3.6-3 8-3s8 1 8 3-3.6 3-8 3-8-1-8-3Z M4 6v6c0 2 3.6 3 8 3s8-1 8-3V6 M4 12v6c0 2 3.6 3 8 3s8-1 8-3v-6";break;
+                default:data="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z";break;
+            }
+            return new System.Windows.Shapes.Path { Data=Geometry.Parse(data),Stroke=SettingsCard,StrokeThickness=1.7,Fill=Brushes.Transparent,Stretch=Stretch.Uniform,Width=24,Height=24,SnapsToDevicePixels=true };
+        }
+        internal static ResourceDictionary SettingsV3Resources() { return (ResourceDictionary)XamlReader.Parse(@"<ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
+<Style TargetType='{x:Type Button}'><Setter Property='Cursor' Value='Hand'/><Setter Property='HorizontalContentAlignment' Value='Center'/><Setter Property='BorderBrush' Value='#D5CDB8'/><Setter Property='BorderThickness' Value='1'/><Setter Property='FontSize' Value='16'/><Setter Property='FontWeight' Value='SemiBold'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type Button}'><Border x:Name='body' CornerRadius='8' Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='{TemplateBinding BorderThickness}' Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='{TemplateBinding HorizontalContentAlignment}' VerticalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='body' Property='BorderBrush' Value='#C2410C'/><Setter TargetName='body' Property='Background' Value='#F2DED3'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='body' Property='BorderBrush' Value='#C2410C'/><Setter TargetName='body' Property='BorderThickness' Value='3'/></Trigger><Trigger Property='IsEnabled' Value='False'><Setter TargetName='body' Property='Opacity' Value='.42'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type TextBox}'><Setter Property='Foreground' Value='#1B1D1A'/><Setter Property='Background' Value='#F8F5EC'/><Setter Property='BorderBrush' Value='#D5CDB8'/><Setter Property='BorderThickness' Value='1'/><Setter Property='CaretBrush' Value='#C2410C'/><Setter Property='Padding' Value='12,9'/><Setter Property='FontSize' Value='17'/></Style>
+<Style TargetType='{x:Type CheckBox}'><Setter Property='Foreground' Value='#1B1D1A'/><Setter Property='FontSize' Value='16'/><Setter Property='VerticalContentAlignment' Value='Center'/><Setter Property='Cursor' Value='Hand'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type CheckBox}'><Grid MinHeight='44'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='50'/></Grid.ColumnDefinitions><ContentPresenter VerticalAlignment='Center' Margin='0,0,12,0'/><Border x:Name='pill' Grid.Column='1' Height='28' CornerRadius='14' Background='#ECE7DA' BorderBrush='#1B1D1A' BorderThickness='1' VerticalAlignment='Center'><Ellipse x:Name='knob' Width='20' Height='20' Margin='3' Fill='#1B1D1A' HorizontalAlignment='Left'/></Border></Grid><ControlTemplate.Triggers><Trigger Property='IsChecked' Value='True'><Setter TargetName='pill' Property='Background' Value='#C2410C'/><Setter TargetName='knob' Property='Fill' Value='#F8F5EC'/><Setter TargetName='knob' Property='HorizontalAlignment' Value='Right'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='pill' Property='BorderBrush' Value='#C2410C'/><Setter TargetName='pill' Property='BorderThickness' Value='3'/></Trigger><Trigger Property='IsEnabled' Value='False'><Setter Property='Opacity' Value='.42'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type ComboBox}'><Setter Property='FontSize' Value='16'/><Setter Property='MinHeight' Value='42'/><Setter Property='Foreground' Value='#1B1D1A'/><Setter Property='Background' Value='#F8F5EC'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type ComboBox}'><Grid><Border x:Name='outline' Background='#F8F5EC' BorderBrush='#D5CDB8' BorderThickness='1' CornerRadius='8'/><ToggleButton Focusable='False' IsChecked='{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}'><ToggleButton.Template><ControlTemplate TargetType='{x:Type ToggleButton}'><Border Background='Transparent' Padding='12,8'><TextBlock Text='v' Foreground='#C2410C' HorizontalAlignment='Right'/></Border></ControlTemplate></ToggleButton.Template></ToggleButton><ContentPresenter Content='{TemplateBinding SelectionBoxItem}' Margin='12,6,32,6' VerticalAlignment='Center' IsHitTestVisible='False'/><Popup x:Name='PART_Popup' Placement='Bottom' IsOpen='{TemplateBinding IsDropDownOpen}' AllowsTransparency='True'><Border Background='#F8F5EC' BorderBrush='#C2410C' BorderThickness='1' MinWidth='{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}' MaxHeight='260'><ScrollViewer><ItemsPresenter/></ScrollViewer></Border></Popup></Grid><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='outline' Property='BorderBrush' Value='#C2410C'/></Trigger><Trigger Property='IsKeyboardFocusWithin' Value='True'><Setter TargetName='outline' Property='BorderBrush' Value='#C2410C'/><Setter TargetName='outline' Property='BorderThickness' Value='3'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type Slider}'><Setter Property='MinHeight' Value='34'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type Slider}'><Grid><Border x:Name='focus' BorderBrush='Transparent' BorderThickness='2' CornerRadius='5' IsHitTestVisible='False'/><Track x:Name='PART_Track' Minimum='{TemplateBinding Minimum}' Maximum='{TemplateBinding Maximum}' Value='{TemplateBinding Value}'><Track.DecreaseRepeatButton><RepeatButton Command='Slider.DecreaseLarge'><RepeatButton.Template><ControlTemplate><Border Height='7' CornerRadius='3' Background='#C2410C'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Command='Slider.IncreaseLarge'><RepeatButton.Template><ControlTemplate><Border Height='7' CornerRadius='3' Background='#D5CDB8'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton><Track.Thumb><Thumb Width='22' Height='22'><Thumb.Template><ControlTemplate><Ellipse Fill='#C2410C' Stroke='#1B1D1A' StrokeThickness='2'/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid><ControlTemplate.Triggers><Trigger Property='IsKeyboardFocusWithin' Value='True'><Setter TargetName='focus' Property='BorderBrush' Value='#C2410C'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type Expander}'><Setter Property='Foreground' Value='#1B1D1A'/><Setter Property='BorderBrush' Value='#D5CDB8'/><Setter Property='BorderThickness' Value='1'/><Setter Property='Background' Value='#F8F5EC'/></Style>
+<Style TargetType='{x:Type ScrollBar}'><Setter Property='Width' Value='14'/><Setter Property='Background' Value='#ECE7DA'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type ScrollBar}'><Grid Background='#ECE7DA'><Track x:Name='PART_Track' Orientation='{TemplateBinding Orientation}' IsDirectionReversed='True' Minimum='{TemplateBinding Minimum}' Maximum='{TemplateBinding Maximum}' Value='{TemplateBinding Value}' ViewportSize='{TemplateBinding ViewportSize}'><Track.DecreaseRepeatButton><RepeatButton Command='{x:Static ScrollBar.PageUpCommand}'><RepeatButton.Template><ControlTemplate><Border Background='Transparent'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Command='{x:Static ScrollBar.PageDownCommand}'><RepeatButton.Template><ControlTemplate><Border Background='Transparent'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton><Track.Thumb><Thumb MinHeight='28'><Thumb.Template><ControlTemplate><Border Background='#7C7F73' CornerRadius='5' Margin='2'/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+</ResourceDictionary>"); }
         internal static Button Button(string label,Action action,bool primary=false) { var b=new Button { Content=label,MinHeight=44,Padding=new Thickness(16,8,16,8),Margin=new Thickness(4,0,0,0),Background=primary?Amber:Panel,Foreground=primary?Ground:Ink };b.Click+=(s,e)=> { if(b.IsEnabled)action(); };return b; }
         internal static Border Card(UIElement content,Thickness? padding=null) { return new Border { Background=Panel,BorderBrush=Line,BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(8),Padding=padding??new Thickness(16),Child=content }; }
         internal static ResourceDictionary Resources() { return (ResourceDictionary)XamlReader.Parse(@"<ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
@@ -36,14 +59,14 @@ namespace ScumMiniMap {
 <Style TargetType='{x:Type ScrollBar}'><Setter Property='Width' Value='14'/><Setter Property='Background' Value='#151A1F'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type ScrollBar}'><Grid Background='#151A1F'><Track x:Name='PART_Track' Orientation='{TemplateBinding Orientation}' IsDirectionReversed='True' Minimum='{TemplateBinding Minimum}' Maximum='{TemplateBinding Maximum}' Value='{TemplateBinding Value}' ViewportSize='{TemplateBinding ViewportSize}'><Track.DecreaseRepeatButton><RepeatButton Command='{x:Static ScrollBar.PageUpCommand}'><RepeatButton.Template><ControlTemplate><Border Background='Transparent'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Command='{x:Static ScrollBar.PageDownCommand}'><RepeatButton.Template><ControlTemplate><Border Background='Transparent'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton><Track.Thumb><Thumb MinHeight='28'><Thumb.Template><ControlTemplate><Border Background='#64717C' CornerRadius='5' Margin='2'/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid><ControlTemplate.Triggers><Trigger Property='IsEnabled' Value='False'><Setter Property='Opacity' Value='.4'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
 </ResourceDictionary>"); }
         internal static ResourceDictionary SettingsResources() { return (ResourceDictionary)XamlReader.Parse(@"<ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
-<Style TargetType='{x:Type Button}'><Setter Property='Cursor' Value='Hand'/><Setter Property='HorizontalContentAlignment' Value='Center'/><Setter Property='BorderBrush' Value='#30343A'/><Setter Property='BorderThickness' Value='1'/><Setter Property='FontSize' Value='16'/><Setter Property='FontWeight' Value='SemiBold'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type Button}'><Border x:Name='body' CornerRadius='7' Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='{TemplateBinding BorderThickness}' Padding='{TemplateBinding Padding}'><Border.Effect><DropShadowEffect ShadowDepth='2' BlurRadius='8' Opacity='0.16' Color='#000000'/></Border.Effect><ContentPresenter HorizontalAlignment='{TemplateBinding HorizontalContentAlignment}' VerticalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='body' Property='BorderBrush' Value='#D52B2B'/><Setter TargetName='body' Property='Background' Value='#1D2023'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='body' Property='BorderBrush' Value='#F4F5F6'/><Setter TargetName='body' Property='BorderThickness' Value='2'/></Trigger><Trigger Property='IsEnabled' Value='False'><Setter TargetName='body' Property='Opacity' Value='.42'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type Button}'><Setter Property='Cursor' Value='Hand'/><Setter Property='HorizontalContentAlignment' Value='Center'/><Setter Property='BorderBrush' Value='#30343A'/><Setter Property='BorderThickness' Value='1'/><Setter Property='FontSize' Value='16'/><Setter Property='FontWeight' Value='SemiBold'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type Button}'><Border x:Name='body' CornerRadius='7' Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='{TemplateBinding BorderThickness}' Padding='{TemplateBinding Padding}'><Border.Effect><DropShadowEffect ShadowDepth='2' BlurRadius='8' Opacity='0.16' Color='#000000'/></Border.Effect><ContentPresenter HorizontalAlignment='{TemplateBinding HorizontalContentAlignment}' VerticalAlignment='Center'/></Border><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='body' Property='BorderBrush' Value='#F5A623'/><Setter TargetName='body' Property='Background' Value='#1D2023'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='body' Property='BorderBrush' Value='#F4F5F6'/><Setter TargetName='body' Property='BorderThickness' Value='2'/></Trigger><Trigger Property='IsEnabled' Value='False'><Setter TargetName='body' Property='Opacity' Value='.42'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
 <Style TargetType='{x:Type TextBox}'><Setter Property='Foreground' Value='#F4F5F6'/><Setter Property='Background' Value='#08090A'/><Setter Property='BorderBrush' Value='#30343A'/><Setter Property='BorderThickness' Value='1'/><Setter Property='CaretBrush' Value='#D52B2B'/><Setter Property='Padding' Value='12,9'/><Setter Property='FontSize' Value='17'/></Style>
-<Style TargetType='{x:Type CheckBox}'><Setter Property='Foreground' Value='#F4F5F6'/><Setter Property='FontSize' Value='16'/><Setter Property='VerticalContentAlignment' Value='Center'/><Setter Property='Cursor' Value='Hand'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type CheckBox}'><Grid MinHeight='44'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='46'/></Grid.ColumnDefinitions><ContentPresenter VerticalAlignment='Center' Margin='0,0,12,0'/><Border x:Name='pill' Grid.Column='1' Height='24' CornerRadius='12' Background='#30343A' VerticalAlignment='Center'><Ellipse x:Name='knob' Width='18' Height='18' Margin='3' Fill='#A8ADB3' HorizontalAlignment='Left'/></Border></Grid><ControlTemplate.Triggers><Trigger Property='IsChecked' Value='True'><Setter TargetName='pill' Property='Background' Value='#D52B2B'/><Setter TargetName='knob' Property='Fill' Value='#FFFFFF'/><Setter TargetName='knob' Property='HorizontalAlignment' Value='Right'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='pill' Property='BorderBrush' Value='#F4F5F6'/><Setter TargetName='pill' Property='BorderThickness' Value='2'/></Trigger><Trigger Property='IsEnabled' Value='False'><Setter Property='Opacity' Value='.42'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
-<Style TargetType='{x:Type ComboBox}'><Setter Property='FontSize' Value='16'/><Setter Property='MinHeight' Value='42'/><Setter Property='Foreground' Value='#F4F5F6'/><Setter Property='Background' Value='#1A1C1F'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type ComboBox}'><Grid><Border x:Name='outline' Background='#1A1C1F' BorderBrush='#30343A' BorderThickness='1' CornerRadius='7'/><ToggleButton Focusable='False' IsChecked='{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}'><ToggleButton.Template><ControlTemplate TargetType='{x:Type ToggleButton}'><Border Background='Transparent' Padding='12,8'><TextBlock Text='⌄' Foreground='#D52B2B' HorizontalAlignment='Right'/></Border></ControlTemplate></ToggleButton.Template></ToggleButton><ContentPresenter Content='{TemplateBinding SelectionBoxItem}' Margin='12,6,32,6' VerticalAlignment='Center' IsHitTestVisible='False'/><Popup x:Name='PART_Popup' Placement='Bottom' IsOpen='{TemplateBinding IsDropDownOpen}' AllowsTransparency='True'><Border Background='#1A1C1F' BorderBrush='#D52B2B' BorderThickness='1' MinWidth='{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}' MaxHeight='260'><ScrollViewer><ItemsPresenter/></ScrollViewer></Border></Popup></Grid><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='outline' Property='BorderBrush' Value='#D52B2B'/></Trigger><Trigger Property='IsKeyboardFocusWithin' Value='True'><Setter TargetName='outline' Property='BorderBrush' Value='#F4F5F6'/><Setter TargetName='outline' Property='BorderThickness' Value='2'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type CheckBox}'><Setter Property='Foreground' Value='#F4F5F6'/><Setter Property='FontSize' Value='16'/><Setter Property='VerticalContentAlignment' Value='Center'/><Setter Property='Cursor' Value='Hand'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type CheckBox}'><Grid MinHeight='44'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='46'/></Grid.ColumnDefinitions><ContentPresenter VerticalAlignment='Center' Margin='0,0,12,0'/><Border x:Name='pill' Grid.Column='1' Height='24' CornerRadius='12' Background='#30343A' VerticalAlignment='Center'><Ellipse x:Name='knob' Width='18' Height='18' Margin='3' Fill='#A8ADB3' HorizontalAlignment='Left'/></Border></Grid><ControlTemplate.Triggers><Trigger Property='IsChecked' Value='True'><Setter TargetName='pill' Property='Background' Value='#F5A623'/><Setter TargetName='knob' Property='Fill' Value='#101419'/><Setter TargetName='knob' Property='HorizontalAlignment' Value='Right'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='pill' Property='BorderBrush' Value='#F4F5F6'/><Setter TargetName='pill' Property='BorderThickness' Value='2'/></Trigger><Trigger Property='IsEnabled' Value='False'><Setter Property='Opacity' Value='.42'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type ComboBox}'><Setter Property='FontSize' Value='16'/><Setter Property='MinHeight' Value='42'/><Setter Property='Foreground' Value='#F4F5F6'/><Setter Property='Background' Value='#1A1C1F'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type ComboBox}'><Grid><Border x:Name='outline' Background='#1A1C1F' BorderBrush='#30343A' BorderThickness='1' CornerRadius='7'/><ToggleButton Focusable='False' IsChecked='{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}'><ToggleButton.Template><ControlTemplate TargetType='{x:Type ToggleButton}'><Border Background='Transparent' Padding='12,8'><TextBlock Text='⌄' Foreground='#F5A623' HorizontalAlignment='Right'/></Border></ControlTemplate></ToggleButton.Template></ToggleButton><ContentPresenter Content='{TemplateBinding SelectionBoxItem}' Margin='12,6,32,6' VerticalAlignment='Center' IsHitTestVisible='False'/><Popup x:Name='PART_Popup' Placement='Bottom' IsOpen='{TemplateBinding IsDropDownOpen}' AllowsTransparency='True'><Border Background='#1A1C1F' BorderBrush='#F5A623' BorderThickness='1' MinWidth='{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}' MaxHeight='260'><ScrollViewer><ItemsPresenter/></ScrollViewer></Border></Popup></Grid><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='outline' Property='BorderBrush' Value='#F5A623'/></Trigger><Trigger Property='IsKeyboardFocusWithin' Value='True'><Setter TargetName='outline' Property='BorderBrush' Value='#F4F5F6'/><Setter TargetName='outline' Property='BorderThickness' Value='2'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
 <Style TargetType='{x:Type Slider}'><Setter Property='MinHeight' Value='34'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type Slider}'><Grid><Border x:Name='focus' BorderBrush='Transparent' BorderThickness='2' CornerRadius='5' IsHitTestVisible='False'/><Track x:Name='PART_Track' Minimum='{TemplateBinding Minimum}' Maximum='{TemplateBinding Maximum}' Value='{TemplateBinding Value}'><Track.DecreaseRepeatButton><RepeatButton Command='Slider.DecreaseLarge'><RepeatButton.Template><ControlTemplate><Border Height='7' CornerRadius='3' Background='#D52B2B'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Command='Slider.IncreaseLarge'><RepeatButton.Template><ControlTemplate><Border Height='7' CornerRadius='3' Background='#30343A'/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton><Track.Thumb><Thumb Width='22' Height='22'><Thumb.Template><ControlTemplate><Ellipse Fill='#D52B2B' Stroke='#08090A' StrokeThickness='2'/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid><ControlTemplate.Triggers><Trigger Property='IsKeyboardFocusWithin' Value='True'><Setter TargetName='focus' Property='BorderBrush' Value='#F4F5F6'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
 <Style TargetType='{x:Type Expander}'><Setter Property='Foreground' Value='#F4F5F6'/><Setter Property='BorderBrush' Value='#30343A'/><Setter Property='BorderThickness' Value='1'/><Setter Property='Background' Value='#111315'/></Style>
 <Style TargetType='{x:Type ListBox}'><Setter Property='Background' Value='#111315'/><Setter Property='Foreground' Value='#F4F5F6'/><Setter Property='BorderBrush' Value='#30343A'/><Setter Property='BorderThickness' Value='1'/><Setter Property='ScrollViewer.VerticalScrollBarVisibility' Value='Auto'/><Setter Property='HorizontalContentAlignment' Value='Stretch'/></Style>
-<Style TargetType='{x:Type ListBoxItem}'><Setter Property='Padding' Value='8,10'/><Setter Property='Margin' Value='0,3'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type ListBoxItem}'><Border x:Name='row' CornerRadius='7' Background='Transparent' BorderBrush='Transparent' BorderThickness='1' Padding='{TemplateBinding Padding}'><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property='IsSelected' Value='True'><Setter TargetName='row' Property='Background' Value='#241315'/><Setter TargetName='row' Property='BorderBrush' Value='#D52B2B'/></Trigger><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='row' Property='BorderBrush' Value='#7A3033'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='row' Property='BorderBrush' Value='#F4F5F6'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType='{x:Type ListBoxItem}'><Setter Property='Padding' Value='8,10'/><Setter Property='Margin' Value='0,3'/><Setter Property='Template'><Setter.Value><ControlTemplate TargetType='{x:Type ListBoxItem}'><Border x:Name='row' CornerRadius='7' Background='Transparent' BorderBrush='Transparent' BorderThickness='1' Padding='{TemplateBinding Padding}'><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property='IsSelected' Value='True'><Setter TargetName='row' Property='Background' Value='#33270F'/><Setter TargetName='row' Property='BorderBrush' Value='#F5A623'/></Trigger><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='row' Property='BorderBrush' Value='#6C4B17'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='row' Property='BorderBrush' Value='#F4F5F6'/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
 </ResourceDictionary>"); }
     }
 
@@ -1333,6 +1356,7 @@ namespace ScumMiniMap {
             window.GotKeyboardFocus+=(s,e)=>RefreshInputOwnership();window.LostKeyboardFocus+=(s,e)=>inputEditingText=EditingText(e.NewFocus);
             window.PreviewKeyDown+=(s,e)=> {
                 if(e.Key!=Key.Escape)return;
+                if(window.Tag as string=="settings")return;
                 // Dismiss the innermost interaction before its containing window.
                 var dropdown=ChildrenOf<ComboBox>(window).FirstOrDefault(c=>c.IsDropDownOpen);
                 if(dropdown!=null)dropdown.IsDropDownOpen=false;
@@ -1928,6 +1952,14 @@ namespace ScumMiniMap {
         static IEnumerable<DependencyObject> LogicalSettingsChildren(DependencyObject parent) {
             foreach(object child in LogicalTreeHelper.GetChildren(parent)) {var element=child as DependencyObject;if(element==null)continue;yield return element;foreach(var descendant in LogicalSettingsChildren(element))yield return descendant;}
         }
+        static void ApplySettingsLightText(DependencyObject root) {
+            foreach(var child in LogicalSettingsChildren(root)) {
+                var text=child as TextBlock;
+                if(text==null)continue;
+                if(text.Foreground==WpfFieldTheme.Ink)text.Foreground=WpfFieldTheme.SettingsInk;
+                else if(text.Foreground==WpfFieldTheme.Muted)text.Foreground=WpfFieldTheme.SettingsInk2;
+            }
+        }
         static bool SettingHasKey(WpfSettingDescriptor setting,string key) {
             string text=Localization.Get(key);return setting.Control.Text==text||setting.Control.Controls.Cast<System.Windows.Forms.Control>().Any(c=>c.Text==text);
         }
@@ -1940,51 +1972,152 @@ namespace ScumMiniMap {
             return 0;
         }
         Window BuildSettings(int initial) {
-            var window=Window("A3 Tactical Navigator — "+Localization.Get("Settings"),980,820);window.WindowStyle=WindowStyle.SingleBorderWindow;
-            window.Resources.MergedDictionaries.Add(WpfFieldTheme.SettingsResources());
-            var root=new Grid { Margin=new Thickness(18),Background=WpfFieldTheme.Ground };
-            try {
-                root.Background=new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/a3-tactical-background.jpg",UriKind.Absolute))) { Stretch=Stretch.UniformToFill,AlignmentX=AlignmentX.Center,AlignmentY=AlignmentY.Center };
-            } catch { root.Background=new LinearGradientBrush(Color.FromRgb(8,9,10),Color.FromRgb(42,12,14),45); }
-            root.Children.Add(new Border { Background=new SolidColorBrush(Color.FromArgb(210,8,9,10)) });
-            var content=new DockPanel { Margin=new Thickness(16) };
-            var header=new Border { Height=88,Margin=new Thickness(0,0,0,14),CornerRadius=new CornerRadius(12),ClipToBounds=true,Background=new SolidColorBrush(Color.FromArgb(238,8,9,10)),BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1) };
-            var headerLayout=new DockPanel { Margin=new Thickness(18,12,18,12) };
-            var mark=new Border { Width=56,Height=56,CornerRadius=new CornerRadius(9),Margin=new Thickness(0,0,14,0),BorderBrush=WpfFieldTheme.Amber,BorderThickness=new Thickness(1),ClipToBounds=true };
-            try { mark.Background=new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/App-Icon-256.png",UriKind.Absolute))) { Stretch=Stretch.Uniform }; } catch { mark.Background=WpfFieldTheme.Panel; }
-            DockPanel.SetDock(mark,Dock.Left);headerLayout.Children.Add(mark);
-            var brand=new StackPanel { VerticalAlignment=VerticalAlignment.Center };
-            brand.Children.Add(WpfFieldTheme.Text("A3  //  TACTICAL NAVIGATOR",13,WpfFieldTheme.Amber,true));
-            var brandSubtitle=WpfFieldTheme.Text(Localization.Get("Settings"),28,WpfFieldTheme.Ink,true);
-            brand.Children.Add(brandSubtitle);headerLayout.Children.Add(brand);header.Child=headerLayout;
-            DockPanel.SetDock(header,Dock.Top);content.Children.Add(header);
-            var footer=new DockPanel { Margin=new Thickness(0,14,0,0),Tag="settings-footer" };var done=WpfFieldTheme.Button(Localization.Get("Done"),()=> { if(!ValidateNumericFields(window))return;if(engine.WpfSave())window.Close();else MessageBox.Show(window,Localization.Get("LocalSaveFailed"),Localization.Get("Settings"),MessageBoxButton.OK,MessageBoxImage.Warning); },true);done.Tag="text:Done";done.MinWidth=120;done.HorizontalAlignment=HorizontalAlignment.Right;footer.Children.Add(done);DockPanel.SetDock(footer,Dock.Bottom);content.Children.Add(footer);
-            var workspace=new Grid();workspace.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(190) });workspace.ColumnDefinitions.Add(new ColumnDefinition());
-            var nav=new ListBox { Background=new SolidColorBrush(Color.FromArgb(232,17,19,21)),BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1),HorizontalContentAlignment=HorizontalAlignment.Stretch,Tag="settings-categories",Padding=new Thickness(8),Margin=new Thickness(0,0,12,0) };System.Windows.Automation.AutomationProperties.SetName(nav,Localization.Get("Settings"));workspace.Children.Add(nav);
-            var body=new StackPanel { Margin=new Thickness(22,0,4,0) };var scroll=new ScrollViewer {Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Background=Brushes.Transparent};Grid.SetColumn(scroll,1);workspace.Children.Add(scroll);
-            content.Children.Add(workspace);
-            root.Children.Add(content);
-            int[] order={0,2,3,1,4,5};string[] keys={"FieldGeneral","FieldShortcuts","FieldAppearance","SettingsTracking","SettingsGroups","SettingsRecovery"};var items=new Dictionary<int,ListBoxItem>();
-            foreach(int index in order) { var text=WpfFieldTheme.Text("",15,null,true);text.TextWrapping=TextWrapping.Wrap;text.TextTrimming=TextTrimming.None;var item=new ListBoxItem {Content=text,Padding=new Thickness(8,10,8,10),Margin=new Thickness(0,3,0,3),Tag="settings-category:"+index};items.Add(index,item);nav.Items.Add(item); }
-            int currentPage=-1,settingsRevision=-1;bool selecting=false;var expanded=new Dictionary<string,bool>();Action<int> page=null;
-            Action<string,StackPanel,bool> section=(key,panel,open)=> {
-                if(panel.Children.Count==0)return;bool saved;if(expanded.TryGetValue(key,out saved))open=saved;
-                var title=WpfFieldTheme.Text(Localization.Get(key),18,null,true);title.TextWrapping=TextWrapping.Wrap;title.TextTrimming=TextTrimming.None;
-                var card=new Border { Background=WpfFieldTheme.Panel,BorderBrush=WpfFieldTheme.Line,BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(9),Padding=new Thickness(14),Child=panel };
-                var expander=new Expander {Header=title,Content=card,IsExpanded=open,Margin=new Thickness(0,8,0,12),Padding=new Thickness(10),Background=WpfFieldTheme.Ground,Foreground=WpfFieldTheme.Ink,Tag="settings-section:"+key};
-                expander.Expanded+=(sender,e)=>expanded[key]=true;expander.Collapsed+=(sender,e)=>expanded[key]=false;body.Children.Add(expander);
+            var window=Window("A3 Tactical Navigator — "+Localization.Get("Settings"),1152,864);window.WindowStyle=WindowStyle.SingleBorderWindow;window.Tag="settings";window.MinWidth=900;window.MinHeight=620;
+            window.Resources.MergedDictionaries.Add(WpfFieldTheme.SettingsV3Resources());
+            var root=new Grid { Background=WpfFieldTheme.SettingsPaper };
+            root.RowDefinitions.Add(new RowDefinition { Height=new GridLength(70) });root.RowDefinitions.Add(new RowDefinition { Height=new GridLength(72) });root.RowDefinitions.Add(new RowDefinition());
+            var backgroundOverlay=new Border { Opacity=.08 };
+            string backgroundPath=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"scum-bg.jpg");
+            try { if(File.Exists(backgroundPath))backgroundOverlay.Background=new ImageBrush(new BitmapImage(new Uri(backgroundPath,UriKind.Absolute))) { Stretch=Stretch.UniformToFill }; } catch(Exception error) { Program.LogException("SettingsBackground",error); }
+            root.Children.Add(backgroundOverlay);Grid.SetRowSpan(backgroundOverlay,3);
+
+            var topBar=new Border { Height=70,Background=WpfFieldTheme.SettingsInk,BorderBrush=WpfFieldTheme.SettingsLine2,BorderThickness=new Thickness(0,0,0,1) };
+            var topGrid=new Grid();topGrid.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(300) });topGrid.ColumnDefinitions.Add(new ColumnDefinition());topGrid.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(250) });
+            var brand=new Grid { Margin=new Thickness(18,12,18,12) };brand.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(42) });brand.ColumnDefinitions.Add(new ColumnDefinition());
+            var sigil=new Border { Width=42,Height=42,CornerRadius=new CornerRadius(8),Background=WpfFieldTheme.SettingsSignal,BorderBrush=WpfFieldTheme.SettingsSignal,BorderThickness=new Thickness(1) };
+            var sigilText=WpfFieldTheme.Text("MM",14,WpfFieldTheme.SettingsCard,true);sigilText.TextAlignment=TextAlignment.Center;sigilText.FontFamily=new FontFamily("Bahnschrift, Segoe UI");sigil.Child=sigilText;Grid.SetColumn(sigil,0);brand.Children.Add(sigil);
+            var brandText=new StackPanel { Margin=new Thickness(12,0,0,0),VerticalAlignment=VerticalAlignment.Center };Grid.SetColumn(brandText,1);
+            var brandTitle=WpfFieldTheme.Text(Localization.Get("SettingsBrandTitle"),17,WpfFieldTheme.SettingsCard,true);brandTitle.FontFamily=new FontFamily("Bahnschrift, Segoe UI");brandText.Children.Add(brandTitle);
+            var brandSubtitle=WpfFieldTheme.Text("",11,WpfFieldTheme.SettingsMuted);brandText.Children.Add(brandSubtitle);brand.Children.Add(brandText);topGrid.Children.Add(brand);
+
+            var searchGrid=new Grid { MaxWidth=460,HorizontalAlignment=HorizontalAlignment.Stretch,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(12,0,12,0) };Grid.SetColumn(searchGrid,1);
+            var search=new TextBox { Height=40,Padding=new Thickness(14,8,70,8),Background=WpfFieldTheme.SettingsCard,Foreground=WpfFieldTheme.SettingsInk,BorderBrush=WpfFieldTheme.SettingsLine2,BorderThickness=new Thickness(1),FontSize=14 };
+            var searchHint=WpfFieldTheme.Text("Ctrl K",10,WpfFieldTheme.SettingsMuted,true);searchHint.FontFamily=new FontFamily("Consolas");searchHint.HorizontalAlignment=HorizontalAlignment.Right;searchHint.Margin=new Thickness(0,0,14,0);searchHint.IsHitTestVisible=false;
+            searchGrid.Children.Add(search);searchGrid.Children.Add(searchHint);topGrid.Children.Add(searchGrid);
+
+            var statusGrid=new Grid { Margin=new Thickness(0,12,14,12),HorizontalAlignment=HorizontalAlignment.Right };Grid.SetColumn(statusGrid,2);
+            var statusBorder=new Border { CornerRadius=new CornerRadius(999),Background=WpfFieldTheme.SettingsCard,BorderBrush=WpfFieldTheme.SettingsLine,BorderThickness=new Thickness(1),Padding=new Thickness(12,7,12,7),Margin=new Thickness(0,0,44,0),VerticalAlignment=VerticalAlignment.Center };
+            var statusPill=WpfFieldTheme.Text("",11,WpfFieldTheme.SettingsOk,true);statusPill.TextTrimming=TextTrimming.None;statusBorder.Child=statusPill;statusGrid.Children.Add(statusBorder);
+            var closeTop=new Button { Width=36,Height=36,Background=Brushes.Transparent,BorderThickness=new Thickness(0),HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Center,Padding=new Thickness(0),Cursor=Cursors.Hand };
+            var closeTopPath=WpfFieldTheme.SettingsIcon("close");closeTopPath.Stroke=WpfFieldTheme.SettingsCard;closeTop.Content=closeTopPath;statusGrid.Children.Add(closeTop);topGrid.Children.Add(statusGrid);topBar.Child=topGrid;root.Children.Add(topBar);Grid.SetRow(topBar,0);
+
+            var summaryGrid=new Grid { Height=72,Background=WpfFieldTheme.SettingsCard,Margin=new Thickness(0),Tag="settings-summary" };summaryGrid.ColumnDefinitions.Add(new ColumnDefinition());summaryGrid.ColumnDefinitions.Add(new ColumnDefinition());summaryGrid.ColumnDefinitions.Add(new ColumnDefinition());summaryGrid.ColumnDefinitions.Add(new ColumnDefinition());
+            string[] summaryKeys={"ScumAutoLaunchLabel","KeyWizardMapKey","PrivatePositions","FieldAppearance"};var summaryLabels=new Dictionary<int,TextBlock>();var summaryValues=new Dictionary<int,TextBlock>();
+            for(int i=0;i<4;i++) {
+                var cell=new Grid { Margin=new Thickness(18,10,18,10) };cell.RowDefinitions.Add(new RowDefinition { Height=new GridLength(18) });cell.RowDefinitions.Add(new RowDefinition());
+                var label=WpfFieldTheme.Text("",10,WpfFieldTheme.SettingsMuted,true);label.FontFamily=new FontFamily("Bahnschrift, Segoe UI");cell.Children.Add(label);Grid.SetRow(label,0);
+                var value=WpfFieldTheme.Text("",14,WpfFieldTheme.SettingsInk,true);value.FontFamily=new FontFamily("Consolas");value.TextTrimming=TextTrimming.None;cell.Children.Add(value);Grid.SetRow(value,1);
+                summaryLabels[i]=label;summaryValues[i]=value;Grid.SetColumn(cell,i);summaryGrid.Children.Add(cell);
+                if(i<3) { var divider=new Border { Width=1,HorizontalAlignment=HorizontalAlignment.Right,Background=WpfFieldTheme.SettingsLine,Margin=new Thickness(0,12,0,12) };Grid.SetColumn(divider,i);summaryGrid.Children.Add(divider); }
+            }
+            root.Children.Add(summaryGrid);Grid.SetRow(summaryGrid,1);
+
+            var overview=new Grid { Margin=new Thickness(26),Background=WpfFieldTheme.SettingsPaper };overview.RowDefinitions.Add(new RowDefinition { Height=new GridLength(32) });overview.RowDefinitions.Add(new RowDefinition());
+            var moduleHeader=new Grid { Margin=new Thickness(0,0,0,10) };moduleHeader.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(180) });moduleHeader.ColumnDefinitions.Add(new ColumnDefinition());
+            var moduleLabel=WpfFieldTheme.Text("",12,WpfFieldTheme.SettingsInk,true);moduleLabel.FontFamily=new FontFamily("Bahnschrift, Segoe UI");moduleHeader.Children.Add(moduleLabel);
+            var moduleRule=new Border { Height=2,Background=WpfFieldTheme.SettingsInk,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(12,0,0,0) };Grid.SetColumn(moduleRule,1);moduleHeader.Children.Add(moduleRule);overview.Children.Add(moduleHeader);Grid.SetRow(moduleHeader,0);
+            var nav=new Grid { Tag="settings-categories" };for(int i=0;i<3;i++)nav.ColumnDefinitions.Add(new ColumnDefinition());for(int i=0;i<2;i++)nav.RowDefinitions.Add(new RowDefinition());overview.Children.Add(nav);Grid.SetRow(nav,1);root.Children.Add(overview);Grid.SetRow(overview,2);
+
+            int[] order={0,2,3,1,4,5};string[] keys={"FieldGeneral","FieldShortcuts","FieldAppearance","SettingsTracking","SettingsGroups","SettingsRecovery"};
+            string[] moduleDescriptionKeys={"SecGeneral","KeyWizardIntro","SecAppearance","SecTrackingZoom","PrivateGroupHelp","SettingsRecovery"};
+            string[] moduleIcons={"general","shortcuts","appearance","tracking","groups","data"};
+            var items=new Dictionary<int,Button>();var tileTitles=new Dictionary<int,TextBlock>();var tileDescriptions=new Dictionary<int,TextBlock>();var tileSummaries=new Dictionary<int,TextBlock>();var tileSearchText=new Dictionary<int,string>();
+            int currentPage=-1,settingsRevision=-1;bool drawerOpen=false;var expanded=new Dictionary<string,bool>();
+            Func<int,string,string,string,Button> makeTile=(index,title,description,summary)=> {
+                var tile=new Button { Tag="settings-category:"+index,Background=WpfFieldTheme.SettingsCard,BorderBrush=WpfFieldTheme.SettingsLine,BorderThickness=new Thickness(1),Padding=new Thickness(18),Margin=new Thickness(8),MinHeight=190,HorizontalContentAlignment=HorizontalAlignment.Stretch,VerticalContentAlignment=VerticalAlignment.Stretch,Cursor=Cursors.Hand };
+                var grid=new Grid();grid.RowDefinitions.Add(new RowDefinition { Height=new GridLength(42) });grid.RowDefinitions.Add(new RowDefinition());grid.RowDefinitions.Add(new RowDefinition { Height=new GridLength(34) });
+                var top=new Grid();top.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(42) });top.ColumnDefinitions.Add(new ColumnDefinition());
+                var icon=new Border { Width=42,Height=42,CornerRadius=new CornerRadius(8),Background=WpfFieldTheme.SettingsInk,BorderBrush=WpfFieldTheme.SettingsInk,BorderThickness=new Thickness(1) };icon.Child=WpfFieldTheme.SettingsIcon(moduleIcons[index]);top.Children.Add(icon);
+                var titleText=WpfFieldTheme.Text(title,19,WpfFieldTheme.SettingsInk,true);titleText.FontFamily=new FontFamily("Bahnschrift, Segoe UI");titleText.TextWrapping=TextWrapping.Wrap;titleText.TextTrimming=TextTrimming.None;titleText.Margin=new Thickness(12,0,0,0);Grid.SetColumn(titleText,1);top.Children.Add(titleText);grid.Children.Add(top);Grid.SetRow(top,0);
+                var descriptionText=WpfFieldTheme.Text(description,13,WpfFieldTheme.SettingsInk2);descriptionText.TextWrapping=TextWrapping.Wrap;descriptionText.TextTrimming=TextTrimming.None;descriptionText.Margin=new Thickness(0,14,0,10);grid.Children.Add(descriptionText);Grid.SetRow(descriptionText,1);
+                var footer=new Border { BorderBrush=WpfFieldTheme.SettingsLine,BorderThickness=new Thickness(0,1,0,0),Padding=new Thickness(0,10,0,0) };var tileFooterGrid=new Grid();tileFooterGrid.ColumnDefinitions.Add(new ColumnDefinition());tileFooterGrid.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(22) });
+                var summaryText=WpfFieldTheme.Text(summary,11,WpfFieldTheme.SettingsMuted,true);summaryText.TextWrapping=TextWrapping.Wrap;summaryText.TextTrimming=TextTrimming.None;tileFooterGrid.Children.Add(summaryText);
+                var arrow=new System.Windows.Shapes.Path { Data=Geometry.Parse("M6 12h12 M14 8l4 4-4 4"),Stroke=WpfFieldTheme.SettingsSignal,StrokeThickness=1.7,Fill=Brushes.Transparent,Width=20,Height=20,HorizontalAlignment=HorizontalAlignment.Right };Grid.SetColumn(arrow,1);tileFooterGrid.Children.Add(arrow);footer.Child=tileFooterGrid;grid.Children.Add(footer);Grid.SetRow(footer,2);tile.Content=grid;
+                tileTitles[index]=titleText;tileDescriptions[index]=descriptionText;tileSummaries[index]=summaryText;
+                tile.RenderTransform=new TranslateTransform();tile.MouseEnter+=(s,e)=>((TranslateTransform)tile.RenderTransform).Y=-2;tile.MouseLeave+=(s,e)=>((TranslateTransform)tile.RenderTransform).Y=0;
+                tile.GotKeyboardFocus+=(s,e)=>tile.BorderBrush=WpfFieldTheme.SettingsSignal;tile.LostKeyboardFocus+=(s,e)=>tile.BorderBrush=currentPage==index?WpfFieldTheme.SettingsSignal:WpfFieldTheme.SettingsLine;
+                tile.ToolTip=title;System.Windows.Automation.AutomationProperties.SetName(tile,title);return tile;
             };
-            Action<StackPanel,WpfSettingDescriptor> addNative=(panel,setting)=> {var converted=ConvertSetting(setting.Control,()=> {engine.WpfRebuildSettings();page(currentPage);Refresh();});if(converted!=null) {converted.Resources["native-setting"]=setting;panel.Children.Add(converted);} };
+            for(int i=0;i<order.Length;i++) {
+                int index=order[i];var tile=makeTile(index,"","", "");items[index]=tile;Grid.SetColumn(tile,i%3);Grid.SetRow(tile,i/3);nav.Children.Add(tile);
+            }
+
+            var drawerHost=new Grid { Visibility=Visibility.Collapsed };Grid.SetRowSpan(drawerHost,3);var scrim=new Border { Background=new SolidColorBrush(Color.FromArgb(89,27,29,26)),Opacity=0 };drawerHost.Children.Add(scrim);
+            var drawerTransform=new TranslateTransform();var drawer=new Border { Width=470,HorizontalAlignment=HorizontalAlignment.Right,Background=WpfFieldTheme.SettingsPaper,BorderBrush=WpfFieldTheme.SettingsLine2,BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(10),ClipToBounds=true,RenderTransform=drawerTransform };
+            drawer.Effect=new System.Windows.Media.Effects.DropShadowEffect { ShadowDepth=0,BlurRadius=24,Opacity=.28,Color=Colors.Black };
+            var drawerPanel=new DockPanel();var drawerHeader=new Border { Height=96,Background=WpfFieldTheme.SettingsCard,BorderBrush=WpfFieldTheme.SettingsLine,BorderThickness=new Thickness(0,0,0,1),Padding=new Thickness(24,18,18,18) };
+            var drawerHeaderGrid=new Grid();drawerHeaderGrid.ColumnDefinitions.Add(new ColumnDefinition());drawerHeaderGrid.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(36) });
+            var drawerHeaderText=new StackPanel();var drawerTitle=WpfFieldTheme.Text("",22,WpfFieldTheme.SettingsInk,true);drawerTitle.FontFamily=new FontFamily("Bahnschrift, Segoe UI");drawerTitle.TextWrapping=TextWrapping.Wrap;drawerTitle.TextTrimming=TextTrimming.None;drawerHeaderText.Children.Add(drawerTitle);
+            var drawerDescription=WpfFieldTheme.Text("",12,WpfFieldTheme.SettingsInk2);drawerDescription.TextWrapping=TextWrapping.Wrap;drawerDescription.TextTrimming=TextTrimming.None;drawerHeaderText.Children.Add(drawerDescription);drawerHeaderGrid.Children.Add(drawerHeaderText);
+            var drawerClose=new Button { Width=36,Height=36,Background=Brushes.Transparent,BorderThickness=new Thickness(0),Padding=new Thickness(0),HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Top,Cursor=Cursors.Hand };
+            var drawerClosePath=WpfFieldTheme.SettingsIcon("close");drawerClosePath.Stroke=WpfFieldTheme.SettingsInk;drawerClose.Content=drawerClosePath;Grid.SetColumn(drawerClose,1);drawerHeaderGrid.Children.Add(drawerClose);drawerHeader.Child=drawerHeaderGrid;DockPanel.SetDock(drawerHeader,Dock.Top);drawerPanel.Children.Add(drawerHeader);
+            var body=new StackPanel { Margin=new Thickness(24) };var scroll=new ScrollViewer { Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Background=WpfFieldTheme.SettingsPaper };drawerPanel.Children.Add(scroll);
+            var drawerFooter=new Border { Height=74,Background=WpfFieldTheme.SettingsCard,BorderBrush=WpfFieldTheme.SettingsLine,BorderThickness=new Thickness(0,1,0,0) };
+            var footerGrid=new Grid { Margin=new Thickness(24,0,24,0) };footerGrid.ColumnDefinitions.Add(new ColumnDefinition());footerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(120) });
+            var saveStatus=WpfFieldTheme.Text("",11,WpfFieldTheme.SettingsMuted,true);saveStatus.VerticalAlignment=VerticalAlignment.Center;footerGrid.Children.Add(saveStatus);
+            var done=new Button { Height=40,MinWidth=108,HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Center,Background=WpfFieldTheme.SettingsSignal,Foreground=WpfFieldTheme.SettingsCard,BorderBrush=WpfFieldTheme.SettingsSignal,BorderThickness=new Thickness(1),Padding=new Thickness(18,8,18,8),Cursor=Cursors.Hand };Grid.SetColumn(done,1);footerGrid.Children.Add(done);drawerFooter.Child=footerGrid;DockPanel.SetDock(drawerFooter,Dock.Bottom);drawerPanel.Children.Add(drawerFooter);drawerPanel.Children.Add(scroll);drawer.Child=drawerPanel;drawerHost.Children.Add(drawer);root.Children.Add(drawerHost);
+
+            Action refreshSummary=null,refreshLocalized=null,openDrawer=null,closeDrawer=null;Action<int> page=null;
+            refreshSummary=()=> {
+                var state=engine.WpfSnapshot(true);bool auto=ScumAutoLaunch.Enabled;
+                summaryValues[0].Text=auto?Localization.Get("ProfileOnline"):Localization.Get("ProfileOffline");
+                summaryValues[1].Text=PhysicalKeyCapture.KeyName(state.MapKey);
+                summaryValues[2].Text=(relayGroups==null?0:relayGroups.Sessions.Length).ToString(CultureInfo.InvariantCulture);
+                summaryValues[3].Text=(state.Shape??"Square")+" · "+state.Opacity.ToString(CultureInfo.InvariantCulture)+"%";
+                tileSummaries[0].Text=Localization.LanguageDisplayNames[(int)Localization.Current]+" · "+(auto?Localization.Get("ProfileOnline"):Localization.Get("ProfileOffline"));
+                tileSummaries[1].Text=(state.Shape??"Square")+" · "+state.HudWidth.ToString(CultureInfo.InvariantCulture)+"×"+state.HudHeight.ToString(CultureInfo.InvariantCulture);
+                tileSummaries[2].Text=state.Zoom.ToString("0.00",CultureInfo.InvariantCulture);
+                tileSummaries[3].Text=(AppControlBindings.AllActions.Length+3).ToString(CultureInfo.InvariantCulture);
+                tileSummaries[4].Text=(relayGroups==null?0:relayGroups.Sessions.Length).ToString(CultureInfo.InvariantCulture)+" · "+(state.OwnRoutePlan==null?0:1).ToString(CultureInfo.InvariantCulture);
+                tileSummaries[5].Text=engine.AdminToolsEnabled?Localization.Get("ProfileOnline"):Localization.Get("ProfileOffline");
+                statusPill.Text=engine.WpfTrackingStatus();statusPill.Foreground=state.Tracking?WpfFieldTheme.SettingsOk:WpfFieldTheme.SettingsMuted;statusBorder.Background=state.Tracking?WpfFieldTheme.SettingsSignalSoft:WpfFieldTheme.SettingsCard;
+            };
+            refreshLocalized=()=> {
+                window.Title="A3 Tactical Navigator — "+Localization.Get("Settings");brandTitle.Text=Localization.Get("SettingsBrandTitle");brandSubtitle.Text=Localization.Get("Settings")+" · v"+MapWindow.VersionString;moduleLabel.Text=Localization.Get("Settings").ToUpperInvariant();done.Content=Localization.Get("Done");saveStatus.Text=Localization.Get("SettingsAutoSaved");
+                search.ToolTip=Localization.Get("ShortcutSearch");System.Windows.Automation.AutomationProperties.SetName(search,Localization.Get("ShortcutSearch"));closeTop.ToolTip=Localization.Get("Settings");drawerClose.ToolTip=Localization.Get("Settings");
+                for(int i=0;i<4;i++)summaryLabels[i].Text=Localization.Get(summaryKeys[i]);
+                for(int i=0;i<order.Length;i++) {
+                    int index=order[i];string title=Localization.Get(keys[index]).ToUpperInvariant();string description=Localization.Get(moduleDescriptionKeys[index]);tileTitles[index].Text=title;tileDescriptions[index].Text=description;tileSearchText[index]=(title+" "+description).ToLowerInvariant();items[index].ToolTip=title;
+                }
+                if(currentPage>=0) { drawerTitle.Text=Localization.Get(keys[currentPage]);drawerDescription.Text=Localization.Get(moduleDescriptionKeys[currentPage]); }
+                refreshSummary();
+            };
+            openDrawer=()=> {
+                drawerHost.Visibility=Visibility.Visible;drawerOpen=true;double width=drawer.ActualWidth>0?drawer.ActualWidth:470;
+                drawerTransform.X=width;drawerTransform.BeginAnimation(TranslateTransform.XProperty,new DoubleAnimation(width,0,TimeSpan.FromMilliseconds(250)) { EasingFunction=new CubicEase { EasingMode=EasingMode.EaseOut } });
+                scrim.BeginAnimation(UIElement.OpacityProperty,new DoubleAnimation(0,.35,TimeSpan.FromMilliseconds(250)) { EasingFunction=new CubicEase { EasingMode=EasingMode.EaseOut } });
+                body.BeginAnimation(UIElement.OpacityProperty,new DoubleAnimation(0,1,TimeSpan.FromMilliseconds(160)));
+            };
+            closeDrawer=()=> {
+                if(!ValidateNumericFields(window))return;drawerOpen=false;double width=drawer.ActualWidth>0?drawer.ActualWidth:470;
+                var close=new DoubleAnimation(0,width,TimeSpan.FromMilliseconds(250)) { EasingFunction=new CubicEase { EasingMode=EasingMode.EaseOut } };
+                close.Completed+=(s,e)=>drawerHost.Visibility=Visibility.Collapsed;drawerTransform.BeginAnimation(TranslateTransform.XProperty,close);
+                scrim.BeginAnimation(UIElement.OpacityProperty,new DoubleAnimation(.35,0,TimeSpan.FromMilliseconds(250)) { EasingFunction=new CubicEase { EasingMode=EasingMode.EaseOut } });
+            };
+            scrim.MouseLeftButtonDown+=(s,e)=>closeDrawer();closeTop.Click+=(s,e)=>window.Close();drawerClose.Click+=(s,e)=>closeDrawer();
+            done.Click+=(s,e)=> { if(!ValidateNumericFields(window))return;if(engine.WpfSave())closeDrawer();else MessageBox.Show(window,Localization.Get("LocalSaveFailed"),Localization.Get("Settings"),MessageBoxButton.OK,MessageBoxImage.Warning); };
+
+            var expandedSections=new Dictionary<string,bool>();Action<string,StackPanel,bool> section=(key,panel,open)=> {
+                if(panel.Children.Count==0)return;bool saved;if(expandedSections.TryGetValue(key,out saved))open=saved;
+                var title=WpfFieldTheme.Text(Localization.Get(key),15,WpfFieldTheme.SettingsInk,true);title.TextWrapping=TextWrapping.Wrap;title.TextTrimming=TextTrimming.None;
+                var card=new Border { Background=WpfFieldTheme.SettingsCard,BorderBrush=WpfFieldTheme.SettingsLine,BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(10),Padding=new Thickness(14),Child=panel };
+                var expander=new Expander { Header=title,Content=card,IsExpanded=open,Margin=new Thickness(0,0,0,14),Padding=new Thickness(0),Background=Brushes.Transparent,BorderThickness=new Thickness(0),Foreground=WpfFieldTheme.SettingsInk,Tag="settings-section:"+key };
+                expander.Expanded+=(sender,e)=>expandedSections[key]=true;expander.Collapsed+=(sender,e)=>expandedSections[key]=false;body.Children.Add(expander);
+            };
+            Action<StackPanel,WpfSettingDescriptor> addNative=(panel,setting)=> {
+                var converted=ConvertSetting(setting.Control,()=> {engine.WpfRebuildSettings();page(currentPage);Refresh();});
+                if(converted==null)return;
+                if(converted is Button) { var button=(Button)converted;button.Background=WpfFieldTheme.SettingsCard;button.Foreground=WpfFieldTheme.SettingsInk;button.BorderBrush=WpfFieldTheme.SettingsLine; }
+                if(converted is CheckBox) ((CheckBox)converted).Foreground=WpfFieldTheme.SettingsInk;
+                if(converted is ComboBox) { var combo=(ComboBox)converted;combo.Foreground=WpfFieldTheme.SettingsInk;combo.Background=WpfFieldTheme.SettingsCard;combo.BorderBrush=WpfFieldTheme.SettingsLine; }
+                converted.Resources["native-setting"]=setting;panel.Children.Add(converted);
+            };
             page=index=> {
                 if(!items.ContainsKey(index))index=0;
-                if(currentPage>=0&&index!=currentPage&&!ValidateNumericFields(window)) {selecting=true;nav.SelectedItem=items[currentPage];selecting=false;return;}
-                currentPage=index;settingsRevision=engine.WpfSettingsRevision;settingsPreview=null;
-                window.Title="A3 Tactical Navigator — "+Localization.Get("Settings");
-                brandSubtitle.Text=Localization.Get(keys[index]);
-                string[] icons={"⚙","⌨","◈","◉","◎","↻"};
-                foreach(var pair in items) {int iconIndex=Array.IndexOf(order,pair.Key);((TextBlock)pair.Value.Content).Text=(pair.Key==index?"● ":"  ")+(iconIndex>=0&&iconIndex<icons.Length?icons[iconIndex]+" ":"")+Localization.Get(keys[pair.Key]);((TextBlock)pair.Value.Content).Foreground=pair.Key==index?WpfFieldTheme.Amber:WpfFieldTheme.Ink;System.Windows.Automation.AutomationProperties.SetName(pair.Value,Localization.Get(keys[pair.Key]));}
-                selecting=true;nav.SelectedItem=items[index];selecting=false;done.Content=Localization.Get("Done");
-                body.Children.Clear();scroll.ScrollToTop();var categoryHeader=new DockPanel { Margin=new Thickness(0,0,0,8) };var accent=new Border { Width=4,Height=30,CornerRadius=new CornerRadius(2),Background=WpfFieldTheme.Amber,Margin=new Thickness(0,0,10,0) };DockPanel.SetDock(accent,Dock.Left);categoryHeader.Children.Add(accent);var categoryTitle=WpfFieldTheme.Text(Localization.Get(keys[index]),24,null,true);categoryTitle.TextWrapping=TextWrapping.Wrap;categoryTitle.TextTrimming=TextTrimming.None;categoryHeader.Children.Add(categoryTitle);body.Children.Add(categoryHeader);var state=engine.WpfSnapshot(true);
+                if(drawerOpen&&currentPage>=0&&index!=currentPage&&!ValidateNumericFields(window))return;
+                currentPage=index;settingsRevision=engine.WpfSettingsRevision;settingsPreview=null;refreshLocalized();
+                foreach(var pair in items) { pair.Value.BorderBrush=pair.Key==index?WpfFieldTheme.SettingsSignal:WpfFieldTheme.SettingsLine;pair.Value.Background=pair.Key==index?WpfFieldTheme.SettingsSignalSoft:WpfFieldTheme.SettingsCard; }
+                body.Children.Clear();scroll.ScrollToTop();drawerTitle.Text=Localization.Get(keys[index]);drawerDescription.Text=Localization.Get(moduleDescriptionKeys[index]);var state=engine.WpfSnapshot(true);
                 var settings=Enumerable.Range(0,3).SelectMany(tab=>engine.WpfSettings(tab)).Where(setting=>SettingsCategory(setting)==index).ToArray();
                 if(index==1) {
                     var help=WpfFieldTheme.Text(Localization.Get("KeyWizardIntro"),16,WpfFieldTheme.Muted);help.TextWrapping=TextWrapping.Wrap;body.Children.Add(help);
@@ -2041,6 +2174,7 @@ namespace ScumMiniMap {
                 } else {
                     var recovery=new StackPanel();
                     foreach(var setting in settings)addNative(recovery,setting);
+                    var clearDeaths=WpfFieldTheme.Button(Localization.Get("ClearDeathMarkers"),()=> { engine.ClearDeathMarkers();Refresh(); });clearDeaths.Tag="clear-death-markers";clearDeaths.IsEnabled=state.Saved!=null&&state.Saved.Any(zone=>zone.IsDeathMarker);recovery.Children.Add(clearDeaths);
                     var adminTools=new CheckBox { Content=Localization.Get("AdminToolsEnabled"),IsChecked=engine.AdminToolsEnabled,Tag="admin-tools-enabled",Margin=new Thickness(0,12,0,8) };
                     adminTools.Click+=(s,e)=> {
                         engine.SetAdminToolsEnabled(adminTools.IsChecked==true);
@@ -2054,13 +2188,43 @@ namespace ScumMiniMap {
                     });
                     openAdmin.Tag="open-admin-commands";recovery.Children.Add(openAdmin);
                     var data=WpfFieldTheme.Button(Localization.Get("OpenDataFolder"),()=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe","\""+engine.WpfDataFolder+"\"") {UseShellExecute=true}));data.Tag="text:OpenDataFolder";recovery.Children.Add(data);
-                    section("SettingsRecovery",recovery,false);
+                    section("SettingsRecovery",recovery,true);
+                }
+                ApplySettingsLightText(body);
+                openDrawer();
+            };
+            foreach(var pair in items) {
+                int index=pair.Key;pair.Value.Click+=(s,e)=>page(index);
+            }
+            search.TextChanged+=(s,e)=> {
+                string term=search.Text.Trim().ToLowerInvariant();
+                foreach(var pair in items)pair.Value.Visibility=string.IsNullOrEmpty(term)||tileSearchText[pair.Key].Contains(term)?Visibility.Visible:Visibility.Collapsed;
+            };
+            window.SizeChanged+=(s,e)=> {
+                drawer.Width=window.ActualWidth<900?window.ActualWidth:Math.Min(470,window.ActualWidth*.45);
+                topGrid.ColumnDefinitions[0].Width=new GridLength(window.ActualWidth<900?180:300);
+                topGrid.ColumnDefinitions[2].Width=new GridLength(window.ActualWidth<900?210:250);
+            };
+            window.PreviewKeyDown+=(s,e)=> {
+                if(e.Key==Key.Escape) {
+                    var dropdown=ChildrenOf<ComboBox>(window).FirstOrDefault(c=>c.IsDropDownOpen);
+                    if(dropdown!=null) { dropdown.IsDropDownOpen=false;e.Handled=true;return; }
+                    if(drawerOpen)closeDrawer();else window.Close();e.Handled=true;return;
+                }
+                if(e.Key==Key.K&&(Keyboard.Modifiers&ModifierKeys.Control)!=0) { search.Focus();search.SelectAll();e.Handled=true;return; }
+                if(e.Key==Key.Tab&&(Keyboard.Modifiers&ModifierKeys.Control)!=0) {
+                    int position=Array.IndexOf(order,currentPage);if(position<0)position=0;
+                    int requested=order[(position+((Keyboard.Modifiers&ModifierKeys.Shift)!=0?order.Length-1:1))%order.Length];
+                    page(requested);if(currentPage==requested)items[currentPage].Focus();e.Handled=true;return;
+                }
+                if(e.Key==Key.Enter&&search.IsKeyboardFocused) {
+                    int requested=order.FirstOrDefault(index=>items[index].Visibility==Visibility.Visible);
+                    if(items.ContainsKey(requested))page(requested);e.Handled=true;
                 }
             };
-            nav.SelectionChanged+=(sender,e)=> {if(!selecting&&nav.SelectedItem!=null)page(int.Parse(((string)((ListBoxItem)nav.SelectedItem).Tag).Substring(18),CultureInfo.InvariantCulture));};
-            window.SizeChanged+=(sender,e)=>workspace.ColumnDefinitions[0].Width=new GridLength(window.ActualWidth<650?140:190);
-            window.PreviewKeyDown+=(sender,e)=> {if(e.Key==Key.Tab&&(Keyboard.Modifiers&ModifierKeys.Control)!=0) {int position=Array.IndexOf(order,currentPage);int requested=order[(position+((Keyboard.Modifiers&ModifierKeys.Shift)!=0?order.Length-1:1))%order.Length];page(requested);if(currentPage==requested)items[currentPage].Focus();e.Handled=true;} };
-            page(initial);window.Activated+=(sender,e)=> {if(settingsRevision!=engine.WpfSettingsRevision)page(currentPage);};window.Closed+=(sender,e)=>settingsPreview=null;window.Content=root;return window;
+            refreshLocalized();settingsRevision=engine.WpfSettingsRevision;
+            window.Activated+=(s,e)=> { if(settingsRevision!=engine.WpfSettingsRevision) { if(drawerOpen&&currentPage>=0)page(currentPage);else refreshSummary(); } };
+            window.Closed+=(s,e)=>settingsPreview=null;window.Content=root;return window;
         }
         void AddAppearanceControls(StackPanel body,WpfMapState state) {
                         var rotate=new CheckBox { Content=Localization.Get("RotateMinimap"),IsChecked=state.RotateMap,Margin=new Thickness(0,8,0,8),Tag="rotate-minimap" };
@@ -2321,7 +2485,7 @@ namespace ScumMiniMap {
                     var visibility=WpfFieldTheme.Text(Localization.Get("SetupSharingVisibility"),16,WpfFieldTheme.Muted);
                     visibility.TextWrapping=TextWrapping.Wrap;
                     sharingDetails.Children.Add(visibility);
-                    sharingDetails.Children.Add(WpfFieldTheme.Button(Localization.Get("PrivatePositions"),ShowPrivatePositions));
+                    
                     content.Children.Add(new Expander { Header=Localization.Get("SetupMoreOptions"),Content=sharingDetails,Margin=new Thickness(0,18,0,0) });
                 }
                 Action finish=()=> {

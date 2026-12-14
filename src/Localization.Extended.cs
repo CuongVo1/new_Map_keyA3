@@ -14,6 +14,8 @@ namespace ScumMiniMap {
             { "MapBoundsInvalid", "Introduza valores válidos em píxeis. Tamanho mínimo: 640 × 420." },
             { "MapPlacementDrag", "Arraste aqui para mover. Redimensione pelo canto inferior direito." },
             { "ScumAutoLaunchLabel", "Iniciar o MiniMap com o SCUM e fechar ao sair do jogo" },
+            { "SettingsBrandTitle", "SCUM MINIMAP" },
+            { "SettingsAutoSaved", "All changes auto-saved" },
             { "ScumAutoLaunchHelp", "Um monitor em segundo plano inicia ao entrar no Windows. O MiniMap guarda e fecha 10 segundos após o SCUM. Ao fechar manualmente, aguarda a próxima sessão de jogo. Desative antes de mover ou eliminar a pasta da aplicação." },
             { "AdminMapTeleportHere", "Teletransportar para aqui" },
             { "AdminMapTeleportHelp", "Enviar {0}. Altura do mapa indisponível; Z é 0." },
